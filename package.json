@@ -33,5 +33,9 @@
     "test:e2e": "playwright test",
     "test:e2e:container": "node scripts/in-container.mjs pnpm exec playwright test",
     "screenshots:update": "node scripts/in-container.mjs pnpm exec playwright test --update-snapshots --grep @visual"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0"
   }
 }

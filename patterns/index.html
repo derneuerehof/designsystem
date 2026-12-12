@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rehof-Designsystem · Pattern-Library</title>
+    <script>
+      // Theme und Dichte aus der URL, bevor etwas gemalt wird: ?theme=office&density=compact
+      const q = new URLSearchParams(location.search);
+      if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
+      if (q.get("density")) document.documentElement.dataset.density = q.get("density");
+    </script>
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      /* Nur die Hülle dieser Seite; Präfix pl- (Pattern-Library), kein Teil des Pakets. */
+      body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-base); }
+      .pl-header, .pl-main { max-width: var(--width-content); margin: 0 auto; padding: var(--space-6) var(--space-4); }
+      .pl-header { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: end; justify-content: space-between; }
+      .pl-header p { margin: 0; color: var(--color-text-secondary); }
+      .pl-switch { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+      .pl-switch label { display: grid; gap: var(--space-1); font-size: var(--text-small); }
+      .pl-switch select { font: inherit; font-size: var(--text-body); min-height: var(--size-control-md); padding: 0 var(--space-3);
+        border: 1px solid var(--color-border-control); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); }
+      .pl-main > section { margin-block: var(--space-12); }
+      .pl-demo { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: start; padding: var(--space-6);
+        background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+      .pl-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+      .pl-swatch { display: grid; grid-template-columns: var(--space-12) 1fr; gap: var(--space-3); align-items: center;
+        font-size: var(--text-small); padding: var(--space-2); background: var(--color-surface); border-radius: var(--radius-control); }
+      .pl-swatch span:first-child { block-size: var(--space-12); border-radius: var(--radius-control); border: 1px solid var(--color-border); }
+      .pl-swatch code { font-family: var(--font-family-mono); }
+      pre { overflow-x: auto; padding: var(--space-4); background: var(--color-surface-muted); border-radius: var(--radius-control); font-size: var(--text-small); }
+      code { font-family: var(--font-family-mono); }
+    </style>
+  </head>
+  <body>
+    <header class="pl-header">
+      <div>
+        <h1>Rehof-Designsystem</h1>
+        <p>Pattern-Library · Version <span id="pl-version">…</span></p>
+      </div>
+      <form class="pl-switch" aria-label="Darstellung">
+        <label>Theme
+          <select name="theme">
+            <option value="">Hof</option>
+            <option value="office">Büro (office)</option>
+          </select>
+        </label>
+        <label>Dichte
+          <select name="density">
+            <option value="compact">kompakt (compact)</option>
+            <option value="">Standard</option>
+            <option value="kiosk">Kasse (kiosk)</option>
+          </select>
+        </label>
+      </form>
+    </header>
+
+    <main class="pl-main">
+      <section id="farben" aria-labelledby="farben-titel">
+        <h2 id="farben-titel">Farben</h2>
+        <p>Kontrast gegen <code>--color-surface</code>, live im Browser gemessen.</p>
+        <div class="pl-grid" id="pl-swatches"></div>
+      </section>
+
+      <section id="schrift" aria-labelledby="schrift-titel">
+        <h2 id="schrift-titel">Schrift</h2>
+        <div class="pl-demo" style="display: grid">
+          <p style="font-size: var(--text-heading-1); margin: 0">heading-1 · Hofversammlung</p>
+          <p style="font-size: var(--text-heading-2); margin: 0">heading-2 · Wünsche für den Sommer</p>
+          <p style="font-size: var(--text-heading-3); margin: 0">heading-3 · Ferienwohnung</p>
+          <p style="font-size: var(--text-lead); margin: 0">lead · Hier siehst du, wer wann im Haus ist.</p>
+          <p style="font-size: var(--text-body); margin: 0">body · Fließtext und Eingabefelder, nie kleiner als 16 px.</p>
+          <p style="font-size: var(--text-small); margin: 0">small · Labels, Hinweise, Fehlertexte, Pills.</p>
+        </div>
+      </section>
+
+      <section id="abstaende" aria-labelledby="abstaende-titel">
+        <h2 id="abstaende-titel">Abstände und Radien</h2>
+        <div class="pl-demo" id="pl-spaces"></div>
+      </section>
+      <!-- Komponenten: je <section id="<name>" data-component> -->
+    </main>
+
+    <script type="module">
+      import { tokenColor, contrastRatio } from "./contrast.js";
+
+      const form = document.querySelector(".pl-switch");
+      form.theme.value = document.documentElement.dataset.theme ?? "";
+      form.density.value = document.documentElement.dataset.density ?? "";
+      form.addEventListener("change", () => {
+        const q = new URLSearchParams();
+        if (form.theme.value) q.set("theme", form.theme.value);
+        if (form.density.value) q.set("density", form.density.value);
+        location.search = q.toString();
+      });
+
+      fetch("../package.json").then((r) => r.json()).then((p) => (document.getElementById("pl-version").textContent = p.version));
+
+      const tones = ["neutral", "brand", "success", "warning", "error", "info"];
+      const tokens = [
+        "bg", "surface", "surface-muted", "skeleton", "border", "border-control",
+        "text", "text-secondary", "text-muted", "on-solid", "focus", "focus-inverse",
+        ...tones.flatMap((t) => [t, `${t}-soft`, `${t}-strong`, `${t}-solid`]),
+        "inverse-surface", "inverse-text", "inverse-text-muted", "inverse-accent", "inverse-border",
+      ].map((n) => `--color-${n}`);
+      const surface = tokenColor("--color-surface");
+      document.getElementById("pl-swatches").innerHTML = tokens
+        .map((t) => `<div class="pl-swatch"><span style="background: var(${t})"></span>
+          <span><code>${t}</code><br />${contrastRatio(tokenColor(t), surface).toFixed(2)}:1</span></div>`)
+        .join("");
+
+      document.getElementById("pl-spaces").innerHTML = [1, 2, 3, 4, 6, 8, 12]
+        .map((n) => `<span style="display:inline-block; inline-size: var(--space-${n}); block-size: var(--space-${n}); background: var(--color-brand-soft); border: 1px solid var(--color-brand)" title="--space-${n}"></span>`)
+        .concat(["control", "card", "sheet", "full"].map((r) => `<span style="display:inline-block; inline-size: var(--space-12); block-size: var(--space-12); border: 2px solid var(--color-border-control); border-radius: var(--radius-${r})" title="--radius-${r}"></span>`))
+        .join("");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+/* Rehof-Designsystem: ein Import für alles. Reihenfolge: fonts → tokens → base → components. */
+@import "tokens/primitives.css";
+@import "tokens/semantic.css";

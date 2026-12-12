@@ -1,0 +1,56 @@
+/*
+ * Primitive Tokens — nur Farbrampen.
+ *
+ * VORLÄUFIG — Werte aus dem Wunschzettel (src/styles/tokens/primitives.css und
+ * app-tokens.css), Namen nach Korrektur-Spec Anhang A. Wird durch den PR der
+ * Design-Sitzung (Branch design/hof-palette) ersetzt: warme Hof-Palette in OKLCH.
+ * Die Stufen 0 und 750 gibt es nur in diesem Übergangsstand.
+ *
+ * Komponenten benutzen diese Tokens NIE; sie sehen nur tokens/semantic.css
+ * (das Prüfskript erzwingt das).
+ */
+
+:root {
+  /* Ziegel — Marke */
+  --brick-50: #fff7ed;
+  --brick-100: #f7ede8;
+  --brick-700: #b84020;
+  --brick-800: #9a3412;
+  --brick-900: #8c3018;
+
+  /* Lehm — Neutrale (vorläufig noch reines Grau) */
+  --loam-0: #ffffff;
+  --loam-50: #f5f5f5;
+  --loam-100: #f2f2f2;
+  --loam-200: #e8e8e8;
+  --loam-300: #d8d8d8;
+  --loam-500: #888888;
+  --loam-600: #6b6b6b;
+  --loam-700: #555555;
+  --loam-750: #3f3f3f;
+  --loam-800: #2b2b2b;
+  --loam-900: #1a1a1a;
+
+  /* Oliv — Erfolg */
+  --olive-50: #f0fdf4;
+  --olive-500: #16a34a;
+  --olive-700: #15803d;
+  --olive-800: #166534;
+
+  /* Ocker — Warnung */
+  --ochre-50: #fef3cd;
+  --ochre-500: #d97706;
+  --ochre-800: #92400e;
+  --ochre-900: #78350f;
+
+  /* Karmin — Fehler */
+  --crimson-50: #fee2e2;
+  --crimson-500: #dc2626;
+  --crimson-700: #b91c1c;
+  --crimson-800: #991b1b;
+
+  /* Schiefer — Info */
+  --slate-100: #dbeafe;
+  --slate-600: #0891b2;
+  --slate-800: #1e40af;
+}
