@@ -5,6 +5,10 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+## [0.1.0] – 2026-12-12
+
+Erste Fassung. Token-Namen verbindlich, Farb- und Schriftwerte vorläufig (aus dem Wunschzettel).
+
 ### Hinzugefügt
 
 - Paketgerüst und Prüfskript (`pnpm check`).
