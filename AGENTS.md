@@ -40,6 +40,8 @@ Gemeinsames Aussehen aller Rehof-Apps: Tokens, Komponentenklassen (`rh-*`), ein 
   davor ist `secondary` oder `ghost`. Bei Rot-Grün-Schwäche sind gefülltes Danger und Marke kaum
   zu unterscheiden.
 - Ladezustand: `aria-busy` sperrt nur die Maus — die App ignoriert weitere Klicks, solange es gesetzt ist.
+- Wortmarke: Teil 1 immer wörtlich „Neuer Re:hof“, Teil 2 der App-Name; erstes Kind in
+  `rh-shell__header`, verlinkt auf die Startseite der App. `<title>`: „Seite · Neuer Re:hof Wunschzettel“.
 - Nie Google Fonts oder andere Drittanbieter-URLs — die Schrift liegt im Paket.
 - Erlaubt ohne Rückfrage: `:has()`, Container Queries, `color-mix()`, OKLCH, `popover`, `inert`,
   `<dialog>`. `closedby` nur als Verbesserung (ohne Unterstützung bleibt Knopf und Escape).
@@ -105,6 +107,7 @@ arrow-right. Inline einfügen; Abmelden nie als Icon.
 | Bottom-Sheet | Formulare auf dem Telefon; öffnen mit `openSheet()` aus `bottom-sheet.js` | components/bottom-sheet.md |
 | Tabs | Navigation zwischen Seiten, Links mit `aria-current` | components/tabs.md |
 | Segment-Umschalter | Auswahl innerhalb einer Seite, native Radios | components/segmented.md |
+| Wortmarke | „Neuer Re:hof“ + App-Name, erstes Kind im Kopf der Hülle; groß per `data-size="lg"` | components/wordmark.md |
 | App-Hülle | Kopfzeile (`topbar`) oder Seitennavigation (`sidebar`) | components/shell.md |
 | Tabelle | Daten in Zeilen; Zahlen `data-type="number"`, Beträge `"amount"` | components/table.md |
 

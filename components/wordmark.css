@@ -1,0 +1,46 @@
+/*
+ * Wortmarke — <a class="rh-wordmark" href="/">
+ *   <span class="rh-wordmark__hof">Neuer Re:hof</span><span class="rh-wordmark__app">Wunschzettel</span></a>
+ * Erstes Kind in rh-shell__header, verlinkt auf die Startseite der App. Kontrast auf surface:
+ * __hof brand ≥ 4,5:1 (fett, Hof 5,3:1); __app text-muted ≥ 5,9:1.
+ * Kein festes opsz, kein eigenes SOFT — die Schrift regelt das selbst.
+ */
+
+.rh-wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  min-block-size: var(--size-control-sm); /* Tippfläche ≥ 44 px, auch wenn beide Zeilen kürzer sind */
+  color: inherit;
+  line-height: var(--line-height-tight);
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+.rh-wordmark__hof {
+  font-size: var(--text-heading-3);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+  color: var(--color-brand);
+}
+
+.rh-wordmark__app {
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+/* Groß: Anmeldeseite, allein und zentriert. */
+.rh-wordmark[data-size="lg"] {
+  align-items: center;
+  text-align: center;
+}
+
+.rh-wordmark[data-size="lg"] .rh-wordmark__hof {
+  font-size: var(--text-heading-1);
+}
+
+.rh-wordmark[data-size="lg"] .rh-wordmark__app {
+  font-size: var(--text-body);
+}

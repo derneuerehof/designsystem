@@ -5,6 +5,11 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+### Neu
+
+- Wortmarke `rh-wordmark` (`__hof` „Neuer Re:hof“, `__app` App-Name, `data-size="lg"` für die
+  Anmeldeseite); in der App-Hülle als erstes Kind im Kopf.
+
 ### Geändert
 
 - Tabs mit Unterstrich statt Pille: aktiv 3 px in Markenfarbe, Hover 2 px, darunter eine Linie.
@@ -16,6 +21,9 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ### Behoben
 
+- Große Schrift: Tabs, Segment-Umschalter und Seitennavigation überlappen nicht mehr, sondern
+  scrollen mit Rand-Schatten; Switch, Banner, Button und Kopfzeile schieben bei 200 % die Seite
+  nicht mehr auf.
 - Bottom-Sheet: Nach dem Einblenden war das Panel Bezugsrahmen für `position: fixed` — ein
   Toast oder Popover aus dem Sheet saß mitten auf dem Panel.
 - Tabellenkopf in compact nicht mehr 13 px, sondern 14 px wie die Zellen.
