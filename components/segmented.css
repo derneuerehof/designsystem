@@ -1,0 +1,73 @@
+/*
+ * Segment-Umschalter — Auswahl INNERHALB einer Seite (Ansicht, Filter).
+ * <fieldset class="rh-segmented"> mit <legend> und <label><input type="radio">…</label>:
+ * Pfeiltasten und Gruppenlogik liefert das native Radio (F56). Seitenwechsel: tabs.css.
+ */
+
+.rh-segmented {
+  display: inline-flex;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--space-1);
+  overflow-x: auto;
+  background: var(--color-surface-muted);
+  border: 0;
+  border-radius: calc(var(--radius-control) + var(--space-1));
+}
+
+.rh-segmented > label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: var(--size-control-md);
+  min-inline-size: var(--size-control-sm);
+  padding: 0 var(--space-4);
+  font-size: var(--text-body);
+  line-height: var(--line-height-snug);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
+}
+
+/* Das Radio liegt unsichtbar über dem ganzen Segment: klickbar, fokussierbar, vorlesbar. */
+.rh-segmented > label > input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.rh-segmented > label:hover {
+  color: var(--color-text);
+}
+
+.rh-segmented > label:has(> input:checked) {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.rh-segmented > label:has(> input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.rh-segmented > label:has(> input:disabled) {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-segmented > label {
+    transition: none;
+  }
+}

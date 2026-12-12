@@ -1,0 +1,79 @@
+/*
+ * Auswahl — ein Baustein für Checkbox und Radio, inline oder als Karte.
+ * Das ganze Label ist klickbar und mindestens 44 px hoch (F35); Pfeiltasten und
+ * Gruppenlogik liefert das native Radio (F56). Gruppen gehören in <fieldset> + <legend>.
+ */
+
+.rh-choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-3);
+  align-items: center;
+  min-block-size: var(--size-control-sm);
+  padding-block: var(--space-2);
+  font-size: var(--text-body);
+  line-height: var(--line-height-snug);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* Natives Kästchen, in der Markenfarbe; sichtbar 1.25rem, die Fläche liefert das Label. */
+.rh-choice > input {
+  grid-row: span 2;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  margin: 0;
+  accent-color: var(--color-brand-solid);
+  cursor: inherit;
+}
+
+.rh-choice > input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.rh-choice__hint {
+  grid-column: 2;
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.rh-choice:has(> input:disabled) {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Karte: die ganze Fläche ist die Auswahl, z. B. Priorität. */
+.rh-choice[data-variant="card"] {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-card);
+  transition: background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
+}
+
+.rh-choice[data-variant="card"]:hover {
+  background: var(--color-neutral-soft);
+}
+
+/* Ausgewählt unterscheidet sich von Hover: Markenfläche plus Markenrand. */
+.rh-choice[data-variant="card"]:has(> input:checked) {
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand);
+}
+
+/* Der Fokusring liegt um die ganze Karte, nicht um das kleine Kästchen. */
+.rh-choice[data-variant="card"] > input:focus-visible {
+  outline: none;
+}
+
+.rh-choice[data-variant="card"]:has(> input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-choice[data-variant="card"] {
+    transition: none;
+  }
+}

@@ -1,0 +1,144 @@
+/*
+ * Button — <button> oder <a class="rh-button">.
+ * data-variant: primary (Standard) · secondary · ghost
+ * data-tone:    brand (Standard) · neutral · danger (Absicht der Aktion, nutzt --color-error-*)
+ * data-size:    sm · md (Standard) · lg → --size-control-*; nie unter 44 px
+ * Zustände:     :disabled / aria-disabled="true", aria-busy="true" (die App setzt Text und Sperre)
+ */
+
+.rh-button {
+  /* Ton: die vier Rollen des gewählten Tons. */
+  --_line: var(--color-brand);
+  --_soft: var(--color-brand-soft);
+  --_strong: var(--color-brand-strong);
+  --_solid: var(--color-brand-solid);
+  /* Primär als Standard. */
+  --_bg: var(--_solid);
+  --_fg: var(--color-on-solid);
+  --_border: transparent;
+  --_bg-hover: var(--_strong);
+  --_bg-active: color-mix(in oklch, var(--_strong), var(--color-text) 20%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-block-size: var(--size-control-md);
+  min-inline-size: var(--size-control-sm);
+  max-inline-size: 100%;
+  padding: var(--space-2) var(--space-5);
+  font: inherit;
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  text-align: center;
+  text-decoration: none;
+  /* Lange Komposita umbrechen statt überlaufen (F10); kein nowrap, keine feste Höhe. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  color: var(--_fg);
+  background: var(--_bg);
+  border: 1px solid var(--_border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
+}
+
+.rh-button[data-tone="neutral"] {
+  --_line: var(--color-neutral);
+  --_soft: var(--color-neutral-soft);
+  --_strong: var(--color-neutral-strong);
+  --_solid: var(--color-neutral-solid);
+}
+
+.rh-button[data-tone="danger"] {
+  --_line: var(--color-error);
+  --_soft: var(--color-error-soft);
+  --_strong: var(--color-error-strong);
+  --_solid: var(--color-error-solid);
+}
+
+.rh-button[data-variant="secondary"] {
+  --_bg: var(--color-surface);
+  --_fg: var(--_strong);
+  --_border: var(--color-border-control);
+  --_bg-hover: var(--_soft);
+  --_bg-active: color-mix(in oklch, var(--_soft), var(--_strong) 15%);
+}
+
+.rh-button[data-variant="secondary"][data-tone="danger"] {
+  --_border: var(--_line);
+}
+
+.rh-button[data-variant="ghost"] {
+  --_bg: transparent;
+  --_fg: var(--_strong);
+  --_bg-hover: var(--_soft);
+  --_bg-active: color-mix(in oklch, var(--_soft), var(--_strong) 15%);
+}
+
+.rh-button[data-size="sm"] {
+  min-block-size: var(--size-control-sm);
+  padding-inline: var(--space-4);
+  font-size: var(--text-small);
+}
+
+.rh-button[data-size="lg"] {
+  min-block-size: var(--size-control-lg);
+  padding-inline: var(--space-6);
+  font-size: var(--text-lead);
+}
+
+.rh-button:hover {
+  background: var(--_bg-hover);
+}
+
+.rh-button:active {
+  background: var(--_bg-active);
+}
+
+.rh-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Gesperrt über Tokens statt opacity (F42). Lieber aktiv lassen und beim Absenden erklären. */
+.rh-button:disabled,
+.rh-button[aria-disabled="true"] {
+  --_bg: var(--color-surface-muted);
+  --_bg-hover: var(--color-surface-muted);
+  --_bg-active: var(--color-surface-muted);
+  --_fg: var(--color-text-muted);
+  --_border: transparent;
+  cursor: not-allowed;
+}
+
+/* Ladezustand: Spinner vor dem Text, nicht klickbar. Text („Speichert …“) und Sperre setzt die App (F41). */
+.rh-button[aria-busy="true"] {
+  pointer-events: none;
+}
+
+.rh-button[aria-busy="true"]::before {
+  content: "";
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--radius-full);
+  animation: rh-spin var(--motion-loop) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-button {
+    transition: none;
+  }
+
+  .rh-button[aria-busy="true"]::before {
+    animation-name: rh-spinner-pulse;
+  }
+}

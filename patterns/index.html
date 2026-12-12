@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rehof-Designsystem · Pattern-Library</title>
+    <script>
+      // Theme und Dichte aus der URL, bevor etwas gemalt wird: ?theme=office&density=compact
+      const q = new URLSearchParams(location.search);
+      if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
+      if (q.get("density")) document.documentElement.dataset.density = q.get("density");
+    </script>
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      /* Nur die Hülle dieser Seite; Präfix pl- (Pattern-Library), kein Teil des Pakets. */
+      body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-base); }
+      .pl-header, .pl-main { max-width: var(--width-content); margin: 0 auto; padding: var(--space-6) var(--space-4); }
+      .pl-header { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: end; justify-content: space-between; }
+      .pl-header p { margin: 0; color: var(--color-text-secondary); }
+      .pl-switch { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+      .pl-switch label { display: grid; gap: var(--space-1); font-size: var(--text-small); }
+      .pl-switch select { font: inherit; font-size: var(--text-body); min-height: var(--size-control-md); padding: 0 var(--space-3);
+        border: 1px solid var(--color-border-control); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); }
+      .pl-main > section { margin-block: var(--space-12); }
+      .pl-demo { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: start; padding: var(--space-6);
+        background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+      .pl-demo > * { min-inline-size: 0; overflow-wrap: break-word; hyphens: auto; }
+      /* Eingebettet klebte der Kopf am Fensterrand statt an der Demo — in einer App ist die Hülle die Seite selbst. */
+      .pl-demo .rh-shell__header { position: relative; }
+      .pl-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+      .pl-swatch { display: grid; grid-template-columns: var(--space-12) 1fr; gap: var(--space-3); align-items: center;
+        font-size: var(--text-small); padding: var(--space-2); background: var(--color-surface); border-radius: var(--radius-control); }
+      .pl-swatch span:first-child { block-size: var(--space-12); border-radius: var(--radius-control); border: 1px solid var(--color-border); }
+      .pl-swatch code { font-family: var(--font-family-mono); }
+      pre { overflow-x: auto; padding: var(--space-4); background: var(--color-surface-muted); border-radius: var(--radius-control); font-size: var(--text-small); }
+      code { font-family: var(--font-family-mono); }
+    </style>
+  </head>
+  <body>
+    <header class="pl-header">
+      <div>
+        <h1>Rehof-Designsystem</h1>
+        <p>Pattern-Library · Version <span id="pl-version">…</span></p>
+      </div>
+      <form class="pl-switch" aria-label="Darstellung">
+        <label>Theme
+          <select name="theme">
+            <option value="">Hof</option>
+            <option value="office">Büro (office)</option>
+          </select>
+        </label>
+        <label>Dichte
+          <select name="density">
+            <option value="compact">kompakt (compact)</option>
+            <option value="">Standard</option>
+            <option value="kiosk">Kasse (kiosk)</option>
+          </select>
+        </label>
+      </form>
+    </header>
+
+    <main class="pl-main">
+      <section id="farben" aria-labelledby="farben-titel">
+        <h2 id="farben-titel">Farben</h2>
+        <p>Kontrast gegen <code>--color-surface</code>, live im Browser gemessen.</p>
+        <div class="pl-grid" id="pl-swatches"></div>
+      </section>
+
+      <section id="schrift" aria-labelledby="schrift-titel">
+        <h2 id="schrift-titel">Schrift</h2>
+        <div class="pl-demo" style="display: grid">
+          <p style="font-size: var(--text-heading-1); margin: 0">heading-1 · Hofversammlung</p>
+          <p style="font-size: var(--text-heading-2); margin: 0">heading-2 · Wünsche für den Sommer</p>
+          <p style="font-size: var(--text-heading-3); margin: 0">heading-3 · Ferienwohnung</p>
+          <p style="font-size: var(--text-lead); margin: 0">lead · Hier siehst du, wer wann im Haus ist.</p>
+          <p style="font-size: var(--text-body); margin: 0">body · Fließtext und Eingabefelder, nie kleiner als 16 px.</p>
+          <p style="font-size: var(--text-small); margin: 0">small · Labels, Hinweise, Fehlertexte, Pills.</p>
+        </div>
+      </section>
+
+      <section id="abstaende" aria-labelledby="abstaende-titel">
+        <h2 id="abstaende-titel">Abstände und Radien</h2>
+        <div class="pl-demo" id="pl-spaces"></div>
+      </section>
+      <section id="icons" aria-labelledby="icons-titel">
+        <h2 id="icons-titel">Icons</h2>
+        <p>16 Icons aus Lucide, Strich 2 px, Farbe über <code>currentColor</code>. Als Inline-SVG einfügen.</p>
+        <div class="pl-demo" id="pl-icons"></div>
+      </section>
+      <!-- Komponenten: je <section id="<name>" data-component> -->
+      <section id="button" data-component aria-labelledby="button-titel">
+        <h2 id="button-titel">Button</h2>
+        <p>Primär für die eine Hauptaktion, Secondary daneben, Ghost für Nebensächliches. Danger beschreibt die Absicht.</p>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button">Speichern</button>
+          <button class="rh-button" type="button" data-variant="secondary">Abbrechen</button>
+          <button class="rh-button" type="button" data-variant="ghost">Später</button>
+        </div>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" data-tone="neutral">Neutral</button>
+          <button class="rh-button" type="button" data-variant="secondary" data-tone="neutral">Neutral</button>
+          <button class="rh-button" type="button" data-variant="ghost" data-tone="neutral">Neutral</button>
+        </div>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" data-tone="danger">Wunsch löschen</button>
+          <button class="rh-button" type="button" data-variant="secondary" data-tone="danger">Wunsch löschen</button>
+          <button class="rh-button" type="button" data-variant="ghost" data-tone="danger">Wunsch löschen</button>
+        </div>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" data-size="sm">Klein</button>
+          <button class="rh-button" type="button">Mittel</button>
+          <button class="rh-button" type="button" data-size="lg">Groß</button>
+        </div>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" disabled aria-describedby="button-grund">Absenden</button>
+          <span id="button-grund">Erst ein Datum wählen.</span>
+          <button class="rh-button" type="button" aria-busy="true">Speichert …</button>
+          <a class="rh-button" data-variant="secondary" href="#button">Link als Button</a>
+        </div>
+        <div class="pl-demo" style="max-inline-size: 20rem" data-snippet>
+          <button class="rh-button" type="button">Grundstücksverwaltungsversammlung</button>
+        </div>
+      </section>
+
+      <section id="field" data-component aria-labelledby="field-titel">
+        <h2 id="field-titel">Feld</h2>
+        <p>Label über der Eingabe, Hinweis darunter. Fehler am Feld, verknüpft per <code>aria-describedby</code>.</p>
+        <div class="pl-demo" style="display: grid; max-inline-size: 28rem" data-snippet>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-name">Name</label>
+            <input class="rh-input" id="demo-name" autocomplete="name" aria-describedby="demo-name-hint" />
+            <p class="rh-field__hint" id="demo-name-hint">So, wie er auf dem Klingelschild steht.</p>
+          </div>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-tel">Telefon</label>
+            <input class="rh-input" id="demo-tel" type="tel" value="1234" aria-invalid="true" aria-describedby="demo-tel-error" />
+            <p class="rh-field__error" id="demo-tel-error">Bitte eine Nummer mit Vorwahl eingeben.</p>
+          </div>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-von">Anreise</label>
+            <input class="rh-input" id="demo-von" type="date" />
+          </div>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-notiz">Notiz</label>
+            <textarea class="rh-input" id="demo-notiz"></textarea>
+          </div>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-aus">Mitgliedsnummer</label>
+            <input class="rh-input" id="demo-aus" value="R-0142" disabled aria-describedby="demo-aus-grund" />
+            <p class="rh-field__hint" id="demo-aus-grund">Vergibt das Büro, nicht änderbar.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="select" data-component aria-labelledby="select-titel">
+        <h2 id="select-titel">Select</h2>
+        <p>Natives <code>&lt;select&gt;</code> — Tastatur, Screenreader und Telefon-Auswahl liefert der Browser.</p>
+        <div class="pl-demo" style="display: grid; max-inline-size: 28rem" data-snippet>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-quartier">Quartier</label>
+            <div class="rh-select">
+              <select id="demo-quartier">
+                <option>Hofgebäude</option>
+                <option>Ferienwohnung</option>
+                <option>Scheune</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="choice" data-component aria-labelledby="choice-titel">
+        <h2 id="choice-titel">Auswahl</h2>
+        <p>Checkboxen und Radios, inline oder als Karte. Das ganze Label ist klickbar.</p>
+        <div class="pl-demo" style="display: grid; max-inline-size: 28rem" data-snippet>
+          <fieldset style="border: 0; margin: 0; padding: 0">
+            <legend class="rh-field__label">Priorität</legend>
+            <label class="rh-choice" data-variant="card">
+              <input type="radio" name="demo-prio" value="1" checked />
+              <span class="rh-choice__label">Erste Wahl</span>
+              <span class="rh-choice__hint">Wird zuerst berücksichtigt.</span>
+            </label>
+            <label class="rh-choice" data-variant="card">
+              <input type="radio" name="demo-prio" value="2" />
+              <span class="rh-choice__label">Zweite Wahl</span>
+              <span class="rh-choice__hint">Falls die erste nicht klappt.</span>
+            </label>
+          </fieldset>
+          <label class="rh-choice">
+            <input type="checkbox" checked />
+            <span class="rh-choice__label">Mit Hund</span>
+          </label>
+          <label class="rh-choice">
+            <input type="checkbox" disabled />
+            <span class="rh-choice__label">Barrierefrei (in diesem Quartier nicht möglich)</span>
+          </label>
+        </div>
+      </section>
+
+      <section id="switch" data-component aria-labelledby="switch-titel">
+        <h2 id="switch-titel">Switch</h2>
+        <p>Für Einstellungen, die sofort wirken. Für Formulare, die erst abgeschickt werden: Checkbox.</p>
+        <div class="pl-demo" style="display: grid" data-snippet>
+          <label class="rh-switch">
+            <input type="checkbox" role="switch" checked />
+            <span>Erinnerungen per Mail</span>
+          </label>
+          <label class="rh-switch">
+            <input type="checkbox" role="switch" />
+            <span>Wochenübersicht am Montag</span>
+          </label>
+        </div>
+      </section>
+      <section id="card" data-component aria-labelledby="card-titel">
+        <h2 id="card-titel">Karte</h2>
+        <p>Fasst Zusammengehöriges. Klickbar nur als <code>&lt;a class="rh-card"&gt;</code>.</p>
+        <div class="pl-demo" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr))" data-snippet>
+          <article class="rh-card">
+            <h3 class="rh-card__title">Hofgebäude</h3>
+            <p>6 Betten · Erdgeschoss · mit Garten</p>
+          </article>
+          <a class="rh-card" href="#card">
+            <h3 class="rh-card__title">Ferienwohnung</h3>
+            <p>4 Betten · Obergeschoss</p>
+          </a>
+        </div>
+      </section>
+
+      <section id="pill" data-component aria-labelledby="pill-titel">
+        <h2 id="pill-titel">Pill</h2>
+        <p>Zustand an einem Eintrag. Die App ordnet ihren Status einem Ton zu.</p>
+        <div class="pl-demo" data-snippet>
+          <span class="rh-pill">Entwurf</span>
+          <span class="rh-pill" data-tone="brand">Mitglied</span>
+          <span class="rh-pill" data-tone="success">Bezahlt</span>
+          <span class="rh-pill" data-tone="warning">Offen</span>
+          <span class="rh-pill" data-tone="error">Storniert</span>
+          <span class="rh-pill" data-tone="info">Angefragt</span>
+        </div>
+      </section>
+
+      <section id="banner" data-component aria-labelledby="banner-titel">
+        <h2 id="banner-titel">Banner</h2>
+        <p>Hinweis in der Seite. Bei Fehlern nach dem Absenden: <code>role="alert"</code>, Fokus dorthin, Links zu den Feldern.</p>
+        <div class="pl-demo" style="display: grid" data-snippet>
+          <div class="rh-banner" role="status">
+            <p class="rh-banner__title">Die Buchungsrunde läuft</p>
+            <p>Wünsche kannst du bis Sonntag eintragen.</p>
+          </div>
+          <div class="rh-banner" data-tone="success" role="status">
+            <p>Gespeichert. Deine Partei sieht den Wunsch jetzt im Kalender.</p>
+          </div>
+          <div class="rh-banner" data-tone="warning" role="status">
+            <p>Noch 3 Nächte in deinem Kontingent.</p>
+          </div>
+          <div class="rh-banner" data-tone="error" role="alert" tabindex="-1">
+            <p class="rh-banner__title">Zwei Angaben fehlen</p>
+            <p><a href="#demo-tel">Telefon</a> · <a href="#demo-von">Anreise</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="empty-state" data-component aria-labelledby="empty-state-titel">
+        <h2 id="empty-state-titel">Leerzustand</h2>
+        <div class="pl-demo" style="display: block" data-snippet>
+          <div class="rh-empty-state">
+            <p class="rh-empty-state__title">Noch keine Wünsche</p>
+            <p>Trag ein, wann du gern auf dem Hof wärst — die anderen sehen es im Kalender.</p>
+            <div class="rh-empty-state__action">
+              <a class="rh-button" href="#empty-state">Wunsch eintragen</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="details" data-component aria-labelledby="details-titel">
+        <h2 id="details-titel">Details</h2>
+        <div class="pl-demo" style="display: block" data-snippet>
+          <details class="rh-details">
+            <summary>Wie wird gelost?</summary>
+            <p>Bei Überbuchung entscheidet eine öffentliche Losnummer die Reihenfolge.</p>
+          </details>
+          <details class="rh-details">
+            <summary>Wer sieht meine Wünsche?</summary>
+            <p>Alle Mitglieder sehen den Kalender, mit Namen.</p>
+          </details>
+        </div>
+      </section>
+      <section id="spinner" data-component aria-labelledby="spinner-titel">
+        <h2 id="spinner-titel">Spinner</h2>
+        <div class="pl-demo" data-snippet>
+          <span class="rh-spinner" role="status">Wird geladen …</span>
+        </div>
+      </section>
+
+      <section id="skeleton" data-component aria-labelledby="skeleton-titel">
+        <h2 id="skeleton-titel">Skeleton</h2>
+        <p>Platzhalter, solange Daten laden; Größe setzt die App.</p>
+        <div class="pl-demo" style="display: grid; max-inline-size: 28rem" data-snippet>
+          <span class="rh-skeleton" aria-hidden="true" style="block-size: 2rem; inline-size: 60%"></span>
+          <span class="rh-skeleton" aria-hidden="true"></span>
+          <span class="rh-skeleton" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section id="toast" data-component aria-labelledby="toast-titel">
+        <h2 id="toast-titel">Toast</h2>
+        <p>Bestätigung nach einer erfolgreichen Aktion, unten mittig, mindestens 6 s. Nie für Fehler.</p>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" data-variant="secondary" id="demo-toast-open">Toast zeigen</button>
+        </div>
+      </section>
+      <section id="dialog" data-component aria-labelledby="dialog-titel">
+        <h2 id="dialog-titel">Dialog und SidePanel</h2>
+        <p>Dialog für kurze Entscheidungen, SidePanel für Bearbeiten neben einer Liste. Öffnen mit <code>showModal()</code>.</p>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" data-variant="secondary" data-open="demo-dialog">Bestätigung öffnen</button>
+          <button class="rh-button" type="button" data-variant="secondary" data-tone="danger" data-open="demo-dialog-danger">Löschen bestätigen</button>
+          <button class="rh-button" type="button" data-variant="secondary" data-open="demo-side">Details bearbeiten</button>
+
+          <dialog class="rh-dialog" id="demo-dialog" closedby="any" aria-labelledby="demo-dialog-title">
+            <form method="dialog">
+              <div class="rh-dialog__header">
+                <h2 class="rh-dialog__title" id="demo-dialog-title">Quartier wechseln?</h2>
+                <button class="rh-dialog__close" type="submit" value="abbrechen" aria-label="Schließen">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+              </div>
+              <div class="rh-dialog__body"><p>Dein Wunsch zieht ins Hofgebäude um. Die Nächte bleiben gleich.</p></div>
+              <div class="rh-dialog__footer">
+                <button class="rh-button" data-variant="secondary" value="abbrechen">Abbrechen</button>
+                <button class="rh-button" value="ok">Wechseln</button>
+              </div>
+            </form>
+          </dialog>
+
+          <dialog class="rh-dialog" id="demo-dialog-danger" closedby="any" aria-labelledby="demo-danger-title">
+            <form method="dialog">
+              <div class="rh-dialog__header">
+                <h2 class="rh-dialog__title" id="demo-danger-title">Wunsch vom 12. Juli löschen?</h2>
+                <button class="rh-dialog__close" type="submit" value="abbrechen" aria-label="Schließen">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+              </div>
+              <div class="rh-dialog__body"><p>Die 5 Nächte gehen zurück in euer Kontingent.</p></div>
+              <div class="rh-dialog__footer">
+                <button class="rh-button" data-variant="secondary" value="abbrechen">Abbrechen</button>
+                <button class="rh-button" data-tone="danger" value="loeschen">Wunsch löschen</button>
+              </div>
+            </form>
+          </dialog>
+
+          <dialog class="rh-dialog" id="demo-side" data-variant="side" closedby="closerequest" aria-labelledby="demo-side-title">
+            <form method="dialog">
+              <div class="rh-dialog__header">
+                <h2 class="rh-dialog__title" id="demo-side-title">Mitglied bearbeiten</h2>
+                <button class="rh-dialog__close" type="submit" value="abbrechen" aria-label="Schließen">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+              </div>
+              <div class="rh-dialog__body">
+                <div class="rh-field">
+                  <label class="rh-field__label" for="demo-side-name">Name</label>
+                  <input class="rh-input" id="demo-side-name" value="Nina Weber" />
+                </div>
+              </div>
+              <div class="rh-dialog__footer">
+                <button class="rh-button" data-variant="secondary" value="abbrechen">Abbrechen</button>
+                <button class="rh-button" value="speichern">Speichern</button>
+              </div>
+            </form>
+          </dialog>
+        </div>
+      </section>
+      <section id="bottom-sheet" data-component aria-labelledby="bottom-sheet-titel">
+        <h2 id="bottom-sheet-titel">Bottom-Sheet</h2>
+        <p>Formulare und längere Inhalte auf dem Telefon. Öffnen mit <code>openSheet()</code> aus <code>bottom-sheet.js</code>.</p>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" data-sheet="demo-sheet-a">Sheet öffnen</button>
+
+          <div class="rh-sheet" id="demo-sheet-a" hidden>
+            <div class="rh-sheet__scrim"></div>
+            <div class="rh-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="demo-sheet-a-title">
+              <div class="rh-sheet__header">
+                <h2 class="rh-sheet__title" id="demo-sheet-a-title">Wunsch eintragen</h2>
+                <button class="rh-sheet__close" type="button" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+              </div>
+              <div class="rh-sheet__body">
+                <div class="rh-field">
+                  <label class="rh-field__label" for="demo-sheet-a-name">Wer kommt?</label>
+                  <input class="rh-input" id="demo-sheet-a-name" />
+                </div>
+                <p><button class="rh-button" type="button" data-variant="secondary" data-sheet="demo-sheet-b">Quartier wählen</button></p>
+              </div>
+              <div class="rh-sheet__footer">
+                <button class="rh-button rh-sheet__close" type="button" data-variant="secondary">Abbrechen</button>
+                <button class="rh-button" type="button" id="demo-sheet-a-save">Entwurf merken</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rh-sheet" id="demo-sheet-b" hidden>
+            <div class="rh-sheet__scrim"></div>
+            <div class="rh-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="demo-sheet-b-title">
+              <div class="rh-sheet__header">
+                <h2 class="rh-sheet__title" id="demo-sheet-b-title">Quartier</h2>
+                <button class="rh-sheet__close" type="button" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+              </div>
+              <div class="rh-sheet__body">
+                <p>Hofgebäude oder Ferienwohnung — die Auswahl folgt.</p>
+              </div>
+              <div class="rh-sheet__footer">
+                <button class="rh-button rh-sheet__close" type="button" data-variant="secondary">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="tabs" data-component aria-labelledby="tabs-titel">
+        <h2 id="tabs-titel">Tabs</h2>
+        <p>Navigation zwischen Seiten: Links mit <code>aria-current="page"</code>.</p>
+        <div class="pl-demo" data-snippet>
+          <nav class="rh-tabs" aria-label="Bereiche">
+            <a href="#tabs" aria-current="page">Kalender</a>
+            <a href="#tabs">Meine Wünsche</a>
+            <a href="#tabs">Regeln</a>
+          </nav>
+        </div>
+      </section>
+
+      <section id="segmented" data-component aria-labelledby="segmented-titel">
+        <h2 id="segmented-titel">Segment-Umschalter</h2>
+        <p>Auswahl innerhalb einer Seite, mit nativen Radios — Pfeiltasten wechseln.</p>
+        <div class="pl-demo" data-snippet>
+          <fieldset class="rh-segmented">
+            <legend class="rh-visually-hidden">Ansicht</legend>
+            <label><input type="radio" name="demo-ansicht" value="uebersicht" checked />Übersicht</label>
+            <label><input type="radio" name="demo-ansicht" value="wohnung" />Wohnung</label>
+            <label><input type="radio" name="demo-ansicht" value="hof" />Hof</label>
+          </fieldset>
+        </div>
+      </section>
+
+      <section id="shell" data-component aria-labelledby="shell-titel">
+        <h2 id="shell-titel">App-Hülle</h2>
+        <p>Kopfzeile für Mitglieder (<code>topbar</code>), Seitennavigation fürs Büro (<code>sidebar</code>, ab 64rem links).</p>
+        <div class="pl-demo" style="display: grid" data-snippet>
+          <div class="rh-shell" data-variant="topbar" id="demo-shell-top" style="min-block-size: 20rem">
+            <header class="rh-shell__header">
+              <strong>Wunschzettel</strong>
+              <a class="rh-button" data-variant="ghost" data-size="sm" href="#shell">Abmelden</a>
+            </header>
+            <nav class="rh-shell__nav rh-tabs" aria-label="Hauptnavigation">
+              <a href="#shell" aria-current="page">Kalender</a>
+              <a href="#shell">Meine Wünsche</a>
+            </nav>
+            <div class="rh-shell__main"><p>Inhalt der Seite.</p></div>
+          </div>
+
+          <div class="rh-shell" data-variant="sidebar" id="demo-shell-side" style="min-block-size: 20rem">
+            <header class="rh-shell__header">
+              <strong>Hofbüro</strong>
+              <a class="rh-button" data-variant="ghost" data-size="sm" href="#shell">Abmelden</a>
+            </header>
+            <nav class="rh-shell__nav" aria-label="Büro">
+              <a href="#shell" aria-current="page">Mitglieder</a>
+              <a href="#shell">Buchungen</a>
+              <a href="#shell">Abrechnung</a>
+            </nav>
+            <div class="rh-shell__main"><p>Inhalt der Seite.</p></div>
+          </div>
+        </div>
+      </section>
+      <section id="table" data-component aria-labelledby="table-titel">
+        <h2 id="table-titel">Tabelle</h2>
+        <p>Kopf klebt, Zahlen rechtsbündig, Beträge in Mono. Schmal scrollt die Tabelle, nicht die Seite.</p>
+        <div class="pl-demo" style="display: block" data-snippet>
+          <div class="rh-table">
+            <table>
+              <caption class="rh-visually-hidden">Buchungen im Juli</caption>
+              <thead>
+                <tr>
+                  <th scope="col" aria-sort="ascending"><button type="button">Partei</button></th>
+                  <th scope="col">Quartier</th>
+                  <th scope="col" data-type="number">Nächte</th>
+                  <th scope="col" data-type="amount">Betrag</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Bauer</td><td>Hofgebäude</td><td data-type="number">5</td><td data-type="amount">210,00 €</td></tr>
+                <tr><td>Lindner</td><td>Ferienwohnung</td><td data-type="number">12</td><td data-type="amount">1.044,50 €</td></tr>
+                <tr><td>Weber</td><td>Scheune</td><td data-type="number">3</td><td data-type="amount">96,00 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="rh-toast" popover="manual" id="demo-toast" data-tone="success">
+      <p role="status"></p>
+      <button class="rh-toast__action" type="button" id="demo-toast-undo">Rückgängig</button>
+      <button class="rh-toast__close" type="button" aria-label="Schließen" id="demo-toast-close">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+
+    <script type="module">
+      import { tokenColor, contrastRatio } from "./contrast.js";
+
+      const form = document.querySelector(".pl-switch");
+      form.theme.value = document.documentElement.dataset.theme ?? "";
+      form.density.value = document.documentElement.dataset.density ?? "";
+      form.addEventListener("change", () => {
+        const q = new URLSearchParams();
+        if (form.theme.value) q.set("theme", form.theme.value);
+        if (form.density.value) q.set("density", form.density.value);
+        location.search = q.toString();
+      });
+
+      fetch("../package.json").then((r) => r.json()).then((p) => (document.getElementById("pl-version").textContent = p.version));
+
+      // Snippet unter jeder Demo, aus ihrem eigenen HTML — so laufen Beispiel und Code nie auseinander.
+      for (const demo of document.querySelectorAll("[data-snippet]")) {
+        const pre = document.createElement("pre");
+        const code = pre.appendChild(document.createElement("code"));
+        const lines = demo.innerHTML.split("\n").filter((l) => l.trim());
+        const indent = Math.min(...lines.map((l) => l.match(/^ */)[0].length));
+        code.textContent = lines.map((l) => l.slice(indent)).join("\n");
+        pre.tabIndex = 0;
+        pre.setAttribute("aria-label", "HTML-Beispiel");
+        demo.after(pre);
+      }
+
+      for (const b of document.querySelectorAll("[data-open]")) b.onclick = () => document.getElementById(b.dataset.open).showModal();
+
+      // Bottom-Sheet: Auslöser ausdrücklich übergeben — Safari fokussiert Buttons beim Klick nicht.
+      import("../js/bottom-sheet.js").then(({ openSheet }) => {
+        for (const b of document.querySelectorAll("[data-sheet]")) b.onclick = () => openSheet(document.getElementById(b.dataset.sheet), { trigger: b });
+      });
+      document.getElementById("demo-sheet-a-save").onclick = () => showToast(document.getElementById("demo-toast"), "Entwurf gemerkt.");
+
+      // Toast — dieselben Zeilen wie in components/toast.md.
+      function showToast(toast, text, ms = 6000) {
+        const status = toast.querySelector('[role="status"]');
+        const hide = () => toast.hidePopover();
+        // Ein Zeitgeber je Toast: ein neuer Aufruf startet die 6 s neu, statt vom alten geschlossen zu werden.
+        const start = () => {
+          clearTimeout(toast.rhTimer);
+          if (!toast.matches(":hover, :focus-within")) toast.rhTimer = setTimeout(hide, ms);
+        };
+        status.textContent = "";
+        if (!toast.matches(":popover-open")) toast.showPopover();
+        // Text erst im nächsten Frame: eine Live-Region, die mit ihrem Inhalt zugleich erscheint, liest VoiceOver oft nicht vor.
+        requestAnimationFrame(() => (status.textContent = text));
+        start();
+        toast.onmouseenter = toast.onfocusin = () => clearTimeout(toast.rhTimer);
+        // Erst im nächsten Frame prüfen, ob Maus oder Fokus noch drin sind.
+        toast.onmouseleave = toast.onfocusout = () => requestAnimationFrame(start);
+        toast.querySelector(".rh-toast__close").onclick = hide;
+      }
+      document.getElementById("demo-toast-open").onclick = () => showToast(document.getElementById("demo-toast"), "Wunsch gelöscht.");
+      document.getElementById("demo-toast-undo").onclick = () => (window.demoUndo = (window.demoUndo ?? 0) + 1);
+
+      const tones = ["neutral", "brand", "success", "warning", "error", "info"];
+      const tokens = [
+        "bg", "surface", "surface-muted", "skeleton", "border", "border-control",
+        "text", "text-secondary", "text-muted", "on-solid", "focus", "focus-inverse",
+        ...tones.flatMap((t) => [t, `${t}-soft`, `${t}-strong`, `${t}-solid`]),
+        "inverse-surface", "inverse-text", "inverse-text-muted", "inverse-accent", "inverse-border",
+      ].map((n) => `--color-${n}`);
+      const surface = tokenColor("--color-surface");
+      document.getElementById("pl-swatches").innerHTML = tokens
+        .map((t) => `<div class="pl-swatch"><span style="background: var(${t})"></span>
+          <span><code>${t}</code><br />${contrastRatio(tokenColor(t), surface).toFixed(2)}:1</span></div>`)
+        .join("");
+
+      document.getElementById("pl-spaces").innerHTML = [1, 2, 3, 4, 6, 8, 12]
+        .map((n) => `<span style="display:inline-block; inline-size: var(--space-${n}); block-size: var(--space-${n}); background: var(--color-brand-soft); border: 1px solid var(--color-brand)" title="--space-${n}"></span>`)
+        .concat(["control", "card", "sheet", "full"].map((r) => `<span style="display:inline-block; inline-size: var(--space-12); block-size: var(--space-12); border: 2px solid var(--color-border-control); border-radius: var(--radius-${r})" title="--radius-${r}"></span>`))
+        .join("");
+
+      const icons = ["close", "chevron-left", "chevron-right", "chevron-down", "plus", "minus", "check", "info",
+        "warning", "error", "calendar", "user", "search", "menu", "external", "arrow-right"];
+      Promise.all(icons.map((n) => fetch(`../icons/${n}.svg`).then((r) => r.text()))).then((svgs) => {
+        document.getElementById("pl-icons").innerHTML = svgs
+          .map((svg, i) => `<figure style="margin:0; display:grid; justify-items:center; gap:var(--space-1); font-size:var(--text-small)">${svg}<figcaption>${icons[i]}</figcaption></figure>`)
+          .join("");
+      });
+    </script>
+  </body>
+</html>

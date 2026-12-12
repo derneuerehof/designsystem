@@ -1,0 +1,67 @@
+/*
+ * Select — natives <select> in einer Hülle, die den Pfeil trägt.
+ * Der Pfeil ist ein Icon per mask-image, gefärbt über ein Token (F25) — kein Hex im Data-URI.
+ */
+
+.rh-select {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+}
+
+.rh-select > select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--size-control-md);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3) calc(var(--space-3) + var(--size-icon) + var(--space-2));
+  /*
+   * 16 px ist die Untergrenze: darunter zoomt iOS beim Antippen hinein, und die
+   * Optionsliste — die das Betriebssystem aus dieser Größe ableitet — wird winzig.
+   */
+  font: inherit;
+  font-size: var(--text-body);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Die Größe hier zu wiederholen ist nicht überflüssig: Chrome zieht die Liste teils aus der Option. */
+.rh-select option {
+  font-size: var(--text-body);
+}
+
+.rh-select::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-3);
+  margin-block: auto;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  background-color: var(--color-text-muted);
+  mask: url("../icons/chevron-down.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.rh-select > select:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.rh-select > select[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.rh-select > select:disabled {
+  /* iOS dunkelt gesperrte Eingaben per opacity ab und färbt den Text selbst — beides zurücknehmen (F42). */
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  cursor: not-allowed;
+}

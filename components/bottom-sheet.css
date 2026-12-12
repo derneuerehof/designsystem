@@ -1,0 +1,146 @@
+/*
+ * Bottom-Sheet — Formulare und längere Inhalte auf dem Telefon.
+ * <div class="rh-sheet" hidden> mit Scrim und Panel als Geschwistern; öffnen und schließen
+ * über js/bottom-sheet.js (Fokus, inert, Scroll-Sperre, Escape, Stapel).
+ */
+
+.rh-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sheet);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.rh-sheet[hidden] {
+  display: none;
+}
+
+.rh-sheet__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+  animation: rh-fade-in var(--motion-base) var(--ease-out) both;
+}
+
+/* iOS Safari erzeugt Klicks auf Nicht-Bedienelementen nur mit Zeiger — ohne ihn schlösse das Tippen daneben nicht. */
+.rh-sheet:not([data-dismiss="explicit"]) .rh-sheet__scrim {
+  cursor: pointer;
+}
+
+.rh-sheet__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: min(var(--width-sheet), 100%);
+  max-block-size: 92dvh;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  box-shadow: var(--shadow-modal);
+  overflow-wrap: break-word;
+  animation: rh-sheet-in var(--motion-slow) var(--ease-out) both;
+}
+
+.rh-sheet__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-3);
+}
+
+.rh-sheet__title {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--text-heading-3);
+  line-height: var(--line-height-snug);
+  text-wrap: balance;
+}
+
+.rh-sheet__title:focus {
+  outline: none;
+}
+
+/* Nur der Inhalt scrollt; Kopf und Fuß mit „Abbrechen“ bleiben in Reichweite. */
+.rh-sheet__body {
+  flex: 1;
+  padding: 0 var(--space-5) var(--space-4);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.rh-sheet__footer {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5) max(var(--space-5), env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--color-border);
+}
+
+/* Schließen-Kreuz im Kopf: quadratisch 44 × 44. Ein „Abbrechen“-Button mit derselben Klasse behält seinen Button-Stil. */
+.rh-sheet__close:not(.rh-button) {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--size-control-sm);
+  block-size: var(--size-control-sm);
+  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+  padding: 0;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-muted);
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.rh-sheet__close:not(.rh-button) svg {
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+}
+
+.rh-sheet__close:not(.rh-button):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Ausgang: kürzer, ease-in. Danach setzt das Modul hidden. */
+.rh-sheet[data-closing] .rh-sheet__scrim {
+  animation: rh-sheet-fade-out var(--motion-base) var(--ease-in) both;
+}
+
+.rh-sheet[data-closing] .rh-sheet__panel {
+  animation: rh-sheet-out var(--motion-base) var(--ease-in) both;
+}
+
+@keyframes rh-sheet-in {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes rh-sheet-out {
+  to {
+    translate: 0 100%;
+  }
+}
+
+@keyframes rh-sheet-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Reduzierte Bewegung: nur Deckkraft, kein Hereinschieben. */
+@media (prefers-reduced-motion: reduce) {
+  .rh-sheet__panel {
+    animation-name: rh-fade-in;
+  }
+
+  .rh-sheet[data-closing] .rh-sheet__panel {
+    animation-name: rh-sheet-fade-out;
+  }
+}

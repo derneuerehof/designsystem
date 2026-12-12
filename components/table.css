@@ -1,0 +1,135 @@
+/*
+ * Tabelle — <div class="rh-table"> um eine <table>. Der Wrapper scrollt (waagerecht auf
+ * schmalen Schirmen, senkrecht ab 75dvh); darin klebt der Kopf. Schatten am Rand zeigen,
+ * dass es seitlich weitergeht.
+ */
+
+.rh-table {
+  /* Ein Kopf klebt nur am nächsten scrollenden Vorfahren — deshalb scrollt der Wrapper auch senkrecht. */
+  max-block-size: 75dvh;
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  /*
+   * Rand-Schatten ohne JavaScript: die Abdeckungen (local) wandern mit dem Inhalt und
+   * verdecken die Schatten (scroll), solange man am Anfang bzw. Ende steht.
+   */
+  background:
+    linear-gradient(to right, var(--color-surface) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--color-surface) 30%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in oklch, var(--color-text) 18%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in oklch, var(--color-text) 18%, transparent), transparent) right / 0.75rem 100% no-repeat scroll,
+    var(--color-surface);
+}
+
+.rh-table > table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.rh-table :is(th, td) {
+  padding: var(--space-2) var(--space-3);
+  text-align: start;
+  vertical-align: middle;
+  /*
+   * Keine Silbentrennung: sie quetschte schmale Spalten, bis Namen zerfielen („Lind-ner“).
+   * Zellen brechen nur an Leerzeichen; wird die Tabelle zu breit, scrollt sie im eigenen Rahmen.
+   */
+  overflow-wrap: break-word;
+  hyphens: manual;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.rh-table :is(td, tbody th) {
+  /* Höhe einer Zeile folgt der Dichte (bei Tabellenzellen wirkt height als Mindesthöhe). */
+  block-size: var(--size-control-md);
+  font-size: var(--text-body);
+  color: var(--color-text);
+}
+
+.rh-table tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+/*
+ * Spaltenkopf: Satzschreibung, klein, halbfett, gedämpft — keine Versalien (F8). Nur thead:
+ * Zeilenköpfe (<th scope="row">) sind Zellen und kleben nicht.
+ * Lange Köpfe dürfen trennen, kurze Wörter nicht (hyphenate-limit-chars; Safari trennt ohne Grenze).
+ */
+.rh-table thead th {
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+}
+
+html[data-density="compact"] .rh-table :is(td, tbody th) {
+  font-size: var(--text-small);
+}
+
+html[data-density="compact"] .rh-table thead th {
+  font-size: var(--text-caption);
+}
+
+/* Zahlen rechtsbündig. Fraunces hat keine Tabellenziffern — Beträge daher in Mono (F52). */
+.rh-table :is(th, td):is([data-type="number"], [data-type="amount"]) {
+  text-align: end;
+}
+
+.rh-table td[data-type="amount"] {
+  font-family: var(--font-family-mono);
+  white-space: nowrap;
+}
+
+/* Sortierkopf: Button im th, aria-sort am th. */
+.rh-table th > button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: var(--size-control-sm);
+  min-inline-size: var(--size-control-sm);
+  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1);
+  padding: 0 var(--space-2);
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.rh-table th > button:hover {
+  color: var(--color-text);
+  background: var(--color-neutral-soft);
+}
+
+.rh-table th > button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.rh-table th:is([aria-sort="ascending"], [aria-sort="descending"]) {
+  color: var(--color-text);
+}
+
+.rh-table th:is([aria-sort="ascending"], [aria-sort="descending"]) > button::after {
+  content: "";
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  background-color: currentColor;
+  mask: url("../icons/chevron-down.svg") center / contain no-repeat;
+}
+
+.rh-table th[aria-sort="ascending"] > button::after {
+  rotate: 180deg;
+}

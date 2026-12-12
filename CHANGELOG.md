@@ -1,0 +1,22 @@
+# Changelog
+
+Alle sichtbaren Änderungen stehen hier, nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
+Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine Minor-Version brechen.
+
+## Unreleased
+
+### Hinzugefügt
+
+- Paketgerüst und Prüfskript (`pnpm check`).
+- Vorläufige Tokens (Namen endgültig, Werte aus dem Wunschzettel), Fraunces selbst gehostet, `base.css`, 16 Icons.
+- Button (`rh-button`).
+- Formular: Feld (`rh-field`, `rh-input`), Select (`rh-select`), Auswahl (`rh-choice`), Switch (`rh-switch`).
+- Inhalt: Karte (`rh-card`), Pill (`rh-pill`), Banner (`rh-banner`), Leerzustand (`rh-empty-state`), Details (`rh-details`).
+- Rückmeldung: Spinner (`rh-spinner`), Skeleton (`rh-skeleton`), Toast (`rh-toast`).
+- Dialog und SidePanel (`rh-dialog`, `data-variant="side"`).
+- Bottom-Sheet (`rh-sheet`) mit `bottom-sheet.js` (`openSheet`, `closeSheet`, Ereignis `rh-sheet-close`).
+- Navigation: Tabs (`rh-tabs`), Segment-Umschalter (`rh-segmented`), App-Hülle (`rh-shell`).
+- Tabelle (`rh-table`) mit klebendem Kopf, Sortierkopf, Zahlen- und Betragsspalten.
+- `AGENTS.md` mit Regeln, Glossar, Overlay-Tabelle und Komponententabelle; README mit Einbindung und Browser-Grenzen.
+- Vergleichsbilder und axe-Prüfung für geöffnete Overlays (Dialog, SidePanel, Sheet, Toast).
+- CI (Prüfskript, Unit-Tests, Paketliste, Playwright im Container), Release-Workflow mit Archiv und Pattern-Library, Dependabot.

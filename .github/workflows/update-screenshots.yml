@@ -1,0 +1,30 @@
+name: Vergleichsbilder aktualisieren
+
+# Von Hand auf einem Branch auslösen, wenn sich das Aussehen gewollt geändert hat.
+# Hinweis: Ein Push mit GITHUB_TOKEN startet keine neue CI — danach den PR einmal neu anstoßen.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  aktualisieren:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm screenshots:update
+      - name: Geänderte Bilder committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/__screenshots__
+          if git diff --cached --quiet; then echo "Keine Änderungen."; exit 0; fi
+          git commit -m "chore: Vergleichsbilder aktualisiert"
+          git push

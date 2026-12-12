@@ -1,0 +1,50 @@
+/* Details — aufklappbarer Abschnitt mit natürlichem <details>/<summary>. */
+
+.rh-details {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.rh-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: var(--size-control-sm);
+  padding-block: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+  list-style: none;
+  cursor: pointer;
+}
+
+.rh-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.rh-details > summary::after {
+  content: "";
+  flex: none;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  background-color: var(--color-text-secondary);
+  mask: url("../icons/chevron-down.svg") center / contain no-repeat;
+  transition: transform var(--motion-base) var(--ease-out);
+}
+
+.rh-details[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.rh-details > summary:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.rh-details > :not(summary) {
+  margin-block: 0 var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-details > summary::after {
+    transition: none;
+  }
+}

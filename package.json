@@ -1,0 +1,42 @@
+{
+  "name": "@derneuerehof/designsystem",
+  "version": "0.0.0",
+  "description": "Gemeinsames Designsystem für die Apps des Rehofs: Tokens, Komponentenklassen, ein JS-Modul.",
+  "license": "MIT",
+  "type": "module",
+  "repository": "github:derneuerehof/designsystem",
+  "packageManager": "pnpm@10.29.3",
+  "files": [
+    "index.css",
+    "base.css",
+    "tokens/",
+    "fonts/",
+    "components/",
+    "icons/",
+    "js/",
+    "AGENTS.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": "./index.css",
+    "./base.css": "./base.css",
+    "./tokens/*": "./tokens/*",
+    "./fonts/*": "./fonts/*",
+    "./components/*": "./components/*",
+    "./icons/*": "./icons/*",
+    "./bottom-sheet.js": "./js/bottom-sheet.js",
+    "./AGENTS.md": "./AGENTS.md"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "check:pack": "node scripts/check-pack.mjs",
+    "test:unit": "node --test \"scripts/*.test.mjs\" \"patterns/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "test:e2e:container": "node scripts/in-container.mjs pnpm exec playwright test",
+    "screenshots:update": "node scripts/in-container.mjs pnpm exec playwright test --update-snapshots=all --grep @visual"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0"
+  }
+}

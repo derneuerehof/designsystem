@@ -1,0 +1,166 @@
+/*
+ * Dialog — <dialog class="rh-dialog"> mit showModal(): kurze Bestätigung oder Entscheidung.
+ * data-variant="side": SidePanel rechts, für Detailansicht/Bearbeiten neben einer Liste (Büro).
+ * Fokus, Escape, Top Layer und Fokus-Rückgabe liefert der Browser.
+ * closedby="any" ohne Eingaben, closedby="closerequest" mit Eingaben — nur Verbesserung.
+ */
+
+/* Hinter einem modalen Dialog scrollt die Seite nicht mit (F39). */
+html:has(dialog[open]:modal) {
+  overflow: hidden;
+}
+
+.rh-dialog {
+  box-sizing: border-box;
+  inline-size: min(var(--width-dialog), calc(100% - var(--space-8)));
+  max-block-size: calc(100% - var(--space-8));
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 0;
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-modal);
+  overflow-wrap: break-word;
+  /* Ein- und Ausgang (F51): nur Deckkraft und Versatz. */
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--motion-base) var(--ease-out),
+    translate var(--motion-base) var(--ease-out),
+    display var(--motion-base) allow-discrete,
+    overlay var(--motion-base) allow-discrete;
+}
+
+.rh-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.rh-dialog:not([open]) {
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-in);
+}
+
+@starting-style {
+  .rh-dialog[open] {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+/* Die übliche <form method="dialog"> als einziges Kind darf das Spaltenlayout nicht brechen. */
+.rh-dialog > form {
+  display: contents;
+}
+
+.rh-dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+.rh-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) 0;
+}
+
+.rh-dialog__title {
+  margin: 0;
+  font-size: var(--text-heading-3);
+  line-height: var(--line-height-snug);
+  text-wrap: balance;
+}
+
+/* Schließen: quadratisch 44 × 44 (F35). */
+.rh-dialog__close {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--size-control-sm);
+  block-size: var(--size-control-sm);
+  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+  padding: 0;
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.rh-dialog__close svg {
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+}
+
+.rh-dialog__close:hover {
+  background: var(--color-neutral-soft);
+}
+
+.rh-dialog__close:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.rh-dialog__body {
+  flex: 1;
+  padding: var(--space-4) var(--space-5);
+  overflow: auto;
+}
+
+.rh-dialog__body > :first-child {
+  margin-block-start: 0;
+}
+
+.rh-dialog__body > :last-child {
+  margin-block-end: 0;
+}
+
+/*
+ * Nebeneinander: „Abbrechen“ links, Primär rechts. Wird es zu eng, bricht die Reihe so um,
+ * dass die Primäraktion oben steht (wrap-reverse, F39).
+ */
+.rh-dialog__footer {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+/* SidePanel: rechts angedockt, volle Höhe. */
+.rh-dialog[data-variant="side"] {
+  inline-size: min(var(--width-sidepanel), 100%);
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0 0 0 auto;
+  border-radius: var(--radius-sheet) 0 0 var(--radius-sheet);
+}
+
+.rh-dialog[data-variant="side"]:not([open]) {
+  translate: 2rem 0;
+}
+
+@starting-style {
+  .rh-dialog[data-variant="side"][open] {
+    translate: 2rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-dialog,
+  .rh-dialog:not([open]),
+  .rh-dialog[data-variant="side"]:not([open]) {
+    translate: none;
+  }
+
+  @starting-style {
+    .rh-dialog[open],
+    .rh-dialog[data-variant="side"][open] {
+      translate: none;
+    }
+  }
+}

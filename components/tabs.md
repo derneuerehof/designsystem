@@ -1,0 +1,27 @@
+# Tabs
+
+Navigation zwischen Seiten eines Bereichs, als Reihe von Links.
+
+```html
+<nav class="rh-tabs" aria-label="Bereiche">
+  <a href="/kalender" aria-current="page">Kalender</a>
+  <a href="/wuensche">Meine Wünsche</a>
+  <a href="/regeln">Regeln</a>
+</nav>
+```
+
+## Zustände
+
+- aktuelle Seite: `aria-current="page"` am Link (setzt die App beim Rendern).
+
+## Barrierefreiheit
+
+- Links, keine `role="tab"`: jeder Eintrag ist eine eigene Seite mit eigener Adresse.
+- `aria-label` am `<nav>`, wenn es mehrere Navigationen auf der Seite gibt.
+- Zu viele Einträge für die Breite: die Reihe scrollt waagerecht, die Seite nicht.
+
+## Tu / Lass
+
+- **Tu:** 2–5 kurze Einträge.
+- **Tu:** für Auswahl innerhalb einer Seite den Segment-Umschalter (`segmented.md`) nehmen.
+- **Lass:** Tabs, die per JavaScript nur Inhalte ein- und ausblenden.

@@ -1,0 +1,20 @@
+/*
+ * Skeleton — Platzhalter, solange Daten laden. Bewusst gedämpft: das Gerüst überbrückt die
+ * Wartezeit, es konkurriert nicht mit dem, was gleich darin steht. Größe setzt die App.
+ */
+
+.rh-skeleton {
+  display: block;
+  inline-size: 100%;
+  block-size: 1lh;
+  background: var(--color-skeleton);
+  border-radius: var(--radius-control);
+  animation: rh-skeleton calc(var(--motion-loop) * 1.4) ease-in-out infinite;
+}
+
+/* Nur Deckkraft — bleibt auch bei reduzierter Bewegung, ein Puls ist keine Bewegung im Raum (F58). */
+@keyframes rh-skeleton {
+  50% {
+    opacity: 0.45;
+  }
+}

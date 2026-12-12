@@ -1,0 +1,108 @@
+/*
+ * Feld — Label, Eingabe (rh-input auf <input>/<textarea>), Hinweis, Fehler.
+ * Fehler: aria-invalid="true" auf der Eingabe, Fehlertext per aria-describedby (F43).
+ */
+
+.rh-field {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.rh-field__label {
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.rh-field__hint,
+.rh-field__error {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: var(--line-height-snug);
+}
+
+.rh-field__hint {
+  color: var(--color-text-secondary);
+}
+
+/* Fehler nie nur über Farbe: Icon und Text (F43). */
+.rh-field__error {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  color: var(--color-error-strong);
+}
+
+.rh-field__error::before {
+  content: "";
+  flex: none;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  background-color: currentColor;
+  mask: url("../icons/error.svg") center / contain no-repeat;
+}
+
+.rh-input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  /* Nötig, aber für input[type=date] auf iOS allein nicht genug — siehe appearance unten. */
+  min-inline-size: 0;
+  min-block-size: var(--size-control-md);
+  padding: var(--space-2) var(--space-3);
+  /*
+   * 16 px sind hier keine Geschmacksfrage: Safari auf iOS zoomt die Seite, sobald
+   * ein fokussiertes Feld kleiner als 16 px schreibt (F54).
+   */
+  font: inherit;
+  font-size: var(--text-body);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background: var(--color-surface);
+  /* Der Rand zeigt, wo das Feld ist: ≥ 3:1 (F11). Der alte Rand kam auf 1,23:1. */
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  /*
+   * Der eigentliche Riegel gegen überlaufende Datumsfelder auf dem iPhone: ein
+   * natives input[type=date] trägt dort eine intrinsische Mindestbreite, die
+   * width:100% + min-width:0 nicht unterschreiten. appearance:none nimmt sie ihm;
+   * der Datumswähler öffnet beim Tippen unverändert.
+   */
+  appearance: none;
+}
+
+/* Auch der Wert selbst trägt auf WebKit/iOS eine eigene Mindestbreite. */
+.rh-input::-webkit-date-and-time-value {
+  min-inline-size: 0;
+  text-align: start;
+}
+
+textarea.rh-input {
+  min-block-size: calc(var(--size-control-md) * 2);
+  padding-block: var(--space-3);
+  resize: vertical;
+}
+
+.rh-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.rh-input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.rh-field:has([aria-invalid="true"]) .rh-input[aria-invalid="true"],
+.rh-input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* Gesperrt über Tokens, nicht opacity (F42). */
+.rh-input:disabled {
+  /* iOS dunkelt gesperrte Eingaben per opacity ab und färbt den Text selbst — beides zurücknehmen (F42). */
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  cursor: not-allowed;
+}

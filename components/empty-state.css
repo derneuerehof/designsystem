@@ -1,0 +1,26 @@
+/* Leerzustand — sagt immer, was als Nächstes zu tun ist (F46). */
+
+.rh-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--color-text-secondary);
+  overflow-wrap: break-word;
+}
+
+.rh-empty-state > * {
+  margin: 0;
+  max-inline-size: 36rem;
+}
+
+.rh-empty-state__title {
+  font-size: var(--text-heading-3);
+  line-height: var(--line-height-snug);
+  color: var(--color-text);
+}
+
+.rh-empty-state__action {
+  margin-block-start: var(--space-2);
+}

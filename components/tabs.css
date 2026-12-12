@@ -1,0 +1,56 @@
+/*
+ * Tabs — Navigation zwischen Seiten: <nav class="rh-tabs"> mit Links, aktuelle Seite per
+ * aria-current="page". Keine role="tab": das sind Seitenwechsel, keine Reiter auf einer Seite.
+ * Gleiche Optik wie der Segment-Umschalter (segmented.css), der innerhalb einer Seite auswählt.
+ */
+
+.rh-tabs {
+  display: inline-flex;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: var(--space-1);
+  overflow-x: auto;
+  background: var(--color-surface-muted);
+  border-radius: calc(var(--radius-control) + var(--space-1));
+}
+
+.rh-tabs > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: var(--size-control-md);
+  min-inline-size: var(--size-control-sm);
+  padding: 0 var(--space-4);
+  font-size: var(--text-body);
+  line-height: var(--line-height-snug);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: var(--radius-control);
+  transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
+}
+
+.rh-tabs > a:hover {
+  color: var(--color-text);
+}
+
+.rh-tabs > a[aria-current="page"] {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+/* Der Ring sitzt innen: außen schnitte ihn der scrollende Container ab. */
+.rh-tabs > a:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-tabs > a {
+    transition: none;
+  }
+}

@@ -1,0 +1,63 @@
+/*
+ * Karte — <article>/<section>; als <a class="rh-card"> klickbar mit Pfeil (F45).
+ * Kein container-type hier: in Flex- oder Inline-Umgebungen fiele die Karte sonst auf Breite 0 (F33).
+ */
+
+.rh-card {
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: var(--space-5);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.rh-card__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-heading-3);
+  line-height: var(--line-height-snug);
+}
+
+.rh-card > :last-child {
+  margin-block-end: 0;
+}
+
+/* Klickbare Karte: die ganze Fläche ist der Link, der Pfeil zeigt es an. Keine klickbaren <div>. */
+a.rh-card {
+  position: relative;
+  padding-inline-end: calc(var(--space-5) + var(--size-icon) + var(--space-3));
+  text-decoration: none;
+  transition: border-color var(--motion-fast) var(--ease-out);
+}
+
+a.rh-card::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-5);
+  margin-block: auto;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  background-color: var(--color-brand);
+  mask: url("../icons/arrow-right.svg") center / contain no-repeat;
+}
+
+a.rh-card:hover {
+  border-color: var(--color-border-control);
+}
+
+a.rh-card:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.rh-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,24 @@
+/* Rehof-Designsystem: ein Import für alles. Reihenfolge: fonts → tokens → base → components. */
+@import "fonts/fonts.css";
+@import "tokens/primitives.css";
+@import "tokens/semantic.css";
+@import "base.css";
+@import "components/button.css";
+@import "components/field.css";
+@import "components/select.css";
+@import "components/choice.css";
+@import "components/switch.css";
+@import "components/card.css";
+@import "components/pill.css";
+@import "components/banner.css";
+@import "components/empty-state.css";
+@import "components/details.css";
+@import "components/spinner.css";
+@import "components/skeleton.css";
+@import "components/toast.css";
+@import "components/dialog.css";
+@import "components/bottom-sheet.css";
+@import "components/tabs.css";
+@import "components/segmented.css";
+@import "components/shell.css";
+@import "components/table.css";
