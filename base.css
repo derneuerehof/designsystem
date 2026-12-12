@@ -1,8 +1,8 @@
 /*
  * Basis: kleiner Reset, Typografie, Fokus, Links, Auswahl, Hilfsklassen, Animationen.
  *
- * Die Abschnitte Typografie, Fokus, Links und Auswahl sind VORLÄUFIG und gehören
- * der Design-Sitzung (Branch design/hof-palette); ihr PR ersetzt genau diese vier.
+ * Die Abschnitte Typografie, Fokus, Links und Auswahl kommen aus der Design-Sitzung
+ * (Begründungen: docs/design/ENTSCHEIDUNGEN.md).
  */
 
 /* ══ Reset ══ */
@@ -33,35 +33,41 @@ button,
 
 /* ══ Typografie ══ */
 
-/*
- * 100 % statt Pixel: Wer im Browser eine größere Schrift einstellt, bekommt sie.
- * Alle Größen-Tokens sind rem und wachsen mit (Korrektur-Spec F2).
- */
 html {
+  /* 100 %, nicht 16px: Die Schriftgröße folgt der Einstellung im Browser (alles darunter in rem). */
   font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   color-scheme: light;
   font-family: var(--font-family-base);
   line-height: var(--line-height-normal);
   color: var(--color-text);
   background: var(--color-bg);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  /* Optische Größe folgt der Schriftgröße; nur SOFT wird gesetzt, nie ein festes opsz (F3). */
+  /*
+   * Fraunces richtig ansteuern: Die optische Größe (opsz) folgt der Schriftgröße von selbst —
+   * kleine Schrift bekommt offenere Formen, große feinere. Deshalb NIRGENDS ein festes "opsz".
+   * Gesetzt wird nur SOFT, über --font-soft (Standard 50, s. semantic.css).
+   * ss01 getrennt über font-feature-settings: sonst überschreiben sich die beiden Eigenschaften.
+   */
   font-optical-sizing: auto;
-  font-variation-settings: "SOFT" var(--font-soft, 50);
-  font-feature-settings: "ss01"; /* Fraunces: rundere Grundformen */
+  font-variation-settings: "SOFT" var(--font-soft);
+  font-feature-settings: "ss01";
+  caret-color: var(--color-brand);
+  accent-color: var(--color-brand);
+}
+
+body {
+  font-size: var(--text-body);
 }
 
 h1,
 h2,
 h3 {
+  margin: 0;
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-snug);
   letter-spacing: -0.01em;
   text-wrap: balance;
-  hyphens: auto;
-  overflow-wrap: break-word;
-  margin: 0;
 }
 
 h1 {
@@ -76,9 +82,40 @@ h3 {
   font-size: var(--text-heading-3);
 }
 
+/* Lange deutsche Wörter („Belegungskalender“, „Mitgliederversammlung“) dürfen umbrechen. */
+h1,
+h2,
+h3,
+td,
+th {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/*
+ * Eingabefelder schreiben in --text-body (16 px), nie kleiner: Safari auf iOS zoomt sonst beim
+ * Fokus die ganze Seite. `font: inherit` im Reset allein reicht nicht — erbt ein Feld aus einem
+ * kleinen Container, kommt der Zoom zurück.
+ */
+input,
+select,
+textarea {
+  font-size: var(--text-body);
+}
+
 /* ══ Fokus ══ */
 
-/* Ein Ring für alles; der Abstand legt ihn auf die umgebende Fläche (F34). */
+/*
+ * Ein Fokusring für alles: 3 px in --color-focus, 2 px Abstand — der Ring liegt damit auf der
+ * umgebenden Fläche (F34). Nie `outline: none` ohne Ersatz. Auf dunklen Flächen setzt der
+ * Container `--color-focus: var(--color-focus-inverse)`.
+ */
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
@@ -87,9 +124,9 @@ h3 {
 /* ══ Links ══ */
 
 /*
- * Nur Links ohne Klasse, und über :where ohne Spezifität: so überschreibt ein
- * Hover hier nie .rh-button oder eine andere Klasse (F14). Im Fließtext immer
- * unterstrichen — Farbe allein reicht nicht (F13, WCAG 1.4.1).
+ * Links im Fließtext: unterstrichen (Farbe allein reicht nicht, F13, WCAG 1.4.1) und in -strong
+ * (≥ 4,5:1 auch auf surface-muted). :where() hält die Spezifität bei null, und :not([class])
+ * lässt gestaltete Links (.rh-button, .rh-card) in Ruhe — a:hover überschreibt nie einen Button (F14).
  */
 :where(a:not([class])) {
   color: var(--color-brand-strong);
@@ -104,9 +141,9 @@ h3 {
 
 /* ══ Auswahl ══ */
 
+/* Leicht getönt statt brand-soft: markierter Text bleibt auch auf brand-soft-Flächen sichtbar. */
 ::selection {
-  background: var(--color-brand-soft);
-  color: var(--color-text);
+  background: color-mix(in oklch, var(--color-brand) 22%, transparent);
 }
 
 /* ══ Hilfsklassen ══ */

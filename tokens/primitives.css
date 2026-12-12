@@ -1,56 +1,99 @@
 /*
- * Primitive Tokens — nur Farbrampen.
+ * Primitive Tokens — NUR Farbrampen. Palette „Lehm“.
+ * Warm und erdig wie der Sandgrund von re-hof.de: Neutrale mit Lehmton, Fehler in dunklem Weinrot, Fokus in dunklem Ziegel.
  *
- * VORLÄUFIG — Werte aus dem Wunschzettel (src/styles/tokens/primitives.css und
- * app-tokens.css), Namen nach Korrektur-Spec Anhang A. Wird durch den PR der
- * Design-Sitzung (Branch design/hof-palette) ersetzt: warme Hof-Palette in OKLCH.
- * Die Stufen 0 und 750 gibt es nur in diesem Übergangsstand.
+ * Komponenten benutzen diese Tokens NIE direkt, sondern nur semantic.css (dort stehen auch alle
+ * Skalen). Werte in OKLCH, Hex nur als Kommentar. Erzeugt mit scripts/palette.mjs im Design-Lab;
+ * wer eine Stufe ändert, lässt danach die Kontrastprüfung laufen.
  *
- * Komponenten benutzen diese Tokens NIE; sie sehen nur tokens/semantic.css
- * (das Prüfskript erzwingt das).
+ * Nummerierung: gleiche Stufe ≈ gleiche Helligkeit über alle Rampen (50 hellste … 900 dunkelste).
+ * Deshalb trägt dieselbe Stufe in jeder Rampe dieselbe Rolle (100 = Hinweisfläche,
+ * 600 = Grundton/gefüllte Fläche, 700 = Text auf Hinweisfläche) und erfüllt dieselben Kontrastziele.
  */
 
 :root {
-  /* Ziegel — Marke */
-  --brick-50: #fff7ed;
-  --brick-100: #f7ede8;
-  --brick-700: #b84020;
-  --brick-800: #9a3412;
-  --brick-900: #8c3018;
+  /* ── brick: Marke, Ziegel. brick-600 ist exakt das bisherige #b84020 (Weiß darauf 5,54:1). ── */
+  --brick-50: oklch(0.985 0.007 48); /* #fef9f6 */
+  --brick-100: oklch(0.945 0.028 45.9); /* #fee8de */
+  --brick-200: oklch(0.905 0.05 43.8); /* #fed6c5 */
+  --brick-300: oklch(0.855 0.08 41.8); /* #febfa7 */
+  --brick-400: oklch(0.74 0.153 39.7); /* #fa855d */
+  --brick-500: oklch(0.64 0.17 37.6); /* #df5e36 */
+  --brick-600: oklch(0.537 0.161 35.5); /* #b84020 */
+  --brick-700: oklch(0.46 0.153 34.7); /* #9b2b0d */
+  --brick-800: oklch(0.37 0.127 33.8); /* #741b06 */
+  --brick-900: oklch(0.24 0.085 33); /* #3f0801 */
 
-  /* Lehm — Neutrale (vorläufig noch reines Grau) */
-  --loam-0: #ffffff;
-  --loam-50: #f5f5f5;
-  --loam-100: #f2f2f2;
-  --loam-200: #e8e8e8;
-  --loam-300: #d8d8d8;
-  --loam-500: #888888;
-  --loam-600: #6b6b6b;
-  --loam-700: #555555;
-  --loam-750: #3f3f3f;
-  --loam-800: #2b2b2b;
-  --loam-900: #1a1a1a;
+  /* ── loam: Neutrale, Lehm/Hafer — Grau mit leichtem Ziegelstich (Hof). ── */
+  --loam-50: oklch(0.985 0.007 72); /* #fdf9f5 */
+  --loam-100: oklch(0.935 0.007 72); /* #ece9e4 */
+  --loam-200: oklch(0.905 0.007 72); /* #e3dfdb */
+  --loam-300: oklch(0.845 0.009 72); /* #d0cbc6 */
+  --loam-400: oklch(0.74 0.01 72); /* #afaaa4 */
+  --loam-500: oklch(0.64 0.012 72); /* #918b84 */
+  --loam-600: oklch(0.54 0.012 72); /* #736e67 */
+  --loam-700: oklch(0.49 0.01 72); /* #64605a */
+  --loam-800: oklch(0.37 0.009 72); /* #433f3b */
+  --loam-900: oklch(0.24 0.007 72); /* #211f1c */
 
-  /* Oliv — Erfolg */
-  --olive-50: #f0fdf4;
-  --olive-500: #16a34a;
-  --olive-700: #15803d;
-  --olive-800: #166534;
+  /* ── stone: Neutrale des Büros (data-theme="office") — dieselben Helligkeiten wie loam, kaum Chroma:
+   *    kühler und ruhiger, ohne die Hof-Wärme ganz zu verlieren. ── */
+  --stone-50: oklch(0.985 0.002 72); /* #fbfaf9 */
+  --stone-100: oklch(0.935 0.002 72); /* #eae9e8 */
+  --stone-200: oklch(0.905 0.002 72); /* #e0dfde */
+  --stone-300: oklch(0.845 0.003 72); /* #cdccca */
+  --stone-400: oklch(0.74 0.003 72); /* #acaaa9 */
+  --stone-500: oklch(0.64 0.004 72); /* #8e8c89 */
+  --stone-600: oklch(0.54 0.004 72); /* #706e6c */
+  --stone-700: oklch(0.49 0.003 72); /* #61605f */
+  --stone-800: oklch(0.37 0.003 72); /* #413f3e */
+  --stone-900: oklch(0.24 0.002 72); /* #201f1e */
 
-  /* Ocker — Warnung */
-  --ochre-50: #fef3cd;
-  --ochre-500: #d97706;
-  --ochre-800: #92400e;
-  --ochre-900: #78350f;
+  /* ── olive: Erfolg ── */
+  --olive-50: oklch(0.985 0.025 125); /* #f6fdeb */
+  --olive-100: oklch(0.945 0.045 125); /* #e6f3d2 */
+  --olive-200: oklch(0.905 0.06 125); /* #d6e7bc */
+  --olive-300: oklch(0.855 0.075 125); /* #c4d9a3 */
+  --olive-400: oklch(0.74 0.09 125); /* #9eb576 */
+  --olive-500: oklch(0.64 0.1 125); /* #7e9751 */
+  --olive-600: oklch(0.54 0.1 125); /* #617933 */
+  --olive-700: oklch(0.46 0.09 125); /* #4d6023 */
+  --olive-800: oklch(0.37 0.075 125); /* #374615 */
+  --olive-900: oklch(0.24 0.055 125); /* #192303 */
 
-  /* Karmin — Fehler */
-  --crimson-50: #fee2e2;
-  --crimson-500: #dc2626;
-  --crimson-700: #b91c1c;
-  --crimson-800: #991b1b;
+  /* ── ochre: Warnung. Dunkle Stufen drehen zum Braun, sonst wird Ocker grünstichig. ── */
+  --ochre-50: oklch(0.985 0.015 85); /* #fffaef */
+  --ochre-100: oklch(0.945 0.053 82.8); /* #feeac5 */
+  --ochre-200: oklch(0.905 0.072 80.7); /* #f9dbaa */
+  --ochre-300: oklch(0.855 0.09 78.5); /* #f0c98b */
+  --ochre-400: oklch(0.74 0.108 76.3); /* #d2a158 */
+  --ochre-500: oklch(0.64 0.12 74.2); /* #b78029 */
+  --ochre-600: oklch(0.54 0.112 72); /* #96620b */
+  --ochre-700: oklch(0.46 0.097 68.7); /* #7b4c08 */
+  --ochre-800: oklch(0.37 0.08 65.3); /* #5c3504 */
+  --ochre-900: oklch(0.24 0.053 62); /* #311801 */
 
-  /* Schiefer — Info */
-  --slate-100: #dbeafe;
-  --slate-600: #0891b2;
-  --slate-800: #1e40af;
+  /* ── crimson: Fehler. Zum Karmin verschoben, damit er sich vom Ziegel abhebt (ΔE ≥ 0,08, s. check). ── */
+  --crimson-50: oklch(0.985 0.007 12); /* #fff8f9 */
+  --crimson-100: oklch(0.945 0.027 12); /* #fee6e8 */
+  --crimson-200: oklch(0.905 0.048 12); /* #fed3d7 */
+  --crimson-300: oklch(0.855 0.077 12); /* #fdbbc2 */
+  --crimson-400: oklch(0.74 0.157 12); /* #fd7c90 */
+  --crimson-500: oklch(0.64 0.2 12); /* #eb476b */
+  --crimson-600: oklch(0.54 0.2 12); /* #c71e4f */
+  --crimson-700: oklch(0.46 0.178 12); /* #a30b3d */
+  --crimson-800: oklch(0.37 0.143 12); /* #79062b */
+  --crimson-900: oklch(0.24 0.093 12); /* #400213 */
+
+  /* ── slate: Info (Schiefer). Der einzige Info-Ton. ── */
+  --slate-50: oklch(0.985 0.007 245); /* #f6fbff */
+  --slate-100: oklch(0.945 0.024 245); /* #e0effc */
+  --slate-200: oklch(0.905 0.033 245); /* #cee3f5 */
+  --slate-300: oklch(0.855 0.041 245); /* #bad3e9 */
+  --slate-400: oklch(0.74 0.049 245); /* #92afc8 */
+  --slate-500: oklch(0.64 0.055 245); /* #7090ac */
+  --slate-600: oklch(0.54 0.055 245); /* #53728d */
+  --slate-700: oklch(0.46 0.049 245); /* #415b72 */
+  --slate-800: oklch(0.37 0.041 245); /* #2d4254 */
+  --slate-900: oklch(0.24 0.03 245); /* #13212d */
 }
