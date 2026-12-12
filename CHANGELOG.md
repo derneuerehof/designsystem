@@ -14,3 +14,4 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 - Inhalt: Karte (`rh-card`), Pill (`rh-pill`), Banner (`rh-banner`), Leerzustand (`rh-empty-state`), Details (`rh-details`).
 - Rückmeldung: Spinner (`rh-spinner`), Skeleton (`rh-skeleton`), Toast (`rh-toast`).
 - Dialog und SidePanel (`rh-dialog`, `data-variant="side"`).
+- Bottom-Sheet (`rh-sheet`) mit `bottom-sheet.js` (`openSheet`, `closeSheet`, Ereignis `rh-sheet-close`).

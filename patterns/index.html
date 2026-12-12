@@ -370,6 +370,50 @@
           </dialog>
         </div>
       </section>
+      <section id="bottom-sheet" data-component aria-labelledby="bottom-sheet-titel">
+        <h2 id="bottom-sheet-titel">Bottom-Sheet</h2>
+        <p>Formulare und längere Inhalte auf dem Telefon. Öffnen mit <code>openSheet()</code> aus <code>bottom-sheet.js</code>.</p>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" data-sheet="demo-sheet-a">Sheet öffnen</button>
+
+          <div class="rh-sheet" id="demo-sheet-a" hidden>
+            <div class="rh-sheet__scrim"></div>
+            <div class="rh-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="demo-sheet-a-title">
+              <div class="rh-sheet__header">
+                <h2 class="rh-sheet__title" id="demo-sheet-a-title">Wunsch eintragen</h2>
+                <button class="rh-sheet__close" type="button" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+              </div>
+              <div class="rh-sheet__body">
+                <div class="rh-field">
+                  <label class="rh-field__label" for="demo-sheet-a-name">Wer kommt?</label>
+                  <input class="rh-input" id="demo-sheet-a-name" />
+                </div>
+                <p><button class="rh-button" type="button" data-variant="secondary" data-sheet="demo-sheet-b">Quartier wählen</button></p>
+              </div>
+              <div class="rh-sheet__footer">
+                <button class="rh-button rh-sheet__close" type="button" data-variant="secondary">Abbrechen</button>
+                <button class="rh-button" type="button" id="demo-sheet-a-save">Entwurf merken</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rh-sheet" id="demo-sheet-b" hidden>
+            <div class="rh-sheet__scrim"></div>
+            <div class="rh-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="demo-sheet-b-title">
+              <div class="rh-sheet__header">
+                <h2 class="rh-sheet__title" id="demo-sheet-b-title">Quartier</h2>
+                <button class="rh-sheet__close" type="button" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+              </div>
+              <div class="rh-sheet__body">
+                <p>Hofgebäude oder Ferienwohnung — die Auswahl folgt.</p>
+              </div>
+              <div class="rh-sheet__footer">
+                <button class="rh-button rh-sheet__close" type="button" data-variant="secondary">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <div class="rh-toast" popover="manual" id="demo-toast" data-tone="success">
@@ -408,6 +452,12 @@
       }
 
       for (const b of document.querySelectorAll("[data-open]")) b.onclick = () => document.getElementById(b.dataset.open).showModal();
+
+      // Bottom-Sheet: Auslöser ausdrücklich übergeben — Safari fokussiert Buttons beim Klick nicht.
+      import("../js/bottom-sheet.js").then(({ openSheet }) => {
+        for (const b of document.querySelectorAll("[data-sheet]")) b.onclick = () => openSheet(document.getElementById(b.dataset.sheet), { trigger: b });
+      });
+      document.getElementById("demo-sheet-a-save").onclick = () => showToast(document.getElementById("demo-toast"), "Entwurf gemerkt.");
 
       // Toast — dieselben Zeilen wie in components/toast.md.
       function showToast(toast, text, ms = 6000) {
