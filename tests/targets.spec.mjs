@@ -39,3 +39,34 @@ test("125 % ohne horizontalen Überlauf", async ({ page }) => {
   await page.addStyleTag({ content: "html { font-size: 125% }" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+/** Tabs, Segmente und Navigationseinträge, deren Text über den eigenen Rand läuft. */
+const overflowingLabels = (page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll(".rh-tabs > a, .rh-segmented > label, .rh-shell__nav a")]
+      .filter((el) => el.checkVisibility() && el.scrollWidth > el.clientWidth + 1)
+      .map((el) => `${el.textContent.trim()} ${el.scrollWidth}>${el.clientWidth}`),
+  );
+
+for (const [width, size] of [[390, "125%"], [390, "200%"], [320, "100%"]]) {
+  test(`Navigationsbeschriftungen überlappen nicht (${width} px, ${size})`, async ({ page }) => {
+    await open(page, { width });
+    await page.addStyleTag({ content: `html { font-size: ${size} }` });
+    expect(await overflowingLabels(page)).toEqual([]);
+  });
+}
+
+test("200 % ohne horizontalen Überlauf, auch ohne Silbentrennung", async ({ page }) => {
+  await open(page, { width: 390 });
+  // Ohne Trenn-Wörterbuch (z. B. Linux-WebKit) dürfen lange Wörter nichts aufschieben.
+  await page.addStyleTag({ content: "html { font-size: 200% } * { hyphens: manual !important; }" });
+  expect(await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth])).toEqual([390, 390]);
+});
+
+test("waagerecht scrollende Navigationen zeigen Rand-Schatten", async ({ page }) => {
+  await open(page, { width: 390 });
+  const attachments = await page.evaluate(() =>
+    [".rh-tabs", ".rh-segmented", '.rh-shell[data-variant="sidebar"] .rh-shell__nav'].map((sel) => [sel, getComputedStyle(document.querySelector(sel)).backgroundAttachment]),
+  );
+  for (const [sel, att] of attachments) expect(att, sel).toMatch(/local.*scroll|scroll.*local/);
+});

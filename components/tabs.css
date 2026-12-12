@@ -11,11 +11,19 @@
   max-inline-size: 100%;
   padding: var(--space-1);
   overflow-x: auto;
-  background: var(--color-surface-muted);
+  /* Rand-Schatten zeigen, dass es seitlich weitergeht (Technik wie in table.css). */
+  background:
+    linear-gradient(to right, var(--color-surface-muted) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--color-surface-muted) 30%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in oklch, var(--color-text) 22%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in oklch, var(--color-text) 22%, transparent), transparent) right / 0.75rem 100% no-repeat scroll,
+    var(--color-surface-muted);
   border-radius: calc(var(--radius-control) + var(--space-1));
 }
 
 .rh-tabs > a {
+  /* Nicht schrumpfen: sonst läuft der Text (nowrap) über den Nachbarn, statt dass die Reihe scrollt. */
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;

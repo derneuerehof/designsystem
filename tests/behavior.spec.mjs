@@ -106,7 +106,8 @@ test.describe("dialog", () => {
     const side = page.locator("#demo-side");
     // Erst nach dem Einblenden messen (es schiebt sich 2rem von rechts herein).
     await expect.poll(async () => { const b = await side.boundingBox(); return Math.round(b.x + b.width); }).toBe(1280);
-    expect((await side.boundingBox()).width).toBeLessThanOrEqual(28 * 16);
+    // WebKit liefert Bruchteile (448.00006); halbes Pixel Spielraum.
+    expect((await side.boundingBox()).width).toBeLessThanOrEqual(28 * 16 + 0.5);
   });
 
   test("destruktive Bestätigung: Danger-Knopf mit Verb", async ({ page }) => {

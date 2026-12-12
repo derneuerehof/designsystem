@@ -17,9 +17,10 @@
       .pl-header, .pl-main { max-width: var(--width-content); margin: 0 auto; padding: var(--space-6) var(--space-4); }
       .pl-header { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: end; justify-content: space-between; }
       .pl-header p { margin: 0; color: var(--color-text-secondary); }
+      .pl-header > * { min-inline-size: 0; overflow-wrap: break-word; }
       .pl-switch { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-      .pl-switch label { display: grid; gap: var(--space-1); font-size: var(--text-small); }
-      .pl-switch select { font: inherit; font-size: var(--text-body); min-height: var(--size-control-md); padding: 0 var(--space-3);
+      .pl-switch label { display: grid; gap: var(--space-1); min-inline-size: 0; max-inline-size: 100%; font-size: var(--text-small); }
+      .pl-switch select { inline-size: 100%; max-inline-size: 100%; font: inherit; font-size: var(--text-body); min-height: var(--size-control-md); padding: 0 var(--space-3);
         border: 1px solid var(--color-border-control); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); }
       /* Abstände nur über gap: base.css setzt p { margin: 0 }, Komponenten hängen nicht an Browser-Abständen. */
       .pl-main > section { display: grid; gap: var(--space-4); margin-block: var(--space-12); }
@@ -32,7 +33,7 @@
       .pl-demo > * { min-inline-size: 0; overflow-wrap: break-word; hyphens: auto; }
       /* Eingebettet klebte der Kopf am Fensterrand statt an der Demo — in einer App ist die Hülle die Seite selbst. */
       .pl-demo .rh-shell__header { position: relative; }
-      .pl-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+      .pl-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); }
       .pl-swatch { display: grid; grid-template-columns: var(--space-12) 1fr; gap: var(--space-3); align-items: center;
         font-size: var(--text-small); padding: var(--space-2); background: var(--color-surface); border-radius: var(--radius-control); }
       .pl-swatch span:first-child { block-size: var(--space-12); border-radius: var(--radius-control); border: 1px solid var(--color-border); }
@@ -239,7 +240,7 @@
           <h2 id="card-titel">Karte</h2>
           <p>Fasst Zusammengehöriges. Klickbar nur als <code>&lt;a class="rh-card"&gt;</code>.</p>
         </header>
-        <div class="pl-demo" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr))" data-snippet>
+        <div class="pl-demo" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr))" data-snippet>
           <article class="rh-card">
             <h3 class="rh-card__title">Hofgebäude</h3>
             <p>6 Betten · Erdgeschoss · mit Garten</p>
