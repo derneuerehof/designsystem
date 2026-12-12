@@ -1,27 +1,43 @@
 /*
- * Fraunces, selbst gehostet — keine Anfrage an Google, in keiner App
- * (LG München I, 3 O 17493/20: Google Fonts überträgt die IP jedes Besuchers).
+ * Fraunces, selbst gehostet (SIL OFL 1.1, s. OFL.txt). Kein Request an Google — in keiner App
+ * (LG München I, 3 O 17493/20: Google Fonts von Google-Servern verletzt die DSGVO).
  *
- * VORLÄUFIG — die Datei stammt aus dem Wunschzettel (next/font, Latin, Achsen
- * SOFT · opsz · wght). Endgültige Datei, Kursive und Fallback-Messwerte liefert
- * die Design-Sitzung (Branch design/hof-palette). SIL OFL 1.1, siehe OFL.txt.
+ * Quelle: github.com/google/fonts ofl/fraunces, variabel. Auf Latin gekürzt (enthält ä ö ü ß „ “ – … €),
+ * Achsen opsz 9–144 · wght 400–700 · SOFT 0–100; WONK fest auf 0 (ss01 steuert die Alternativformen).
+ * Normal 111,8 KiB (Budget 120 KiB); die Kursive ist eine eigene Datei und lädt erst, wenn kursiver Text
+ * tatsächlich auf der Seite steht.
+ *
+ * Preload nur für reines HTML und Django-Templates (im <head>, vor dem CSS); Bundler wie
+ * Vite/Next binden die Datei selbst ein (z. B. next/font/local), s. README:
+ *   <link rel="preload" href="…/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
  */
+@font-face {
+  font-family: "Fraunces";
+  src: url("fraunces-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
 
 @font-face {
   font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 100 900;
+  src: url("fraunces-latin-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("fraunces-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Georgia, auf Fraunces' Maße gezogen, damit der Wechsel nach dem Laden kaum verschiebt. Messwerte: vorläufig. */
+/*
+ * Fallback, bis Fraunces geladen ist: Georgia, auf Fraunces vermessen (Messung im Design-Lab, s. docs/design/ENTSCHEIDUNGEN.md;
+ * Fließtext-Einstellung opsz 16 · wght 400 · SOFT 50, deutscher Beispieltext). Damit hat die
+ * Zeile vor und nach dem Wechsel fast dieselbe Breite und Höhe — der Text springt nicht.
+ * size-adjust ab Safari 17; ascent/descent-override sind Verbesserung (ohne: Zeilen minimal anders).
+ */
 @font-face {
   font-family: "Fraunces Fallback";
   src: local("Georgia");
-  size-adjust: 100%;
-  ascent-override: 90%;
-  descent-override: 22%;
+  size-adjust: 105.21%;
+  ascent-override: 92.96%;
+  descent-override: 24.24%;
+  line-gap-override: 0%;
 }

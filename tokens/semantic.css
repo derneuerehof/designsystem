@@ -1,94 +1,145 @@
 /*
- * Semantische Tokens — die öffentliche API für Komponenten.
+ * Semantische Tokens und Skalen — die API für Komponenten.
  *
- * VORLÄUFIG — Werte aus dem Wunschzettel, Namen nach Korrektur-Spec Anhang A
- * (abschließend: was hier nicht steht, gibt es nicht). Wird durch den PR der
- * Design-Sitzung (Branch design/hof-palette) ersetzt; die Namen bleiben.
+ * Komponenten benutzen NUR Tokens aus dieser Datei (das Prüfskript arbeitet mit dieser Datei als
+ * Positivliste). Nie Primitive wie --brick-600, nie Hex/rgb/oklch-Literale.
  *
- * Komponenten dürfen NUR Tokens aus dieser Datei verwenden (pnpm check).
- * Kontrastziele stehen je Token dabei; ein Playwright-Test misst sie im Browser.
+ * Zwei unabhängige Attribute, beide NUR auf <html> (abgeleitete Werte wie --size-control-lg und
+ * color-mix werden dort berechnet, wo sie deklariert sind):
+ *   data-theme   (ohne) = Hof · "office" = Büro            → Farben
+ *   data-density "compact" · (ohne) = standard · "kiosk"   → Größe der Bedienelemente
+ * Beispiele: Büro am Tablet = office + standard; Hofladen-Kasse = Hof + kiosk.
+ *
+ * Palette „Lehm“ (s. ENTSCHEIDUNGEN.md). Die Kontrastwerte in den Kommentaren sind Messwerte
+ * dieser Palette im Hof-Theme (Büro in Klammern, wo es abweicht). Ändert sich eine Stufe:
+ * Kontrastprüfung laufen lassen und die Zahlen hier nachziehen.
  */
 
 :root {
-  /* ── Flächen ─────────────────────────────────────────────── */
-  --color-bg: var(--loam-100); /* Seite */
-  --color-surface: var(--loam-0); /* Karten, Felder */
-  --color-surface-muted: var(--loam-200); /* zurückgenommen, gesperrt — dunkler als bg */
-  --color-skeleton: var(--loam-500); /* ≥ 1,3:1 gegen surface und bg; vorläufig die einzige Wunschzettel-Stufe, die das schafft */
-  --color-overlay: rgba(0, 0, 0, 0.5); /* Scrim hinter Sheet und Dialog */
-  --color-border: var(--loam-200); /* Trennlinien, Kartenränder — keine Mindestanforderung */
+  color-scheme: light;
+
+  /* ══ Flächen ══
+   * Hell → dunkel: surface (Karten, Felder) → bg (Seite) → surface-muted (zurückgenommene Flächen,
+   * gesperrte Felder). Die Seite ist sandfarben und etwas dunkler als die Karten — wie der Grund
+   * von re-hof.de —, damit Karten ohne harte Schatten vor der Seite stehen. */
+  --color-surface: var(--loam-50);
+  --color-bg: var(--loam-100);
+  --color-surface-muted: var(--loam-200);
+  /* Skeleton: eigenes Token, damit es sichtbar sein darf (≥ 1,3:1 gegen Karte und Seite: 1,54 · 1,33),
+   * ohne dass surface-muted so dunkel werden muss, dass leiser Text darauf nicht mehr trägt. */
+  --color-skeleton: var(--loam-300);
+  --color-overlay: color-mix(in oklch, var(--loam-900) 55%, transparent);
+
+  /* Trennlinien und Kartenränder — reine Gliederung, keine Mindestanforderung. */
+  --color-border: var(--loam-200);
   /*
-   * Ränder von Bedienelementen (Eingabe, Select, Checkbox, Switch-Schiene,
-   * Secondary-Button): ≥ 3:1 auf surface, bg, surface-muted (WCAG 1.4.11).
-   * Der Wunschzettel-Rand #e8e8e8 kam auf Weiß nur auf 1,23:1 — ein Feld war
-   * für schlecht Sehende nicht zu finden.
+   * Rand eines Bedienelements: Eingabe, Select, Checkbox, Switch-Schiene, Secondary-Button.
+   * WCAG 1.4.11 verlangt 3:1 — auf surface, bg UND surface-muted (hier mindestens 3,8:1).
+   * Der alte Feldrand (#e8e8e8) kam auf 1,23:1: Wer schlecht sieht, fand das Feld nicht.
    */
   --color-border-control: var(--loam-600);
 
-  /* ── Text ────────────────────────────────────────────────── */
-  /*
-   * Drei Stufen, alle ≥ 4,5:1 auf surface, bg, surface-muted und brand-soft.
-   * Maßstab aus dem Wunschzettel: 17,4 → 10,5 → 5,3 auf Weiß — gleichmäßige
-   * Schritte, damit die Hierarchie lesbar bleibt (Orientierung, keine Prüfregel).
-   * Vorläufig liegt text-muted eine Stufe dunkler (#555), weil surface-muted
-   * jetzt dunkler als bg ist und #6b6b6b dort nur 4,35:1 erreicht.
-   */
+  /* ══ Text: drei Stufen, alle ≥ 4,5:1 auf surface, bg, surface-muted und brand-soft ══
+   * Auf der Karte: 15,8 → 10,0 → 6,0. Orientierung ist der Wunschzettel (17,4 → 10,5 → 5,3):
+   * gleichmäßige Schritte (hier Faktor 1,58 und 1,67), damit „sekundär“ und „leise“ unterscheidbar
+   * bleiben. Die leise Stufe liegt höher als dort, weil sie auch auf surface-muted reichen muss
+   * (dort 4,72:1, im Büro auf brand-soft 4,66:1 — die knappsten Stellen der Textmatrix). */
   --color-text: var(--loam-900);
-  --color-text-secondary: var(--loam-750);
+  --color-text-secondary: var(--loam-800);
   --color-text-muted: var(--loam-700);
-  --color-on-solid: var(--loam-0); /* Text auf -solid und auf -strong als Fläche */
 
-  /* ── Fokus ───────────────────────────────────────────────── */
-  /* Der Ring liegt mit 2 px Abstand auf der umgebenden Fläche: ≥ 3:1 gegen surface, bg, surface-muted und alle -soft. */
-  --color-focus: var(--brick-700);
-  --color-focus-inverse: var(--loam-0); /* ≥ 3:1 gegen inverse-surface */
-
-  /* ── Töne: Grundfarbe (Rand/Icon ≥ 3:1) · soft (Fläche) · strong (Text ≥ 4,5:1) · solid (Füllung) ── */
-  --color-neutral: var(--loam-500);
-  --color-neutral-soft: var(--loam-100);
-  --color-neutral-strong: var(--loam-750);
+  /* ══ Töne: neutral · brand · success · warning · error · info ══
+   * Je Ton vier Rollen:
+   *   --color-{ton}         Rand, Icon, Grafik                    ≥ 3:1 auf surface und bg
+   *   --color-{ton}-soft    Fläche für Hinweise, Pills             —
+   *   --color-{ton}-strong  Text (auf -soft und jeder Fläche),     ≥ 4,5:1 auf -soft, surface, bg,
+   *                         Links (brand), Hover gefüllter Buttons  surface-muted
+   *   --color-{ton}-solid   gefüllte Fläche                         on-solid darauf ≥ 4,5:1
+   * Regeln: Text steht nie in der Grundfarbe, sondern in -strong oder auf -solid.
+   *         Töne bedeuten ZUSTAND, nie Kategorie (Priorität = neutral + Text/Zahl).
+   *         Fehler nie nur über Farbe: immer Icon (icons/error.svg) + Text.
+   * Stufen-Logik: Grundton und Füllung = 600, Text = 700, Hinweisfläche = 100 — in jeder Rampe
+   * gleich hell, deshalb erfüllt jeder Ton dieselben Ziele. Ausnahme: error (s. dort). */
+  --color-neutral: var(--loam-600);
+  --color-neutral-soft: var(--loam-200);
+  --color-neutral-strong: var(--loam-800);
   --color-neutral-solid: var(--loam-800);
 
-  --color-brand: var(--brick-700);
-  --color-brand-soft: var(--brick-50);
-  --color-brand-strong: var(--brick-900); /* auch Linkfarbe und Hover-Fläche gefüllter Buttons */
-  --color-brand-solid: var(--brick-700);
+  /* Marke: brick-600 = das bisherige #b84020. on-solid darauf 5,3:1, auf der Hover-Fläche (brand-strong) 7,4:1. */
+  --color-brand: var(--brick-600);
+  --color-brand-soft: var(--brick-100);
+  --color-brand-strong: var(--brick-700);
+  --color-brand-solid: var(--brick-600);
 
-  --color-success: var(--olive-700);
-  --color-success-soft: var(--olive-50);
-  --color-success-strong: var(--olive-800);
-  --color-success-solid: var(--olive-700);
+  /* Erfolg: Oliv wie die Wiesen der Uckermark, gedämpft. */
+  --color-success: var(--olive-600);
+  --color-success-soft: var(--olive-100);
+  --color-success-strong: var(--olive-700);
+  --color-success-solid: var(--olive-600);
 
-  --color-warning: var(--ochre-800);
-  --color-warning-soft: var(--ochre-50);
-  --color-warning-strong: var(--ochre-900);
-  --color-warning-solid: var(--ochre-800);
+  /* Warnung: Ocker; dunkle Stufen drehen zum Braun, damit Text nicht grünstichig wird. */
+  --color-warning: var(--ochre-600);
+  --color-warning-soft: var(--ochre-100);
+  --color-warning-strong: var(--ochre-700);
+  --color-warning-solid: var(--ochre-600);
 
-  /* Fehler: ΔE (OKLab) ≥ 0,08 zur Marke — #dc2626 lag mit 0,072 zu nah am Ziegel. */
-  --color-error: var(--crimson-800);
-  --color-error-soft: var(--crimson-50);
+  /*
+   * Fehler: eine Stufe DUNKLER als die Marke, Farbton zum Karmin (Weinrot).
+   * Ziegel und Fehlerrot liegen nah beieinander. Bei gleicher Helligkeit wäre der nötige Abstand
+   * (ΔE OKLab ≥ 0,08) nur mit Pink zu erreichen; über die Helligkeit wird es ein ernstes Weinrot,
+   * das neben dem orangestichigen Ziegel klar anders aussieht (ΔE 0,105).
+   */
+  --color-error: var(--crimson-700);
+  --color-error-soft: var(--crimson-100);
   --color-error-strong: var(--crimson-800);
   --color-error-solid: var(--crimson-700);
 
+  /* Info: Schiefer, gedämpft. Der einzige Info-Ton. */
   --color-info: var(--slate-600);
   --color-info-soft: var(--slate-100);
-  --color-info-strong: var(--slate-800);
-  --color-info-solid: var(--slate-800);
+  --color-info-strong: var(--slate-700);
+  --color-info-solid: var(--slate-600);
 
-  /* ── Invers: App-Hülle im Büro, Toast ────────────────────── */
-  --color-inverse-surface: var(--loam-800);
-  --color-inverse-text: var(--loam-0);
-  --color-inverse-text-muted: rgba(255, 255, 255, 0.7);
-  --color-inverse-accent: var(--brick-100); /* aktive Navigation, nur Markierung, ≥ 3:1 */
-  --color-inverse-border: rgba(255, 255, 255, 0.1);
+  /* Text auf jeder gefüllten Fläche (-solid) und auf -strong als Hover-Fläche. Einziger Name dafür. */
+  --color-on-solid: var(--loam-50);
 
-  /* ── Größen ──────────────────────────────────────────────── */
-  --size-control-sm: 2.75rem; /* 44 px — nichts Tippbares wird kleiner */
-  --size-control-md: 3rem; /* folgt data-density */
+  /*
+   * ══ Fokus ══
+   * Ein Ring für alles: outline 3px, Abstand 2px (base.css). Durch den Abstand liegt der Ring
+   * auf der UMGEBENDEN Fläche, nicht auf dem Element. Deshalb muss --color-focus ≥ 3:1 nur gegen
+   * surface, bg, surface-muted und alle -soft erreichen (hier mindestens 8,2:1) — nicht gegen
+   * -solid-Flächen. Dunkles Ziegel: gehört zur Marke, ist aber deutlich dunkler als jeder Button.
+   * Auf dunklen Flächen (App-Hülle Büro, Toast) setzt der Container
+   *   --color-focus: var(--color-focus-inverse);
+   * die Regel bleibt eine, nur die Variable wechselt.
+   */
+  --color-focus: var(--brick-800);
+  --color-focus-inverse: var(--brick-300);
+
+  /* ══ Inverse Flächen: Toast, App-Hülle im Büro ══ */
+  --color-inverse-surface: var(--loam-900);
+  --color-inverse-text: var(--loam-50);
+  --color-inverse-text-muted: var(--loam-400);
+  /* Aktive Navigation, nur Markierung (nie Text): ein HELLES Ziegel, 6,7:1. brick-700 käme auf ~2,5:1. */
+  --color-inverse-accent: var(--brick-400);
+  --color-inverse-border: var(--loam-800);
+
+  /* ══ Ebenen: Schattenfarbe aus Lehm, nicht aus Ziegel; immer mit Versatz und weicher Unschärfe ══ */
+  --shadow-raised: 0 1px 2px color-mix(in oklch, var(--loam-900) 8%, transparent),
+    0 2px 8px color-mix(in oklch, var(--loam-900) 6%, transparent);
+  --shadow-overlay: 0 4px 12px color-mix(in oklch, var(--loam-900) 10%, transparent),
+    0 12px 32px color-mix(in oklch, var(--loam-900) 14%, transparent);
+  --shadow-modal: 0 24px 64px color-mix(in oklch, var(--loam-900) 28%, transparent);
+
+  /* ══ Größen ══
+   * Nichts Tippbares unter 44 px (2.75rem) — Höhe UND Breite. md folgt der Dichte.
+   * Eingabe, Select, Segment-Umschalter sind immer md, damit ein Feld neben einem Button bündig sitzt. */
+  --size-control-sm: 2.75rem; /* 44 px, nie kleiner */
+  --size-control-md: 3rem; /* 48 px standard */
   --size-control-lg: calc(var(--size-control-md) + 0.5rem);
-  --size-icon: 1.25rem;
+  --size-icon: 1.25rem; /* Icons; sichtbare Checkbox/Radio (die Tippfläche ist das ganze Label) */
 
-  /* ── Abstände: 4-px-Raster ohne Lücke ────────────────────── */
+  /* ══ Abstände: durchgehendes 4-px-Raster in rem (folgt der Browser-Schriftgröße) ══ */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -102,73 +153,115 @@
   --space-11: 2.75rem;
   --space-12: 3rem;
 
-  /* ── Layout ──────────────────────────────────────────────── */
+  /* ══ Layout ══ Umbruchpunkte als Konvention: 40rem und 64rem (Custom Properties gehen in
+   * Media Queries nicht). */
   --width-content: 71.25rem;
   --width-dialog: 30rem;
   --width-sheet: 35rem;
   --width-sidepanel: 28rem;
+
+  /* ══ Ebenen ══ <dialog> und popover (auch der Toast) liegen im Top Layer und brauchen keinen.
+   * bottom-sheet.js setzt je gestapeltem Sheet +1 als Inline-Stil. */
   --z-sticky: 20;
   --z-overlay: 40;
   --z-sheet: 50;
 
-  /* ── Schrift ─────────────────────────────────────────────── */
-  --font-family-base: "Fraunces", "Fraunces Fallback", ui-serif, Georgia, serif;
+  /* ══ Schrift ══
+   * Eine Familie: Fraunces (variabel, selbst gehostet, fonts/fonts.css). Die Fallback-Schrift ist
+   * auf Fraunces vermessen, damit der Wechsel beim Laden kaum Layout verschiebt.
+   * Mono nur für IDs, Codes und Beträge in Tabellen — Fraunces hat keine Tabellenziffern. */
+  --font-family-base: "Fraunces", "Fraunces Fallback", Georgia, serif;
   --font-family-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --text-caption: 0.8125rem; /* 13 px — nur in data-density="compact" */
-  --text-small: 0.875rem; /* 14 px — Labels, Hinweise, Fehler, Pills */
+
+  /* Rollen-Skala, alles in rem: html steht auf 100 %, wer im Browser 20 px einstellt, bekommt 20 px. */
+  --text-caption: 0.8125rem; /* 13 px — NUR in Regeln unter [data-density="compact"] (Büro-Tabellen-Metadaten) */
+  --text-small: 0.875rem; /* 14 px — Labels, Hinweise, Fehlertexte, Pills; kleinste Schrift außerhalb compact */
   /*
-   * 16 px, und diese Stufe darf NIE kleiner werden: Safari auf iOS zoomt die
-   * Seite, sobald ein fokussiertes Eingabefeld kleiner als 16 px schreibt. An
-   * --text-body hängen Felder, Selects und Textbereiche — wer sie herunterdreht,
-   * holt den Zoom zurück, ohne ein Feld anzufassen.
+   * 16 px, und diese Stufe darf NIE kleiner werden: Safari auf iOS zoomt die Seite, sobald ein
+   * fokussiertes Eingabefeld kleiner als 16 px schreibt. An --text-body hängen Fließtext UND alle
+   * Eingabefelder (base.css) — wer sie herunterdreht, holt den Zoom zurück, ohne ein Feld anzufassen.
+   * Und: Die Genossenschaft ist keine junge; 16 px ist für Fließtext die Untergrenze.
    */
   --text-body: 1rem;
-  --text-lead: 1.125rem;
-  --text-heading-3: 1.25rem;
-  --text-heading-2: 1.625rem;
-  --text-heading-1: 2.125rem;
+  --text-lead: 1.125rem; /* 18 px — Einleitungen, Sheet-Untertitel */
+  --text-heading-3: 1.25rem; /* 20 px — h3, Kartentitel */
+  --text-heading-2: 1.625rem; /* 26 px — h2, Sheet-Titel */
+  --text-heading-1: 2.125rem; /* 34 px — h1 */
+
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --line-height-tight: 1;
+
+  --line-height-tight: 1.1;
   --line-height-snug: 1.25;
   --line-height-normal: 1.5;
+
+  /* SOFT-Achse von Fraunces: 50 überall (Fließtext und Überschriften) — weiche Endungen, die zum
+   * Hof passen, ohne kindlich zu werden. Die Achse bleibt in der Datei, damit z. B. eine Wortmarke
+   * lokal --font-soft: 100 setzen kann; die optische Größe (opsz) regelt der Browser selbst. */
   --font-soft: 50;
 
-  /* ── Form und Ebenen ─────────────────────────────────────── */
-  --radius-control: 10px;
-  --radius-card: 14px;
+  /* ══ Radien nach Rolle; Nachbarn ≥ 4 px auseinander, sonst sieht man den Unterschied nicht ══ */
+  --radius-control: 8px;
+  --radius-card: 12px;
   --radius-sheet: 20px;
   --radius-full: 9999px;
-  --shadow-raised: 0 2px 12px color-mix(in oklch, var(--loam-800) 8%, transparent);
-  --shadow-overlay: 0 8px 32px color-mix(in oklch, var(--loam-800) 20%, transparent);
-  --shadow-modal: 0 24px 64px color-mix(in oklch, var(--loam-800) 30%, transparent);
 
-  /* ── Bewegung: Eingänge ease-out, Ausgänge ease-in und kürzer ── */
+  /* ══ Bewegung: Eingänge ease-out, Ausgänge ease-in und kürzer. Keine anderen Dauern. ══ */
   --motion-fast: 120ms;
   --motion-base: 200ms;
   --motion-slow: 280ms;
-  --motion-loop: 1s; /* Dauer einer Endlosschleife (Spinner, Skeleton) */
+  --motion-loop: 1.2s; /* eine Runde einer Endlosschleife: Spinner-Drehung, Skeleton-Puls */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
 }
 
-/* Büro: Ziegelrot bleibt Marke. Kühlere Flächen gestaltet die Design-Sitzung. */
-html[data-theme="office"] {
-  --color-brand-soft: var(--loam-50);
-}
-
-/*
- * Dichte. Nur auf <html> setzen: abgeleitete Tokens wie --size-control-lg werden
- * dort berechnet, wo sie deklariert sind — deshalb steht lg in jedem Block neu.
- */
+/* ══ Dichte ══ lg wird in jedem Selektor neu berechnet, damit es md folgt. */
 html[data-density="compact"] {
-  --size-control-md: 2.75rem; /* 44 px; sm und md sind hier gleich */
+  --size-control-md: 2.75rem; /* 44 px — Büro, Maus; sm und md sind hier gleich */
   --size-control-lg: calc(var(--size-control-md) + 0.5rem);
 }
 
 html[data-density="kiosk"] {
-  --size-control-md: 3.5rem; /* 56 px — Kasse, Finger mit Handschuhen */
+  --size-control-md: 3.5rem; /* 56 px — Hofladen-Kasse, Finger im Stehen */
   --size-control-lg: calc(var(--size-control-md) + 0.5rem);
+}
+
+/*
+ * ══ Büro ══
+ * Kühlere, ruhigere Flächen: stone hat die Helligkeiten von loam, aber kaum Chroma.
+ * Ziegelrot bleibt Marke für Primäraktionen und Links; die App-Hülle steht in den Inverse-Tokens
+ * (Anthrazit). Alle Kontrastziele gelten unverändert.
+ */
+html[data-theme="office"] {
+  --color-surface: var(--stone-50);
+  --color-bg: var(--stone-100);
+  --color-surface-muted: var(--stone-200);
+  --color-skeleton: var(--stone-300);
+  --color-overlay: color-mix(in oklch, var(--stone-900) 55%, transparent);
+  --color-border: var(--stone-200);
+  --color-border-control: var(--stone-600);
+
+  --color-text: var(--stone-900);
+  --color-text-secondary: var(--stone-800);
+  --color-text-muted: var(--stone-700);
+
+  --color-neutral: var(--stone-600);
+  --color-neutral-soft: var(--stone-200);
+  --color-neutral-strong: var(--stone-800);
+  --color-neutral-solid: var(--stone-800);
+
+  /*
+   * „Ausgewählt“ muss sich von Hover (neutral-soft) unterscheiden: ein kräftigerer Soft-Ton
+   * (1,29:1 gegen surface; brick-100 käme nur auf ~1,1:1) plus Rand in --color-brand.
+   */
+  --color-brand-soft: var(--brick-200);
+
+  --color-on-solid: var(--stone-50);
+
+  --color-inverse-surface: var(--stone-900);
+  --color-inverse-text: var(--stone-50);
+  --color-inverse-text-muted: var(--stone-400);
+  --color-inverse-border: var(--stone-800);
 }
