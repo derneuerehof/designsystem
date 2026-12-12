@@ -1,0 +1,114 @@
+/*
+ * App-Hülle — <div class="rh-shell" data-variant="topbar|sidebar"> mit <header>, <nav>, <main>.
+ * topbar: Kopfzeile für Mitglieder, mobil zuerst; die Navigation ist dort ein rh-tabs.
+ * sidebar: Seitennavigation fürs Büro in Inverse-Tokens, ab 64rem links, darunter als Zeile.
+ * Container Queries beziehen sich auf rh-shell__main (F33).
+ */
+
+.rh-shell {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "header" "nav" "main";
+  min-block-size: 100dvh;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.rh-shell__header {
+  grid-area: header;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border-block-end: 1px solid var(--color-border);
+}
+
+/* Erstes Kind (Name der App) schiebt den Rest — etwa „Abmelden“ als Text — nach rechts. */
+.rh-shell__header > :first-child {
+  margin-inline-end: auto;
+}
+
+.rh-shell__nav {
+  grid-area: nav;
+}
+
+.rh-shell[data-variant="topbar"] .rh-shell__nav {
+  justify-self: start;
+  margin: var(--space-3) var(--space-4) 0;
+}
+
+.rh-shell__main {
+  grid-area: main;
+  container-type: inline-size;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--width-content);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+/* ── Seitennavigation (Büro) ── */
+
+.rh-shell[data-variant="sidebar"] .rh-shell__nav {
+  --color-focus: var(--color-focus-inverse);
+
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  overflow-x: auto;
+  color: var(--color-inverse-text);
+  background: var(--color-inverse-surface);
+}
+
+.rh-shell[data-variant="sidebar"] .rh-shell__nav a {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--size-control-md);
+  padding: 0 var(--space-3);
+  font-size: var(--text-body);
+  color: var(--color-inverse-text-muted);
+  white-space: nowrap;
+  text-decoration: none;
+  border-inline-start: 3px solid transparent;
+  border-radius: var(--radius-control);
+}
+
+.rh-shell[data-variant="sidebar"] .rh-shell__nav a:hover {
+  color: var(--color-inverse-text);
+  background: var(--color-inverse-border);
+}
+
+/* Aktive Seite: Markierung in inverse-accent, der Text bleibt inverse-text (Akzent ist nie Text). */
+.rh-shell[data-variant="sidebar"] .rh-shell__nav a[aria-current="page"] {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-text);
+  background: var(--color-inverse-border);
+  border-inline-start-color: var(--color-inverse-accent);
+}
+
+.rh-shell[data-variant="sidebar"] .rh-shell__nav a:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+@media (min-width: 64rem) {
+  .rh-shell[data-variant="sidebar"] {
+    --_nav-width: 15rem;
+
+    grid-template-columns: var(--_nav-width) 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "nav header" "nav main";
+  }
+
+  .rh-shell[data-variant="sidebar"] .rh-shell__nav {
+    flex-direction: column;
+    padding: var(--space-4) var(--space-3);
+    overflow-x: visible;
+  }
+}

@@ -220,3 +220,71 @@ test.describe("inhalt", () => {
     await expectNoOverflow(page, `<article class="rh-card"><h3 class="rh-card__title">${LONG}</h3></article>`, ".rh-card");
   });
 });
+
+test.describe("navigation", () => {
+  test("Tabs: Links, genau einer aktuell und hervorgehoben", async ({ page }) => {
+    await open(page);
+    const tabs = page.locator("#tabs .rh-tabs").first();
+    expect(await tabs.locator('[role="tab"]').count()).toBe(0);
+    const current = tabs.locator('a[aria-current="page"]');
+    await expect(current).toHaveCount(1);
+    const other = tabs.locator("a:not([aria-current])").first();
+    const bg = (l) => l.evaluate((e) => getComputedStyle(e).backgroundColor);
+    expect(await bg(current)).not.toBe(await bg(other));
+  });
+
+  for (const density of ["standard", "kiosk"]) {
+    test(`Tabs und Segmente gleich hoch und rund (${density})`, async ({ page }) => {
+      await open(page, { density });
+      const tab = page.locator("#tabs .rh-tabs a").first();
+      const seg = page.locator("#segmented .rh-segmented label").first();
+      const md = await page.evaluate(() => {
+        const p = Object.assign(document.createElement("div"), { style: "block-size: var(--size-control-md)" });
+        document.body.append(p);
+        return p.offsetHeight;
+      });
+      for (const l of [tab, seg]) expect(await l.evaluate((e) => e.offsetHeight)).toBe(md);
+      const radius = (l) => l.evaluate((e) => getComputedStyle(e).borderRadius);
+      expect(await radius(tab)).toBe(await radius(seg));
+      expect(await radius(page.locator("#tabs .rh-tabs").first())).toBe(await radius(page.locator("#segmented .rh-segmented").first()));
+    });
+  }
+
+  test("Segment-Umschalter: Pfeil rechts wählt das nächste", async ({ page }) => {
+    await open(page);
+    const radios = page.locator("#segmented .rh-segmented input");
+    await radios.first().focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(radios.nth(1)).toBeChecked();
+  });
+
+  test("Hülle topbar: Kopf oben, Abmelden als Text", async ({ page }) => {
+    await open(page);
+    const shell = page.locator("#demo-shell-top");
+    const top = async (sel) => (await shell.locator(sel).boundingBox()).y;
+    expect(await top(".rh-shell__header")).toBeLessThan(await top(".rh-shell__main"));
+    expect(await top(".rh-shell__header")).toBeLessThanOrEqual(await top(".rh-shell__nav"));
+    await expect(shell.getByText("Abmelden", { exact: true })).toBeVisible();
+    expect(await shell.locator(".rh-shell__main").evaluate((e) => getComputedStyle(e).containerType)).toBe("inline-size");
+  });
+
+  test("Hülle sidebar: Navigation links, invers, Fokusring invers", async ({ page, browserName }) => {
+    await open(page, { width: 1280 });
+    const shell = page.locator("#demo-shell-side");
+    const nav = shell.locator(".rh-shell__nav");
+    const navBox = await nav.boundingBox();
+    expect(navBox.x + navBox.width).toBeLessThanOrEqual((await shell.locator(".rh-shell__main").boundingBox()).x);
+    await expect(nav).toHaveCSS("background-color", await rgb(page, "--color-inverse-surface"));
+    const current = nav.locator('a[aria-current="page"]');
+    await expect(current).toHaveCSS("border-left-color", await rgb(page, "--color-inverse-accent"));
+    await current.evaluate((e) => {
+      const start = Object.assign(document.createElement("span"), { tabIndex: 0 });
+      e.before(start);
+      start.focus();
+    });
+    await page.keyboard.press("Tab");
+    if (browserName === "webkit") await current.focus();
+    await expect(current).toHaveCSS("outline-color", await rgb(page, "--color-focus-inverse"));
+    await expect(shell.getByText("Abmelden", { exact: true })).toBeVisible();
+  });
+});

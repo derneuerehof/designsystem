@@ -21,3 +21,6 @@ Gemeinsames Aussehen aller Rehof-Apps: Tokens, Komponentenklassen, ein JS-Modul.
 | Toast | Bestätigung nach Erfolg, optional „Rückgängig“ | components/toast.md |
 | Dialog | kurze Entscheidung (`<dialog>` + `showModal()`), SidePanel per `data-variant="side"` | components/dialog.md |
 | Bottom-Sheet | Formulare auf dem Telefon; öffnen mit `openSheet()` aus `bottom-sheet.js` | components/bottom-sheet.md |
+| Tabs | Navigation zwischen Seiten, Links mit `aria-current` | components/tabs.md |
+| Segment-Umschalter | Auswahl innerhalb einer Seite, native Radios | components/segmented.md |
+| App-Hülle | Kopfzeile (`topbar`) oder Seitennavigation (`sidebar`) | components/shell.md |

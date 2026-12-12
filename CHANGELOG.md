@@ -15,3 +15,4 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 - Rückmeldung: Spinner (`rh-spinner`), Skeleton (`rh-skeleton`), Toast (`rh-toast`).
 - Dialog und SidePanel (`rh-dialog`, `data-variant="side"`).
 - Bottom-Sheet (`rh-sheet`) mit `bottom-sheet.js` (`openSheet`, `closeSheet`, Ereignis `rh-sheet-close`).
+- Navigation: Tabs (`rh-tabs`), Segment-Umschalter (`rh-segmented`), App-Hülle (`rh-shell`).
