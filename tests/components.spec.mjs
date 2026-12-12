@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { LONG, expectNoOverflow, fixture, open, rgb } from "./helpers.mjs";
+import { LONG, expectColor, expectNoOverflow, fixture, open } from "./helpers.mjs";
 
 test.describe("button", () => {
   const sizes = (page) =>
@@ -26,10 +26,10 @@ test.describe("button", () => {
       const attrs = tag === "a" ? 'href="#x"' : 'type="button"';
       const box = await fixture(page, `<${tag} class="rh-button" ${attrs}>Speichern</${tag}>`);
       const el = box.locator(".rh-button");
-      await expect(el).toHaveCSS("background-color", await rgb(page, "--color-brand-solid"));
+      await expectColor(el, "background-color", "--color-brand-solid");
       await el.hover();
-      await expect(el).toHaveCSS("background-color", await rgb(page, "--color-brand-strong"));
-      await expect(el).toHaveCSS("color", await rgb(page, "--color-on-solid"));
+      await expectColor(el, "background-color", "--color-brand-strong");
+      await expectColor(el, "color", "--color-on-solid");
     });
   }
 
@@ -40,8 +40,8 @@ test.describe("button", () => {
       '<button class="rh-button" data-tone="danger">Löschen</button>' +
         '<button class="rh-button" data-variant="secondary" data-tone="danger">Löschen</button>',
     );
-    await expect(box.locator("button").first()).toHaveCSS("background-color", await rgb(page, "--color-error-solid"));
-    await expect(box.locator("button").nth(1)).toHaveCSS("border-top-color", await rgb(page, "--color-error"));
+    await expectColor(box.locator("button").first(), "background-color", "--color-error-solid");
+    await expectColor(box.locator("button").nth(1), "border-top-color", "--color-error");
   });
 
   test("aria-busy", async ({ page }) => {
@@ -56,8 +56,8 @@ test.describe("button", () => {
     await open(page);
     const box = await fixture(page, '<button class="rh-button" disabled>Senden</button>');
     const el = box.locator("button");
-    await expect(el).toHaveCSS("background-color", await rgb(page, "--color-surface-muted"));
-    await expect(el).toHaveCSS("color", await rgb(page, "--color-text-muted"));
+    await expectColor(el, "background-color", "--color-surface-muted");
+    await expectColor(el, "color", "--color-text-muted");
     await expect(el).toHaveCSS("opacity", "1");
   });
 
@@ -88,11 +88,11 @@ test.describe("formular", () => {
   test("Feldrand und Fehler", async ({ page }) => {
     await open(page);
     const box = await fixture(page, FIELD);
-    await expect(box.locator("#f-name")).toHaveCSS("border-top-color", await rgb(page, "--color-border-control"));
-    await expect(box.locator("#f-tel")).toHaveCSS("border-top-color", await rgb(page, "--color-error"));
+    await expectColor(box.locator("#f-name"), "border-top-color", "--color-border-control");
+    await expectColor(box.locator("#f-tel"), "border-top-color", "--color-error");
     const error = box.locator(".rh-field__error");
     await expect(error).toHaveCSS("font-size", "14px");
-    await expect(error).toHaveCSS("color", await rgb(page, "--color-error-strong"));
+    await expectColor(error, "color", "--color-error-strong");
     expect(await error.evaluate((e) => getComputedStyle(e, "::before").maskImage)).not.toBe("none");
   });
 
@@ -113,12 +113,12 @@ test.describe("formular", () => {
   test("Select-Pfeil ohne Hex", async ({ page }) => {
     await open(page);
     const box = await fixture(page, `<div class="rh-select"><select aria-label="x"><option>Eins</option></select></div>`);
-    const arrow = await box.locator(".rh-select").evaluate((e) => {
+    const mask = await box.locator(".rh-select").evaluate((e) => {
       const s = getComputedStyle(e, "::after");
-      return { mask: s.maskImage || s.webkitMaskImage, bg: s.backgroundColor };
+      return s.maskImage || s.webkitMaskImage;
     });
-    expect(arrow.mask).toContain("chevron-down.svg");
-    expect(arrow.bg).toBe(await rgb(page, "--color-text-muted"));
+    expect(mask).toContain("chevron-down.svg");
+    await expectColor(box.locator(".rh-select"), "background-color", "--color-text-muted", "::after");
   });
 
   test("Auswahl: Klick auf den Text wählt das Radio", async ({ page }) => {
@@ -158,7 +158,7 @@ test.describe("formular", () => {
   test("gesperrt über Tokens", async ({ page }) => {
     await open(page);
     const box = await fixture(page, FIELD);
-    await expect(box.locator("#f-aus")).toHaveCSS("background-color", await rgb(page, "--color-surface-muted"));
+    await expectColor(box.locator("#f-aus"), "background-color", "--color-surface-muted");
     await expect(box.locator("#f-aus")).toHaveCSS("opacity", "1");
   });
 });
@@ -180,8 +180,8 @@ test.describe("inhalt", () => {
     const box = await fixture(page, TONES.map((t) => `<span class="rh-pill" data-tone="${t}">${t}</span>`).join(""));
     for (const [i, t] of TONES.entries()) {
       const pill = box.locator(".rh-pill").nth(i);
-      await expect(pill).toHaveCSS("color", await rgb(page, `--color-${t}-strong`));
-      await expect(pill).toHaveCSS("background-color", await rgb(page, `--color-${t}-soft`));
+      await expectColor(pill, "color", `--color-${t}-strong`);
+      await expectColor(pill, "background-color", `--color-${t}-soft`);
     }
   });
 
@@ -288,9 +288,9 @@ test.describe("navigation", () => {
     const nav = shell.locator(".rh-shell__nav");
     const navBox = await nav.boundingBox();
     expect(navBox.x + navBox.width).toBeLessThanOrEqual((await shell.locator(".rh-shell__main").boundingBox()).x);
-    await expect(nav).toHaveCSS("background-color", await rgb(page, "--color-inverse-surface"));
+    await expectColor(nav, "background-color", "--color-inverse-surface");
     const current = nav.locator('a[aria-current="page"]');
-    await expect(current).toHaveCSS("border-left-color", await rgb(page, "--color-inverse-accent"));
+    await expectColor(current, "border-left-color", "--color-inverse-accent");
     await current.evaluate((e) => {
       const start = Object.assign(document.createElement("span"), { tabIndex: 0 });
       e.before(start);
@@ -298,7 +298,7 @@ test.describe("navigation", () => {
     });
     await page.keyboard.press("Tab");
     if (browserName === "webkit") await current.focus();
-    await expect(current).toHaveCSS("outline-color", await rgb(page, "--color-focus-inverse"));
+    await expectColor(current, "outline-color", "--color-focus-inverse");
     await expect(shell.getByText("Abmelden", { exact: true })).toBeVisible();
   });
 });

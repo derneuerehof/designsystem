@@ -46,9 +46,23 @@ export async function fixture(page, html, id = "fixture") {
 }
 
 /** CSS-Farbe eines Tokens, wie getComputedStyle sie für deckende Farben meldet. */
-export async function rgb(page, name) {
-  const [r, g, b] = await tokenColor(page, name);
-  return `rgb(${r}, ${g}, ${b})`;
+/**
+ * Prüft, dass eine berechnete Farbe dem Token entspricht. Beide Seiten laufen durch dieselbe
+ * Canvas-Umrechnung (±1 je Kanal): Browser melden OKLCH-Werte als „oklch(…)“, nicht als rgb.
+ * `pseudo` z. B. "::after". Wartet wie toHaveCSS, bis Übergänge (Hover) fertig sind.
+ */
+export async function expectColor(locator, prop, token, pseudo) {
+  await expect
+    .poll(() =>
+      locator.evaluate(async (el, [prop, token, pseudo]) => {
+        const { toRgba, tokenColor } = await import("/patterns/contrast.js");
+        const actual = toRgba(getComputedStyle(el, pseudo).getPropertyValue(prop));
+        const wanted = tokenColor(token);
+        const same = actual.every((v, i) => Math.abs(v - wanted[i]) <= (i < 3 ? 1 : 0.01));
+        return same ? "gleich" : `${prop} [${actual}] ≠ ${token} [${wanted}]`;
+      }, [prop, token, pseudo ?? null]),
+    )
+    .toBe("gleich");
 }
 
 /** Läuft der Inhalt des Elements über seine Box hinaus? */

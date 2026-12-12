@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { fixture, open, tokenColor } from "./helpers.mjs";
+import { expectColor, fixture, open } from "./helpers.mjs";
 
 test("Fraunces geladen, keine fremden Hosts", async ({ page }) => {
   const hosts = new Set();
@@ -33,8 +33,7 @@ test("Fließtext-Links unterstrichen, in brand-strong", async ({ page }) => {
   const box = await fixture(page, '<p>Mehr dazu <a href="#x">hier</a>.</p>');
   const link = box.locator("a");
   await expect(link).toHaveCSS("text-decoration-line", "underline");
-  const [r, g, b] = await tokenColor(page, "--color-brand-strong");
-  await expect(link).toHaveCSS("color", `rgb(${r}, ${g}, ${b})`);
+  await expectColor(link, "color", "--color-brand-strong");
 });
 
 test("Link-Hover überschreibt keine Klasse", async ({ page }) => {
@@ -44,4 +43,12 @@ test("Link-Hover überschreibt keine Klasse", async ({ page }) => {
   const link = box.locator("a");
   await link.hover();
   await expect(link).toHaveCSS("color", "rgb(1, 2, 3)");
+});
+
+test("Farbvergleich der Tests versteht OKLCH-Tokens", async ({ page }) => {
+  await open(page);
+  // Browser melden OKLCH-Werte als „oklch(…)“ — ein Textvergleich mit rgb() schlüge fehl.
+  await page.addStyleTag({ content: ":root { --test-oklch: oklch(0.55 0.12 35); }" });
+  const box = await fixture(page, '<span style="color: var(--test-oklch)">x</span>');
+  await expectColor(box.locator("span"), "color", "--test-oklch");
 });
