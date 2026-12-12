@@ -7,16 +7,15 @@ eingebunden als Paket statt kopiert. Reines CSS ohne Build — die Dateien im Re
 - **Für KI-Agenten:** [AGENTS.md](AGENTS.md) — Regeln, Komponententabelle, Glossar
 - **Änderungen:** [CHANGELOG.md](CHANGELOG.md)
 
-> **Vorläufige Werte.** Die Token-*Namen* sind verbindlich, die Farb- und Schriftwerte in
-> `tokens/` stammen vorerst aus dem Wunschzettel. Die endgültige Hof-Palette folgt in einer
-> späteren Version; Apps müssen dafür nichts ändern.
+Palette „Lehm“ und Typografie (Fraunces) sind gestaltet und begründet in
+[docs/design/ENTSCHEIDUNGEN.md](docs/design/ENTSCHEIDUNGEN.md).
 
 ## Einbinden
 
 **Mit pnpm (per Git-Tag, kein npm-Registry):**
 
 ```sh
-pnpm add github:derneuerehof/designsystem#v0.1.0
+pnpm add github:derneuerehof/designsystem#v0.2.0
 ```
 
 ```css
@@ -46,7 +45,7 @@ const fraunces = localFont({
   variable: "--font-fraunces",
   display: "swap",
 });
-// app-tokens.css: --font-family-base: var(--font-fraunces), "Fraunces Fallback", ui-serif, Georgia, serif;
+// app-tokens.css: --font-family-base: var(--font-fraunces), "Fraunces Fallback", Georgia, serif;
 ```
 
 Bottom-Sheet: `import { openSheet, closeSheet } from "@derneuerehof/designsystem/bottom-sheet.js"`.
