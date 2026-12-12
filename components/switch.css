@@ -15,6 +15,12 @@
   cursor: pointer;
 }
 
+/* Die Beschriftung darf schrumpfen und umbrechen — ein langes Wort schöbe sonst den Rahmen auf. */
+.rh-switch > :not(input) {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
 .rh-switch > input {
   --_track: var(--color-surface);
   --_knob: var(--color-border-control);

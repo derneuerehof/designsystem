@@ -10,7 +10,8 @@
   --_icon: url("../icons/info.svg");
 
   display: grid;
-  grid-template-columns: auto 1fr;
+  /* minmax(0, …): ein langes Wort darf die Textspalte nicht über den Rand schieben. */
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--space-1) var(--space-3);
   align-items: start;
   padding: var(--space-4);

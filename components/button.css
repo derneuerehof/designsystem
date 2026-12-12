@@ -36,6 +36,8 @@
   text-decoration: none;
   /* Lange Komposita umbrechen statt überlaufen (F10); kein nowrap, keine feste Höhe. */
   overflow-wrap: anywhere;
+  /* WebKit rechnet anywhere am Button nicht in die Mindestbreite ein; break-word schon. */
+  word-break: break-word;
   hyphens: auto;
   color: var(--_fg);
   background: var(--_bg);

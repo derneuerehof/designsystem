@@ -39,6 +39,7 @@
 
 .rh-shell[data-variant="topbar"] .rh-shell__nav {
   justify-self: start;
+  max-inline-size: calc(100% - var(--space-4) * 2); /* abzüglich der seitlichen Ränder */
   margin: var(--space-3) var(--space-4) 0;
 }
 
@@ -62,10 +63,17 @@
   padding: var(--space-2) var(--space-3);
   overflow-x: auto;
   color: var(--color-inverse-text);
-  background: var(--color-inverse-surface);
+  /* Rand-Schatten zeigen, dass es seitlich weitergeht (Technik wie in table.css). */
+  background:
+    linear-gradient(to right, var(--color-inverse-surface) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--color-inverse-surface) 30%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in oklch, var(--color-inverse-text) 22%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in oklch, var(--color-inverse-text) 22%, transparent), transparent) right / 0.75rem 100% no-repeat scroll,
+    var(--color-inverse-surface);
 }
 
 .rh-shell[data-variant="sidebar"] .rh-shell__nav a {
+  flex: none;
   display: flex;
   align-items: center;
   box-sizing: border-box;
