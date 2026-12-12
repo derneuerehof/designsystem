@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Tag, Version und CHANGELOG passen zusammen
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          test "$GITHUB_REF_NAME" = "v$version" || { echo "Tag $GITHUB_REF_NAME passt nicht zu package.json ($version)"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "Tag liegt nicht auf main"; exit 1; }
+          grep -q "^## \[$version\]" CHANGELOG.md || { echo "CHANGELOG.md hat keinen Abschnitt [$version]"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test:unit
+      - run: pnpm check:pack
+      - run: pnpm test:e2e:container
+      - name: Archiv bauen
+        run: |
+          pnpm pack
+          mkdir -p archiv && tar -xzf derneuerehof-designsystem-*.tgz -C archiv
+          mv archiv/package archiv/designsystem
+          (cd archiv && zip -qr "../designsystem-v$VERSION.zip" designsystem)
+      - name: GitHub-Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {f=1; next} f && /^## / {exit} f' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" "designsystem-v$VERSION.zip" derneuerehof-designsystem-*.tgz \
+            --title "$GITHUB_REF_NAME" --notes-file notes.md
+      - name: Pattern-Library zusammenstellen
+        run: |
+          cp -r archiv/designsystem _site
+          cp -r patterns package.json _site/
+          echo '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=patterns/"><a href="patterns/">Pattern-Library</a>' > _site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  # Erst nach Freigabe: GitHub Pages muss im Repo eingeschaltet sein (Quelle: GitHub Actions).
+  pages:
+    needs: release
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
