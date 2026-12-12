@@ -1,0 +1,10 @@
+# Changelog
+
+Alle sichtbaren Änderungen stehen hier, nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
+Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine Minor-Version brechen.
+
+## Unreleased
+
+### Hinzugefügt
+
+- Paketgerüst und Prüfskript (`pnpm check`).
