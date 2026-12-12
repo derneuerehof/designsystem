@@ -324,6 +324,12 @@ test.describe("tabelle", () => {
     });
   }
 
+  test("trennt keine Wörter, auch wenn außen hyphens: auto gilt", async ({ page }) => {
+    await open(page);
+    await page.locator("#table .rh-table").evaluate((e) => (e.parentElement.style.hyphens = "auto"));
+    for (const sel of ["th", "td"]) await expect(page.locator(`#table .rh-table ${sel}`).first()).toHaveCSS("hyphens", "manual");
+  });
+
   test("schmal: Tabelle scrollt, Seite nicht; lange Wörter im Kopf", async ({ page }) => {
     await open(page);
     await expect(page.locator("#table .rh-table")).toHaveCSS("overflow-x", "auto");

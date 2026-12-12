@@ -87,9 +87,10 @@ test.describe("bottom-sheet", () => {
 
   test("Ereignis erreicht document mit reason", async ({ page }) => {
     await page.getByRole("button", { name: "Sheet öffnen" }).click();
-    const reason = page.evaluate(() => new Promise((r) => document.addEventListener("rh-sheet-close", (e) => r(e.detail.reason), { once: true })));
+    // Erst lauschen (abgewartet), dann drücken — sonst kann Escape vor dem Listener ankommen.
+    await page.evaluate(() => document.addEventListener("rh-sheet-close", (e) => (window.lastReason = e.detail.reason), { once: true }));
     await page.keyboard.press("Escape");
-    expect(await reason).toBe("escape");
+    await expect.poll(() => page.evaluate(() => window.lastReason)).toBe("escape");
   });
 
   test("kein Umhängen, wenn schon unter <body>", async ({ page }) => {

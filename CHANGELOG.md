@@ -17,3 +17,4 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 - Bottom-Sheet (`rh-sheet`) mit `bottom-sheet.js` (`openSheet`, `closeSheet`, Ereignis `rh-sheet-close`).
 - Navigation: Tabs (`rh-tabs`), Segment-Umschalter (`rh-segmented`), App-Hülle (`rh-shell`).
 - Tabelle (`rh-table`) mit klebendem Kopf, Sortierkopf, Zahlen- und Betragsspalten.
+- `AGENTS.md` mit Regeln, Glossar, Overlay-Tabelle und Komponententabelle; README mit Einbindung und Browser-Grenzen.

@@ -33,8 +33,12 @@
   padding: var(--space-2) var(--space-3);
   text-align: start;
   vertical-align: middle;
+  /*
+   * Keine Silbentrennung: sie quetschte schmale Spalten, bis Namen zerfielen („Lind-ner“).
+   * Zellen brechen nur an Leerzeichen; wird die Tabelle zu breit, scrollt sie im eigenen Rahmen.
+   */
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual;
   border-block-end: 1px solid var(--color-border);
 }
 
