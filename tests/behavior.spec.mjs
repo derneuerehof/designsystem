@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { fixture, open, rgb } from "./helpers.mjs";
+import { expectColor, fixture, open } from "./helpers.mjs";
 
 test.describe("toast", () => {
   test("erscheint als manuelles Popover mit Text in der Live-Region", async ({ page }) => {
@@ -56,7 +56,7 @@ test.describe("ladeanzeigen", () => {
   test("Skeleton in --color-skeleton", async ({ page }) => {
     await open(page);
     const box = await fixture(page, '<span class="rh-skeleton" aria-hidden="true"></span>');
-    await expect(box.locator(".rh-skeleton")).toHaveCSS("background-color", await rgb(page, "--color-skeleton"));
+    await expectColor(box.locator(".rh-skeleton"), "background-color", "--color-skeleton");
   });
 });
 
