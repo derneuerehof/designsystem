@@ -4,3 +4,7 @@
 @import "tokens/semantic.css";
 @import "base.css";
 @import "components/button.css";
+@import "components/field.css";
+@import "components/select.css";
+@import "components/choice.css";
+@import "components/switch.css";

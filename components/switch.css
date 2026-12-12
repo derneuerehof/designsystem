@@ -1,0 +1,70 @@
+/*
+ * Switch — <input type="checkbox" role="switch"> in einem Label.
+ * Schiene und Knopf sind die Checkbox selbst (appearance: none, Knopf als Verlauf),
+ * damit es ohne Pseudo-Elemente an einem <input> geht. Fläche über das Label (F35).
+ */
+
+.rh-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--size-control-sm);
+  font-size: var(--text-body);
+  line-height: var(--line-height-snug);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.rh-switch > input {
+  --_track: var(--color-surface);
+  --_knob: var(--color-border-control);
+
+  flex: none;
+  inline-size: var(--space-11);
+  block-size: var(--space-6);
+  margin: 0;
+  appearance: none;
+  background-color: var(--_track);
+  background-image: radial-gradient(circle, var(--_knob) 0 0.5rem, transparent calc(0.5rem + 0.5px));
+  background-size: var(--space-6) var(--space-6);
+  background-repeat: no-repeat;
+  background-position: left center;
+  /* Die Schiene zeigt die Grenze des Bedienelements: ≥ 3:1 (F11). */
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-full);
+  cursor: inherit;
+  transition:
+    background-position var(--motion-fast) var(--ease-out),
+    background-color var(--motion-fast) var(--ease-out);
+}
+
+.rh-switch > input:checked {
+  --_track: var(--color-brand-solid);
+  --_knob: var(--color-on-solid);
+
+  background-position: right center;
+  border-color: var(--color-brand-solid);
+}
+
+.rh-switch > input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.rh-switch:has(> input:disabled) {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.rh-switch > input:disabled {
+  --_track: var(--color-surface-muted);
+  --_knob: var(--color-text-muted);
+
+  border-color: var(--color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-switch > input {
+    transition: none;
+  }
+}

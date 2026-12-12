@@ -10,3 +10,4 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 - Paketgerüst und Prüfskript (`pnpm check`).
 - Vorläufige Tokens (Namen endgültig, Werte aus dem Wunschzettel), Fraunces selbst gehostet, `base.css`, 16 Icons.
 - Button (`rh-button`).
+- Formular: Feld (`rh-field`, `rh-input`), Select (`rh-select`), Auswahl (`rh-choice`), Switch (`rh-switch`).

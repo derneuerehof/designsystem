@@ -119,6 +119,96 @@
           <button class="rh-button" type="button">Grundstücksverwaltungsversammlung</button>
         </div>
       </section>
+
+      <section id="field" data-component aria-labelledby="field-titel">
+        <h2 id="field-titel">Feld</h2>
+        <p>Label über der Eingabe, Hinweis darunter. Fehler am Feld, verknüpft per <code>aria-describedby</code>.</p>
+        <div class="pl-demo" style="display: grid; max-inline-size: 28rem" data-snippet>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-name">Name</label>
+            <input class="rh-input" id="demo-name" autocomplete="name" aria-describedby="demo-name-hint" />
+            <p class="rh-field__hint" id="demo-name-hint">So, wie er auf dem Klingelschild steht.</p>
+          </div>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-tel">Telefon</label>
+            <input class="rh-input" id="demo-tel" type="tel" value="1234" aria-invalid="true" aria-describedby="demo-tel-error" />
+            <p class="rh-field__error" id="demo-tel-error">Bitte eine Nummer mit Vorwahl eingeben.</p>
+          </div>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-von">Anreise</label>
+            <input class="rh-input" id="demo-von" type="date" />
+          </div>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-notiz">Notiz</label>
+            <textarea class="rh-input" id="demo-notiz"></textarea>
+          </div>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-aus">Mitgliedsnummer</label>
+            <input class="rh-input" id="demo-aus" value="R-0142" disabled aria-describedby="demo-aus-grund" />
+            <p class="rh-field__hint" id="demo-aus-grund">Vergibt das Büro, nicht änderbar.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="select" data-component aria-labelledby="select-titel">
+        <h2 id="select-titel">Select</h2>
+        <p>Natives <code>&lt;select&gt;</code> — Tastatur, Screenreader und Telefon-Auswahl liefert der Browser.</p>
+        <div class="pl-demo" style="display: grid; max-inline-size: 28rem" data-snippet>
+          <div class="rh-field">
+            <label class="rh-field__label" for="demo-quartier">Quartier</label>
+            <div class="rh-select">
+              <select id="demo-quartier">
+                <option>Hofgebäude</option>
+                <option>Ferienwohnung</option>
+                <option>Scheune</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="choice" data-component aria-labelledby="choice-titel">
+        <h2 id="choice-titel">Auswahl</h2>
+        <p>Checkboxen und Radios, inline oder als Karte. Das ganze Label ist klickbar.</p>
+        <div class="pl-demo" style="display: grid; max-inline-size: 28rem" data-snippet>
+          <fieldset style="border: 0; margin: 0; padding: 0">
+            <legend class="rh-field__label">Priorität</legend>
+            <label class="rh-choice" data-variant="card">
+              <input type="radio" name="demo-prio" value="1" checked />
+              <span class="rh-choice__label">Erste Wahl</span>
+              <span class="rh-choice__hint">Wird zuerst berücksichtigt.</span>
+            </label>
+            <label class="rh-choice" data-variant="card">
+              <input type="radio" name="demo-prio" value="2" />
+              <span class="rh-choice__label">Zweite Wahl</span>
+              <span class="rh-choice__hint">Falls die erste nicht klappt.</span>
+            </label>
+          </fieldset>
+          <label class="rh-choice">
+            <input type="checkbox" checked />
+            <span class="rh-choice__label">Mit Hund</span>
+          </label>
+          <label class="rh-choice">
+            <input type="checkbox" disabled />
+            <span class="rh-choice__label">Barrierefrei (in diesem Quartier nicht möglich)</span>
+          </label>
+        </div>
+      </section>
+
+      <section id="switch" data-component aria-labelledby="switch-titel">
+        <h2 id="switch-titel">Switch</h2>
+        <p>Für Einstellungen, die sofort wirken. Für Formulare, die erst abgeschickt werden: Checkbox.</p>
+        <div class="pl-demo" style="display: grid" data-snippet>
+          <label class="rh-switch">
+            <input type="checkbox" role="switch" checked />
+            <span>Erinnerungen per Mail</span>
+          </label>
+          <label class="rh-switch">
+            <input type="checkbox" role="switch" />
+            <span>Wochenübersicht am Montag</span>
+          </label>
+        </div>
+      </section>
     </main>
 
     <script type="module">
