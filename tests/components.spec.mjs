@@ -257,6 +257,16 @@ test.describe("navigation", () => {
     shadow.forEach((v, i) => expect(Math.abs(v - brand[i])).toBeLessThanOrEqual(i < 3 ? 1 : 0.01));
   });
 
+  test("Tabs in der Kopfzeile: Grundlinie läuft bis zum Rand der Hülle", async ({ page }) => {
+    await open(page, { width: 1280 });
+    const [nav, shell, inset] = await page.evaluate(() => {
+      const shell = document.querySelector("#demo-shell-top");
+      const nav = shell.querySelector(".rh-shell__nav");
+      return [nav.getBoundingClientRect().right, shell.getBoundingClientRect().right, parseFloat(getComputedStyle(nav).marginInlineEnd)];
+    });
+    expect(Math.round(nav)).toBe(Math.round(shell - inset));
+  });
+
   test("Tabs: Hover zeigt einen schmaleren Unterstrich als aktiv", async ({ page }) => {
     await open(page);
     const other = page.locator("#tabs .rh-tabs a:not([aria-current])").first();
