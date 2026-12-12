@@ -161,6 +161,19 @@ h3 {
   }
 }
 
+/* Ladeanzeigen (Spinner, Button mit aria-busy). Bei reduzierter Bewegung: Puls statt Drehung (F31). */
+@keyframes rh-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes rh-spinner-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
 /* Reduzierte Bewegung: rh-pop wird zum reinen Einblenden — der Wechsel bleibt sichtbar (F58). */
 @media (prefers-reduced-motion: reduce) {
   @keyframes rh-pop {

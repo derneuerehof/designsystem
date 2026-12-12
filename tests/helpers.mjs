@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { expect } from "@playwright/test";
 
 export const THEMES = ["", "office"];
 export const DENSITIES = ["", "compact", "kiosk"];
@@ -31,3 +32,35 @@ export async function open(page, { theme = "", density = "", width = 390 } = {})
 /** Wert eines Farb-Tokens als [r, g, b, a], im Browser gemessen. */
 export const tokenColor = (page, name) =>
   page.evaluate(async (n) => (await import("/patterns/contrast.js")).tokenColor(n), name);
+
+/** Hängt ein Stück HTML an <main> und gibt seinen Locator zurück. */
+export async function fixture(page, html, id = "fixture") {
+  await page.evaluate(
+    ([h, i]) => {
+      const box = Object.assign(document.createElement("div"), { id: i, innerHTML: h });
+      document.querySelector("main").append(box);
+    },
+    [html, id],
+  );
+  return page.locator(`#${id}`);
+}
+
+/** CSS-Farbe eines Tokens, wie getComputedStyle sie für deckende Farben meldet. */
+export async function rgb(page, name) {
+  const [r, g, b] = await tokenColor(page, name);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+/** Läuft der Inhalt des Elements über seine Box hinaus? */
+export const overflows = (locator) => locator.evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+
+export const LONG = "Grundstücksverwaltungsversammlung";
+
+/** Prüft, dass ein langes deutsches Wort im Element bei 320 px Breite umbricht statt überzulaufen. */
+export async function expectNoOverflow(page, html, selector) {
+  const box = await fixture(page, `<div style="inline-size: 320px">${html}</div>`, "long");
+  const el = box.locator(selector);
+  expect(await overflows(el)).toBe(false);
+  expect(await box.locator("div").evaluate((d) => d.scrollWidth <= 320)).toBe(true);
+}
+

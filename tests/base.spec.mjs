@@ -1,14 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { open, tokenColor } from "./helpers.mjs";
-
-/** Hängt ein Stück HTML an <main> und gibt seinen Locator zurück. */
-async function fixture(page, html) {
-  await page.evaluate((h) => {
-    const box = Object.assign(document.createElement("div"), { id: "fixture", innerHTML: h });
-    document.querySelector("main").append(box);
-  }, html);
-  return page.locator("#fixture");
-}
+import { fixture, open, tokenColor } from "./helpers.mjs";
 
 test("Fraunces geladen, keine fremden Hosts", async ({ page }) => {
   const hosts = new Set();

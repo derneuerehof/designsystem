@@ -3,3 +3,4 @@
 @import "tokens/primitives.css";
 @import "tokens/semantic.css";
 @import "base.css";
+@import "components/button.css";

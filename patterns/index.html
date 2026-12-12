@@ -86,6 +86,39 @@
         <div class="pl-demo" id="pl-icons"></div>
       </section>
       <!-- Komponenten: je <section id="<name>" data-component> -->
+      <section id="button" data-component aria-labelledby="button-titel">
+        <h2 id="button-titel">Button</h2>
+        <p>Primär für die eine Hauptaktion, Secondary daneben, Ghost für Nebensächliches. Danger beschreibt die Absicht.</p>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button">Speichern</button>
+          <button class="rh-button" type="button" data-variant="secondary">Abbrechen</button>
+          <button class="rh-button" type="button" data-variant="ghost">Später</button>
+        </div>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" data-tone="neutral">Neutral</button>
+          <button class="rh-button" type="button" data-variant="secondary" data-tone="neutral">Neutral</button>
+          <button class="rh-button" type="button" data-variant="ghost" data-tone="neutral">Neutral</button>
+        </div>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" data-tone="danger">Wunsch löschen</button>
+          <button class="rh-button" type="button" data-variant="secondary" data-tone="danger">Wunsch löschen</button>
+          <button class="rh-button" type="button" data-variant="ghost" data-tone="danger">Wunsch löschen</button>
+        </div>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" data-size="sm">Klein</button>
+          <button class="rh-button" type="button">Mittel</button>
+          <button class="rh-button" type="button" data-size="lg">Groß</button>
+        </div>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" disabled aria-describedby="button-grund">Absenden</button>
+          <span id="button-grund">Erst ein Datum wählen.</span>
+          <button class="rh-button" type="button" aria-busy="true">Speichert …</button>
+          <a class="rh-button" data-variant="secondary" href="#button">Link als Button</a>
+        </div>
+        <div class="pl-demo" style="max-inline-size: 20rem" data-snippet>
+          <button class="rh-button" type="button">Grundstücksverwaltungsversammlung</button>
+        </div>
+      </section>
     </main>
 
     <script type="module">
@@ -102,6 +135,18 @@
       });
 
       fetch("../package.json").then((r) => r.json()).then((p) => (document.getElementById("pl-version").textContent = p.version));
+
+      // Snippet unter jeder Demo, aus ihrem eigenen HTML — so laufen Beispiel und Code nie auseinander.
+      for (const demo of document.querySelectorAll("[data-snippet]")) {
+        const pre = document.createElement("pre");
+        const code = pre.appendChild(document.createElement("code"));
+        const lines = demo.innerHTML.split("\n").filter((l) => l.trim());
+        const indent = Math.min(...lines.map((l) => l.match(/^ */)[0].length));
+        code.textContent = lines.map((l) => l.slice(indent)).join("\n");
+        pre.tabIndex = 0;
+        pre.setAttribute("aria-label", "HTML-Beispiel");
+        demo.after(pre);
+      }
 
       const tones = ["neutral", "brand", "success", "warning", "error", "info"];
       const tokens = [

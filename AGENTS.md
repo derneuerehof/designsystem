@@ -6,3 +6,4 @@ Gemeinsames Aussehen aller Rehof-Apps: Tokens, Komponentenklassen, ein JS-Modul.
 
 | Komponente | Zweck | Doku |
 |---|---|---|
+| Button | Aktion auslösen; Varianten primary/secondary/ghost, Ton brand/neutral/danger | components/button.md |
