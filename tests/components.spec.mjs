@@ -288,3 +288,46 @@ test.describe("navigation", () => {
     await expect(shell.getByText("Abmelden", { exact: true })).toBeVisible();
   });
 });
+
+test.describe("tabelle", () => {
+  const px = (l, prop) => l.evaluate((e, p) => parseFloat(getComputedStyle(e)[p]), prop);
+
+  test("Kopf klebt", async ({ page }) => {
+    await open(page);
+    await expect(page.locator("#table .rh-table th").first()).toHaveCSS("position", "sticky");
+  });
+
+  test("Zahlen rechtsbündig, Beträge in Mono", async ({ page }) => {
+    await open(page);
+    const t = page.locator("#table .rh-table");
+    // text-align: end — im deutschen (links-nach-rechts) Satz rechtsbündig.
+    for (const type of ["number", "amount"]) await expect(t.locator(`td[data-type="${type}"]`).first()).toHaveCSS("text-align", /^(right|end)$/);
+    const mono = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--font-family-mono").trim());
+    const family = await t.locator('td[data-type="amount"]').first().evaluate((e) => getComputedStyle(e).fontFamily);
+    expect(family.replaceAll('"', "")).toBe(mono.replaceAll('"', "")); // WebKit lässt die Anführungszeichen weg
+  });
+
+  test("Sortierkopf: Button ≥ 44 × 44, fokussierbar", async ({ page }) => {
+    await open(page);
+    const b = page.locator("#table th[aria-sort] > button").first();
+    const box = await b.boundingBox();
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    await b.focus();
+    await expect(b).toBeFocused();
+  });
+
+  for (const [density, min] of [["standard", 14], ["compact", 13]]) {
+    test(`Schrift ≥ ${min} px (${density})`, async ({ page }) => {
+      await open(page, { density });
+      for (const sel of ["th", "td"]) expect(await px(page.locator(`#table .rh-table ${sel}`).first(), "fontSize")).toBeGreaterThanOrEqual(min);
+    });
+  }
+
+  test("schmal: Tabelle scrollt, Seite nicht; lange Wörter im Kopf", async ({ page }) => {
+    await open(page);
+    await expect(page.locator("#table .rh-table")).toHaveCSS("overflow-x", "auto");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await expectNoOverflow(page, `<div class="rh-table"><table><thead><tr><th>${LONG}</th></tr></thead></table></div>`, "th");
+  });
+});

@@ -61,6 +61,6 @@ export async function expectNoOverflow(page, html, selector) {
   const box = await fixture(page, `<div style="inline-size: 320px">${html}</div>`, "long");
   const el = box.locator(selector);
   expect(await overflows(el)).toBe(false);
-  expect(await box.locator("div").evaluate((d) => d.scrollWidth <= 320)).toBe(true);
+  expect(await box.locator(":scope > div").evaluate((d) => d.scrollWidth <= 320)).toBe(true);
 }
 

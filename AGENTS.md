@@ -24,3 +24,4 @@ Gemeinsames Aussehen aller Rehof-Apps: Tokens, Komponentenklassen, ein JS-Modul.
 | Tabs | Navigation zwischen Seiten, Links mit `aria-current` | components/tabs.md |
 | Segment-Umschalter | Auswahl innerhalb einer Seite, native Radios | components/segmented.md |
 | App-Hülle | Kopfzeile (`topbar`) oder Seitennavigation (`sidebar`) | components/shell.md |
+| Tabelle | Daten in Zeilen; Zahlen `data-type="number"`, Beträge `"amount"` | components/table.md |
