@@ -63,12 +63,13 @@
   padding: var(--space-2) var(--space-3);
   overflow-x: auto;
   color: var(--color-inverse-text);
-  /* Rand-Schatten zeigen, dass es seitlich weitergeht (Technik wie in table.css). */
+  /* Rand-Schatten zeigen, dass es seitlich weitergeht (Technik wie in table.css).
+     Auf Dunkel ein heller Schimmer: 30 % ≈ 2,6:1 am Rand; ab ~35 % wirkt er wie ein Lichtfleck. */
   background:
     linear-gradient(to right, var(--color-inverse-surface) 30%, transparent) left / 2rem 100% no-repeat local,
     linear-gradient(to left, var(--color-inverse-surface) 30%, transparent) right / 2rem 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, color-mix(in oklch, var(--color-inverse-text) 22%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, color-mix(in oklch, var(--color-inverse-text) 22%, transparent), transparent) right / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 0 50%, color-mix(in oklch, var(--color-inverse-text) 30%, transparent), transparent) left / 1rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in oklch, var(--color-inverse-text) 30%, transparent), transparent) right / 1rem 100% no-repeat scroll,
     var(--color-inverse-surface);
 }
 
