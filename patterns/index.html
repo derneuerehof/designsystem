@@ -29,12 +29,10 @@
       .pl-head { display: grid; gap: var(--space-2); }
       .pl-head > * { margin: 0; }
       .pl-demo { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: start; padding: var(--space-6);
-        background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+        border: 1px solid var(--color-border); border-radius: var(--radius-card); }
       .pl-demo > * { min-inline-size: 0; overflow-wrap: break-word; hyphens: auto; }
       /* Eingebettet klebte der Kopf am Fensterrand statt an der Demo — in einer App ist die Hülle die Seite selbst. */
       .pl-demo .rh-shell__header { position: relative; }
-      /* Tabs stehen auf der Seite (--color-bg), nicht auf einer Karte — ihre Scroll-Abdeckung hat diese Farbe. */
-      #tabs .pl-demo { background: var(--color-bg); }
       /* Die große Wortmarke steht allein und zentriert, wie auf der Anmeldeseite. */
       #wordmark .pl-demo { display: grid; justify-items: start; }
       #wordmark .pl-demo [data-size="lg"] { justify-self: center; }
@@ -45,9 +43,37 @@
       .pl-swatch code { font-family: var(--font-family-mono); }
       pre { margin: 0; overflow-x: auto; padding: var(--space-4); background: var(--color-surface-muted); border-radius: var(--radius-control); font-size: var(--text-small); }
       code { font-family: var(--font-family-mono); }
+      /* Inhaltsverzeichnis (F1): am Handy eingeklappt unter dem Kopf, am Desktop als Spalte, die mitläuft. */
+      .pl-toc { padding: 0 var(--space-4); }
+      /* list-item behält das Aufklapp-Dreieck; Polster statt flex für die 44-px-Tippfläche. */
+      .pl-toc summary { padding-block: calc((var(--size-control-sm) - 1lh) / 2); cursor: pointer; font-weight: var(--font-weight-semibold); }
+      .pl-toc ul { margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+      .pl-toc li a { display: flex; align-items: center; min-block-size: var(--size-control-sm); color: var(--color-text); text-decoration: none; }
+      .pl-toc li a:hover { text-decoration: underline; }
+      .pl-toc h3 { margin: var(--space-3) 0 0; font-size: var(--text-small); font-weight: var(--font-weight-semibold); color: var(--color-text-secondary); }
+      .pl-main h2 a { color: inherit; text-decoration: none; }
+      .pl-main h2 a:hover::after, .pl-main h2 a:focus-visible::after { content: " #"; color: var(--color-text-muted); }
+      @media (min-width: 64rem) {
+        .pl-page { display: grid; grid-template-columns: 16rem minmax(0, 1fr); max-inline-size: calc(var(--width-content) + 16rem); margin: 0 auto; }
+        .pl-side { position: sticky; inset-block-start: 0; align-self: start; max-block-size: 100dvh; overflow-y: auto; }
+        .pl-side .pl-header { flex-direction: column; align-items: stretch; padding-inline-end: 0; }
+        .pl-side h1 { font-size: var(--text-heading-2); }
+        .pl-side .pl-switch { flex-direction: column; }
+        .pl-toc { padding-inline-end: 0; }
+        .pl-toc summary { display: none; }
+        .pl-page .pl-main { margin: 0; }
+      }
+      /* Vergleichsfeld (F12): jede Kombination in eigenem Rahmen, weil Theme und Dichte nur am <html> wirken. */
+      .pl-compare { display: grid; gap: var(--space-4); }
+      .pl-compare figure { margin: 0; display: grid; gap: var(--space-2); }
+      .pl-compare figcaption { font-size: var(--text-small); color: var(--color-text-secondary); }
+      .pl-compare iframe { inline-size: 100%; block-size: 34rem; border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+      @media (min-width: 64rem) { .pl-compare { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     </style>
   </head>
   <body>
+    <div class="pl-page">
+    <div class="pl-side">
     <header class="pl-header">
       <div>
         <h1>Rehof-Designsystem</h1>
@@ -69,12 +95,19 @@
         </label>
       </form>
     </header>
+    <nav class="pl-toc" aria-label="Inhalt">
+      <details>
+        <summary>Inhalt</summary>
+        <div id="pl-toc-list"></div>
+      </details>
+    </nav>
+    </div>
 
     <main class="pl-main">
       <section id="farben" aria-labelledby="farben-titel">
         <header class="pl-head">
           <h2 id="farben-titel">Farben</h2>
-          <p>Kontrast gegen <code>--color-surface</code>, live im Browser gemessen.</p>
+          <p>Kontrast jedes Tokens mit seinem Partner (Text auf Fläche), live im Browser gemessen.</p>
         </header>
         <div class="pl-grid" id="pl-swatches"></div>
       </section>
@@ -350,9 +383,32 @@
           <h2 id="toast-titel">Toast</h2>
           <p>Bestätigung nach einer erfolgreichen Aktion, unten mittig, 6 s, mit „Rückgängig“ 10 s. Nie für Fehler.</p>
         </header>
-        <div class="pl-demo" data-snippet>
+        <div class="pl-demo" data-snippet data-snippet-extra="demo-toast">
           <button class="rh-button" type="button" data-variant="secondary" id="demo-toast-open">Toast zeigen</button>
         </div>
+        <script data-snippet-js>
+          // Dieselben Zeilen wie in components/toast.md.
+          function showToast(toast, text, ms = toast.querySelector(".rh-toast__action") ? 10000 : 6000) {
+            const status = toast.querySelector('[role="status"]');
+            const hide = () => toast.hidePopover();
+            // Ein Zeitgeber je Toast: ein neuer Aufruf startet die Zeit neu, statt vom alten geschlossen zu werden.
+            // Mit „Rückgängig“ 10 s statt 6 s: auf Touch gibt es kein Pausieren per Maus.
+            const start = () => {
+              clearTimeout(toast.rhTimer);
+              if (!toast.matches(":hover, :focus-within")) toast.rhTimer = setTimeout(hide, ms);
+            };
+            status.textContent = "";
+            if (!toast.matches(":popover-open")) toast.showPopover();
+            // Text erst im nächsten Frame: eine Live-Region, die mit ihrem Inhalt zugleich erscheint, liest VoiceOver oft nicht vor.
+            requestAnimationFrame(() => (status.textContent = text));
+            start();
+            toast.onmouseenter = toast.onfocusin = () => clearTimeout(toast.rhTimer);
+            // Erst im nächsten Frame prüfen, ob Maus oder Fokus noch drin sind.
+            toast.onmouseleave = toast.onfocusout = () => requestAnimationFrame(start);
+            toast.querySelector(".rh-toast__close").onclick = hide;
+          }
+          document.getElementById("demo-toast-open").onclick = () => showToast(document.getElementById("demo-toast"), "Wunsch gelöscht.");
+        </script>
       </section>
       <section id="dialog" data-component aria-labelledby="dialog-titel">
         <header class="pl-head">
@@ -360,9 +416,9 @@
           <p>Dialog für kurze Entscheidungen, SidePanel für Bearbeiten neben einer Liste. Öffnen mit <code>showModal()</code>.</p>
         </header>
         <div class="pl-demo" data-snippet>
-          <button class="rh-button" type="button" data-variant="secondary" data-open="demo-dialog">Bestätigung öffnen</button>
-          <button class="rh-button" type="button" data-variant="secondary" data-tone="danger" data-open="demo-dialog-danger">Löschen bestätigen</button>
-          <button class="rh-button" type="button" data-variant="secondary" data-open="demo-side">Details bearbeiten</button>
+          <button class="rh-button" type="button" data-variant="secondary" id="demo-dialog-open">Bestätigung öffnen</button>
+          <button class="rh-button" type="button" data-variant="secondary" data-tone="danger" id="demo-danger-open">Löschen bestätigen</button>
+          <button class="rh-button" type="button" data-variant="secondary" id="demo-side-open">Details bearbeiten</button>
 
           <dialog class="rh-dialog" id="demo-dialog" closedby="any" aria-labelledby="demo-dialog-title">
             <form method="dialog">
@@ -417,6 +473,12 @@
             </form>
           </dialog>
         </div>
+        <script data-snippet-js>
+          // Der Knopf öffnet mit showModal(); schließen erledigen <form method="dialog">, Escape und closedby.
+          document.getElementById("demo-dialog-open").onclick = () => document.getElementById("demo-dialog").showModal();
+          document.getElementById("demo-danger-open").onclick = () => document.getElementById("demo-dialog-danger").showModal();
+          document.getElementById("demo-side-open").onclick = () => document.getElementById("demo-side").showModal();
+        </script>
       </section>
       <section id="bottom-sheet" data-component aria-labelledby="bottom-sheet-titel">
         <header class="pl-head">
@@ -424,7 +486,7 @@
           <p>Formulare und längere Inhalte auf dem Telefon. Öffnen mit <code>openSheet()</code> aus <code>bottom-sheet.js</code>.</p>
         </header>
         <div class="pl-demo" data-snippet>
-          <button class="rh-button" type="button" data-sheet="demo-sheet-a">Sheet öffnen</button>
+          <button class="rh-button" type="button" id="demo-sheet-a-open">Sheet öffnen</button>
 
           <div class="rh-sheet" id="demo-sheet-a" hidden>
             <div class="rh-sheet__scrim"></div>
@@ -438,7 +500,7 @@
                   <label class="rh-field__label" for="demo-sheet-a-name">Wer kommt?</label>
                   <input class="rh-input" id="demo-sheet-a-name" />
                 </div>
-                <p><button class="rh-button" type="button" data-variant="secondary" data-sheet="demo-sheet-b">Quartier wählen</button></p>
+                <p><button class="rh-button" type="button" data-variant="secondary" id="demo-sheet-b-open">Quartier wählen</button></p>
               </div>
               <div class="rh-sheet__footer">
                 <button class="rh-button rh-sheet__close" type="button" data-variant="secondary">Abbrechen</button>
@@ -463,6 +525,14 @@
             </div>
           </div>
         </div>
+        <script type="module" data-snippet-js>
+          // In der App aus dem Paket importieren, siehe components/bottom-sheet.md.
+          import { openSheet } from "../js/bottom-sheet.js";
+          // Auslöser ausdrücklich übergeben — Safari fokussiert Buttons beim Klick nicht.
+          const open = (id) => (event) => openSheet(document.getElementById(id), { trigger: event.currentTarget });
+          document.getElementById("demo-sheet-a-open").onclick = open("demo-sheet-a");
+          document.getElementById("demo-sheet-b-open").onclick = open("demo-sheet-b");
+        </script>
       </section>
       <section id="tabs" data-component aria-labelledby="tabs-titel">
         <header class="pl-head">
@@ -561,8 +631,21 @@
           </div>
         </div>
       </section>
+      <section id="vergleich" aria-labelledby="vergleich-titel">
+        <header class="pl-head">
+          <h2 id="vergleich-titel">Vergleich der Dichten</h2>
+          <p>Dasselbe Formular und dieselbe Tabelle in Hof standard, Büro compact und Hof kiosk.</p>
+        </header>
+        <div class="pl-compare">
+          <figure><figcaption>Hof · Standard</figcaption><iframe src="vergleich.html" title="Vergleich: Hof, Standard"></iframe></figure>
+          <figure><figcaption>Büro · compact</figcaption><iframe src="vergleich.html?theme=office&amp;density=compact" title="Vergleich: Büro, compact"></iframe></figure>
+          <figure><figcaption>Hof · Kasse (kiosk)</figcaption><iframe src="vergleich.html?density=kiosk" title="Vergleich: Hof, Kasse"></iframe></figure>
+        </div>
+      </section>
     </main>
+    </div>
 
+    <!-- direktes Kind von <body>: bleibt bedienbar, wenn ein Bottom-Sheet den Rest inert setzt -->
     <div class="rh-toast" popover="manual" id="demo-toast" data-tone="success">
       <p role="status"></p>
       <button class="rh-toast__action" type="button" id="demo-toast-undo">Rückgängig</button>
@@ -571,62 +654,91 @@
       </button>
     </div>
 
+
     <script type="module">
       import { tokenColor, contrastRatio } from "./contrast.js";
 
       const form = document.querySelector(".pl-switch");
       form.theme.value = document.documentElement.dataset.theme ?? "";
       form.density.value = document.documentElement.dataset.density ?? "";
+      // Ohne Neuladen (F11): Attribut am <html> setzen, Adresse nachziehen, Scroll-Position bleibt.
       form.addEventListener("change", () => {
+        const html = document.documentElement;
         const q = new URLSearchParams();
-        if (form.theme.value) q.set("theme", form.theme.value);
-        if (form.density.value) q.set("density", form.density.value);
-        location.search = q.toString();
+        for (const key of ["theme", "density"]) {
+          if (form[key].value) q.set(key, (html.dataset[key] = form[key].value));
+          else delete html.dataset[key];
+        }
+        history.replaceState(null, "", q.size ? `?${q}` : location.pathname);
+        renderSwatches();
       });
 
       fetch("../package.json").then((r) => r.json()).then((p) => (document.getElementById("pl-version").textContent = p.version));
 
-      // Snippet unter jeder Demo, aus ihrem eigenen HTML — so laufen Beispiel und Code nie auseinander.
-      for (const demo of document.querySelectorAll("[data-snippet]")) {
-        const pre = document.createElement("pre");
-        const code = pre.appendChild(document.createElement("code"));
-        const lines = demo.innerHTML.split("\n").filter((l) => l.trim());
+      // Snippets unter jeder Demo, aus ihrem eigenen HTML und dem Skript daneben — so laufen Beispiel
+      // und Code nie auseinander (F4: was hier steht, läuft auch so).
+      const dedent = (text) => {
+        const lines = text.split("\n").filter((l) => l.trim());
         const indent = Math.min(...lines.map((l) => l.match(/^ */)[0].length));
-        code.textContent = lines.map((l) => l.slice(indent)).join("\n");
-        pre.tabIndex = 0;
-        pre.setAttribute("aria-label", "HTML-Beispiel");
-        demo.after(pre);
+        return lines.map((l) => l.slice(indent)).join("\n");
+      };
+      const snippet = (text, lang, label) => {
+        const pre = document.createElement("pre");
+        pre.appendChild(document.createElement("code")).textContent = dedent(text);
+        Object.assign(pre, { tabIndex: 0 });
+        pre.dataset.lang = lang;
+        pre.setAttribute("aria-label", label);
+        return pre;
+      };
+      for (const demo of document.querySelectorAll("[data-snippet]")) {
+        const title = demo.closest("section").querySelector("h2").textContent;
+        // Teile, die woanders stehen müssen (Toast direkt unter <body>), mit Hinweis anhängen.
+        const extra = demo.dataset.snippetExtra && document.getElementById(demo.dataset.snippetExtra);
+        // outerHTML beginnt ohne die Einrückung seiner ersten Zeile — die steht im Text davor.
+        const lead = extra?.previousSibling?.textContent.split("\n").pop() ?? "";
+        const markup = extra
+          ? `${dedent(demo.innerHTML)}\n<!-- direktes Kind von <body> -->\n${dedent(lead + extra.outerHTML)}`
+          : demo.innerHTML;
+        const html = snippet(markup, "html", `HTML-Beispiel: ${title}`);
+        demo.after(html);
+        const script = demo.closest("section").querySelector("script[data-snippet-js]");
+        if (script) html.after(snippet(script.textContent, "js", `JavaScript-Beispiel: ${title}`));
       }
 
-      for (const b of document.querySelectorAll("[data-open]")) b.onclick = () => document.getElementById(b.dataset.open).showModal();
-
-      // Bottom-Sheet: Auslöser ausdrücklich übergeben — Safari fokussiert Buttons beim Klick nicht.
-      import("../js/bottom-sheet.js").then(({ openSheet }) => {
-        for (const b of document.querySelectorAll("[data-sheet]")) b.onclick = () => openSheet(document.getElementById(b.dataset.sheet), { trigger: b });
-      });
+      // Aus dem Sheet heraus: Toast über dem Sheet (prüft auch, dass das Panel kein Bezugsrahmen ist).
       document.getElementById("demo-sheet-a-save").onclick = () => showToast(document.getElementById("demo-toast"), "Entwurf gemerkt.");
 
-      // Toast — dieselben Zeilen wie in components/toast.md.
-      function showToast(toast, text, ms = toast.querySelector(".rh-toast__action") ? 10000 : 6000) {
-        const status = toast.querySelector('[role="status"]');
-        const hide = () => toast.hidePopover();
-        // Ein Zeitgeber je Toast: ein neuer Aufruf startet die Zeit neu, statt vom alten geschlossen zu werden.
-        // Mit „Rückgängig“ 10 s statt 6 s: auf Touch gibt es kein Pausieren per Maus.
-        const start = () => {
-          clearTimeout(toast.rhTimer);
-          if (!toast.matches(":hover, :focus-within")) toast.rhTimer = setTimeout(hide, ms);
-        };
-        status.textContent = "";
-        if (!toast.matches(":popover-open")) toast.showPopover();
-        // Text erst im nächsten Frame: eine Live-Region, die mit ihrem Inhalt zugleich erscheint, liest VoiceOver oft nicht vor.
-        requestAnimationFrame(() => (status.textContent = text));
-        start();
-        toast.onmouseenter = toast.onfocusin = () => clearTimeout(toast.rhTimer);
-        // Erst im nächsten Frame prüfen, ob Maus oder Fokus noch drin sind.
-        toast.onmouseleave = toast.onfocusout = () => requestAnimationFrame(start);
-        toast.querySelector(".rh-toast__close").onclick = hide;
+      // Inhaltsverzeichnis nach Kategorien (F1); Abschnitte ohne Eintrag landen unter „Weitere“.
+      const groups = {
+        Grundlagen: ["farben", "schrift", "abstaende", "icons"],
+        Eingaben: ["button", "field", "select", "choice", "switch"],
+        Inhalt: ["card", "pill", "banner", "empty-state", "details", "spinner", "skeleton", "table"],
+        Overlays: ["toast", "dialog", "bottom-sheet"],
+        Navigation: ["tabs", "segmented", "wordmark", "shell"],
+        Werkzeuge: ["vergleich"],
+      };
+      const sections = [...document.querySelectorAll(".pl-main > section[id]")];
+      const listed = new Set(Object.values(groups).flat());
+      groups.Weitere = sections.map((s) => s.id).filter((id) => !listed.has(id));
+      const titleOf = (id) => document.getElementById(id).querySelector("h2").textContent;
+      document.getElementById("pl-toc-list").innerHTML = Object.entries(groups)
+        .filter(([, ids]) => ids.length)
+        .map(([g, ids]) => `<h3>${g}</h3><ul>${ids.map((id) => `<li><a href="#${id}">${titleOf(id)}</a></li>`).join("")}</ul>`)
+        .join("");
+      // Jede Überschrift ist ihr eigener Anker; ein Link als Ganzes hält den Namen der Überschrift sauber.
+      for (const s of sections) {
+        const h2 = s.querySelector("h2");
+        const a = Object.assign(document.createElement("a"), { href: `#${s.id}` });
+        a.append(...h2.childNodes);
+        h2.append(a);
       }
-      document.getElementById("demo-toast-open").onclick = () => showToast(document.getElementById("demo-toast"), "Wunsch gelöscht.");
+      // Am Desktop steht das Verzeichnis offen daneben, am Handy eingeklappt.
+      const wide = matchMedia("(min-width: 64rem)");
+      const toc = document.querySelector(".pl-toc details");
+      const syncToc = () => (toc.open = wide.matches);
+      wide.addEventListener("change", syncToc);
+      syncToc();
+
       document.getElementById("demo-toast-undo").onclick = () => (window.demoUndo = (window.demoUndo ?? 0) + 1);
 
       const tones = ["neutral", "brand", "success", "warning", "error", "info"];
@@ -636,11 +748,30 @@
         ...tones.flatMap((t) => [t, `${t}-soft`, `${t}-strong`, `${t}-solid`]),
         "inverse-surface", "inverse-text", "inverse-text-muted", "inverse-accent", "inverse-border",
       ].map((n) => `--color-${n}`);
-      const surface = tokenColor("--color-surface");
-      document.getElementById("pl-swatches").innerHTML = tokens
-        .map((t) => `<div class="pl-swatch"><span style="background: var(${t})"></span>
-          <span><code>${t}</code><br />${contrastRatio(tokenColor(t), surface).toFixed(2)}:1</span></div>`)
-        .join("");
+      // Partner je Token (F5): Text auf seiner Fläche, Fläche mit ihrem Text — sonst sagt die Zahl nichts.
+      const partner = (t) => {
+        const n = t.slice(8);
+        const tone = tones.find((x) => n.startsWith(`${x}-`) || n === x);
+        if (["bg", "surface", "surface-muted"].includes(n)) return ["--color-text", t];
+        if (n === "on-solid") return [t, "--color-brand-solid"];
+        if (n === "inverse-surface") return ["--color-inverse-text", t];
+        if (n.startsWith("inverse-") || n === "focus-inverse") return [t, "--color-inverse-surface"];
+        if (tone && n.endsWith("-soft")) return [`--color-${tone}-strong`, t];
+        if (tone && n.endsWith("-strong")) return [t, `--color-${tone}-soft`];
+        if (tone && n.endsWith("-solid")) return ["--color-on-solid", t];
+        return [t, "--color-surface"];
+      };
+      function renderSwatches() {
+        document.getElementById("pl-swatches").innerHTML = tokens
+          .map((t) => {
+            const [fg, bg] = partner(t);
+            const other = fg === t ? bg : fg;
+            return `<div class="pl-swatch" data-token="${t}"><span style="background: var(${t})"></span>
+              <span><code>${t}</code><br />${contrastRatio(tokenColor(fg), tokenColor(bg)).toFixed(2)}:1 mit <code>${other}</code></span></div>`;
+          })
+          .join("");
+      }
+      renderSwatches();
 
       document.getElementById("pl-spaces").innerHTML = [1, 2, 3, 4, 6, 8, 12]
         .map((n) => `<span style="display:inline-block; inline-size: var(--space-${n}); block-size: var(--space-${n}); background: var(--color-brand-soft); border: 1px solid var(--color-brand)" title="--space-${n}"></span>`)
