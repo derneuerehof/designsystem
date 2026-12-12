@@ -5,6 +5,17 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+### Neu
+
+- Wortmarke `rh-wordmark` (`__hof` „Neuer Re:hof“, `__app` App-Name, `data-size="lg"` für die
+  Anmeldeseite); in der App-Hülle als erstes Kind im Kopf.
+
+### Behoben
+
+- Große Schrift: Tabs, Segment-Umschalter und Seitennavigation überlappen nicht mehr, sondern
+  scrollen mit Rand-Schatten; Switch, Banner, Button und Kopfzeile schieben bei 200 % die Seite
+  nicht mehr auf.
+
 ## [0.2.0] – 2026-12-12
 
 Endgültige Werte: Hof-Palette „Lehm“ und Typografie ersetzen die vorläufigen Werte aus v0.1.0.
