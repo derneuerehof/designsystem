@@ -284,7 +284,39 @@
           </details>
         </div>
       </section>
+      <section id="spinner" data-component aria-labelledby="spinner-titel">
+        <h2 id="spinner-titel">Spinner</h2>
+        <div class="pl-demo" data-snippet>
+          <span class="rh-spinner" role="status">Wird geladen …</span>
+        </div>
+      </section>
+
+      <section id="skeleton" data-component aria-labelledby="skeleton-titel">
+        <h2 id="skeleton-titel">Skeleton</h2>
+        <p>Platzhalter, solange Daten laden; Größe setzt die App.</p>
+        <div class="pl-demo" style="display: grid; max-inline-size: 28rem" data-snippet>
+          <span class="rh-skeleton" aria-hidden="true" style="block-size: 2rem; inline-size: 60%"></span>
+          <span class="rh-skeleton" aria-hidden="true"></span>
+          <span class="rh-skeleton" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section id="toast" data-component aria-labelledby="toast-titel">
+        <h2 id="toast-titel">Toast</h2>
+        <p>Bestätigung nach einer erfolgreichen Aktion, unten mittig, mindestens 6 s. Nie für Fehler.</p>
+        <div class="pl-demo" data-snippet>
+          <button class="rh-button" type="button" data-variant="secondary" id="demo-toast-open">Toast zeigen</button>
+        </div>
+      </section>
     </main>
+
+    <div class="rh-toast" popover="manual" id="demo-toast" data-tone="success">
+      <p role="status"></p>
+      <button class="rh-toast__action" type="button" id="demo-toast-undo">Rückgängig</button>
+      <button class="rh-toast__close" type="button" aria-label="Schließen" id="demo-toast-close">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
 
     <script type="module">
       import { tokenColor, contrastRatio } from "./contrast.js";
@@ -312,6 +344,21 @@
         pre.setAttribute("aria-label", "HTML-Beispiel");
         demo.after(pre);
       }
+
+      // Toast — dieselben Zeilen wie in components/toast.md.
+      function showToast(toast, text, ms = 6000) {
+        toast.showPopover();
+        // Text erst im nächsten Frame: eine Live-Region, die mit ihrem Inhalt zugleich erscheint, liest VoiceOver oft nicht vor.
+        requestAnimationFrame(() => (toast.querySelector('[role="status"]').textContent = text));
+        let timer = setTimeout(() => toast.hidePopover(), ms);
+        const pause = () => clearTimeout(timer);
+        const resume = () => (timer = setTimeout(() => toast.hidePopover(), ms));
+        toast.onmouseenter = toast.onfocusin = pause;
+        toast.onmouseleave = toast.onfocusout = resume;
+        toast.querySelector(".rh-toast__close").onclick = () => toast.hidePopover();
+      }
+      document.getElementById("demo-toast-open").onclick = () => showToast(document.getElementById("demo-toast"), "Wunsch gelöscht.");
+      document.getElementById("demo-toast-undo").onclick = () => (window.demoUndo = (window.demoUndo ?? 0) + 1);
 
       const tones = ["neutral", "brand", "success", "warning", "error", "info"];
       const tokens = [

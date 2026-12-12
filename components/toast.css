@@ -1,0 +1,140 @@
+/*
+ * Toast — Bestätigung nach erfolgreicher Aktion, optional mit „Rückgängig“.
+ * <div class="rh-toast" popover="manual"> als direktes Kind von <body>; darin ein role="status".
+ * Nie für Fehler (die gehören ans Feld oder in ein Banner), mindestens 6 s, pausiert bei Hover
+ * und Fokus — das Ausblenden steuert die App (toast.md). Töne: neutral · success · info · warning.
+ */
+
+.rh-toast {
+  --color-focus: var(--color-focus-inverse);
+  --_icon: none;
+
+  /* Popover-Vorgaben des Browsers zurücksetzen: unten mittig statt zentriert. */
+  position: fixed;
+  inset: auto 0 var(--space-6);
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(var(--width-dialog), calc(100% - var(--space-8)));
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-body);
+  line-height: var(--line-height-snug);
+  color: var(--color-inverse-text);
+  background: var(--color-inverse-surface);
+  border: 1px solid var(--color-inverse-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-overlay);
+  overflow-wrap: break-word;
+  /* Ein- und Ausgang: nur Versatz und Deckkraft, nie die Zentrierung (F51). */
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--motion-base) var(--ease-out),
+    translate var(--motion-base) var(--ease-out),
+    display var(--motion-base) allow-discrete,
+    overlay var(--motion-base) allow-discrete;
+}
+
+.rh-toast:popover-open {
+  display: flex;
+}
+
+@starting-style {
+  .rh-toast:popover-open {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+/* Ausgang kürzer und mit ease-in. */
+.rh-toast:not(:popover-open) {
+  opacity: 0;
+  translate: 0 0.75rem;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-in);
+}
+
+/* Icon in Textfarbe der inversen Fläche — Tonfarben erreichen auf Dunkel keine 3:1. */
+.rh-toast::before {
+  content: "";
+  flex: none;
+  display: var(--_icon-display, none);
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  background-color: currentColor;
+  mask: var(--_icon) center / contain no-repeat;
+}
+
+.rh-toast[data-tone="success"] {
+  --_icon: url("../icons/check.svg");
+  --_icon-display: block;
+}
+
+.rh-toast[data-tone="info"] {
+  --_icon: url("../icons/info.svg");
+  --_icon-display: block;
+}
+
+.rh-toast[data-tone="warning"] {
+  --_icon: url("../icons/warning.svg");
+  --_icon-display: block;
+}
+
+.rh-toast [role="status"] {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.rh-toast__action,
+.rh-toast__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--size-control-sm);
+  min-inline-size: var(--size-control-sm);
+  padding: 0 var(--space-3);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-inverse-text);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.rh-toast__close {
+  padding: 0;
+}
+
+.rh-toast__close svg {
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+}
+
+.rh-toast__action:hover,
+.rh-toast__close:hover {
+  background: var(--color-inverse-border);
+}
+
+.rh-toast__action:focus-visible,
+.rh-toast__close:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-toast,
+  .rh-toast:not(:popover-open) {
+    translate: none;
+  }
+
+  @starting-style {
+    .rh-toast:popover-open {
+      translate: none;
+    }
+  }
+}

@@ -1,0 +1,30 @@
+/*
+ * Spinner — <span class="rh-spinner" role="status">Wird geladen …</span>.
+ * Der Text bleibt sichtbar; bei reduzierter Bewegung pulsiert der Ring statt sich zu drehen (F31).
+ */
+
+.rh-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.rh-spinner::before {
+  content: "";
+  flex: none;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  border: 2px solid var(--color-brand);
+  border-inline-end-color: transparent;
+  border-radius: var(--radius-full);
+  animation: rh-spin var(--motion-loop) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-spinner::before {
+    border-inline-end-color: var(--color-brand);
+    animation: rh-spinner-pulse calc(var(--motion-loop) * 2) ease-in-out infinite;
+  }
+}

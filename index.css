@@ -13,3 +13,6 @@
 @import "components/banner.css";
 @import "components/empty-state.css";
 @import "components/details.css";
+@import "components/spinner.css";
+@import "components/skeleton.css";
+@import "components/toast.css";

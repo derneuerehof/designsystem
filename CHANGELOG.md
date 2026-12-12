@@ -12,3 +12,4 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 - Button (`rh-button`).
 - Formular: Feld (`rh-field`, `rh-input`), Select (`rh-select`), Auswahl (`rh-choice`), Switch (`rh-switch`).
 - Inhalt: Karte (`rh-card`), Pill (`rh-pill`), Banner (`rh-banner`), Leerzustand (`rh-empty-state`), Details (`rh-details`).
+- Rückmeldung: Spinner (`rh-spinner`), Skeleton (`rh-skeleton`), Toast (`rh-toast`).

@@ -16,3 +16,6 @@ Gemeinsames Aussehen aller Rehof-Apps: Tokens, Komponentenklassen, ein JS-Modul.
 | Banner | Hinweis in der Seite, Fehler-Zusammenfassung | components/banner.md |
 | Leerzustand | Wenn noch nichts da ist: was als Nächstes tun | components/empty-state.md |
 | Details | aufklappbarer Abschnitt | components/details.md |
+| Spinner | Ladeanzeige mit Text | components/spinner.md |
+| Skeleton | Platzhalter, solange Daten laden | components/skeleton.md |
+| Toast | Bestätigung nach Erfolg, optional „Rückgängig“ | components/toast.md |
