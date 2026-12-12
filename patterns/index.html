@@ -80,6 +80,11 @@
         <h2 id="abstaende-titel">Abstände und Radien</h2>
         <div class="pl-demo" id="pl-spaces"></div>
       </section>
+      <section id="icons" aria-labelledby="icons-titel">
+        <h2 id="icons-titel">Icons</h2>
+        <p>16 Icons aus Lucide, Strich 2 px, Farbe über <code>currentColor</code>. Als Inline-SVG einfügen.</p>
+        <div class="pl-demo" id="pl-icons"></div>
+      </section>
       <!-- Komponenten: je <section id="<name>" data-component> -->
     </main>
 
@@ -115,6 +120,14 @@
         .map((n) => `<span style="display:inline-block; inline-size: var(--space-${n}); block-size: var(--space-${n}); background: var(--color-brand-soft); border: 1px solid var(--color-brand)" title="--space-${n}"></span>`)
         .concat(["control", "card", "sheet", "full"].map((r) => `<span style="display:inline-block; inline-size: var(--space-12); block-size: var(--space-12); border: 2px solid var(--color-border-control); border-radius: var(--radius-${r})" title="--radius-${r}"></span>`))
         .join("");
+
+      const icons = ["close", "chevron-left", "chevron-right", "chevron-down", "plus", "minus", "check", "info",
+        "warning", "error", "calendar", "user", "search", "menu", "external", "arrow-right"];
+      Promise.all(icons.map((n) => fetch(`../icons/${n}.svg`).then((r) => r.text()))).then((svgs) => {
+        document.getElementById("pl-icons").innerHTML = svgs
+          .map((svg, i) => `<figure style="margin:0; display:grid; justify-items:center; gap:var(--space-1); font-size:var(--text-small)">${svg}<figcaption>${icons[i]}</figcaption></figure>`)
+          .join("");
+      });
     </script>
   </body>
 </html>
