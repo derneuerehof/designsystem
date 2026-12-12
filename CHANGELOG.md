@@ -5,6 +5,11 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+## [0.2.0] – 2026-12-12
+
+Endgültige Werte: Hof-Palette „Lehm“ und Typografie ersetzen die vorläufigen Werte aus v0.1.0.
+Token-Namen unverändert — Apps müssen nichts umbenennen, nur Tag anheben und die Oberfläche ansehen.
+
 ### Geändert
 
 - Endgültige Hof-Palette und Typografie: Palette „Lehm“ (Neutrale im Sandton von re-hof.de, Ziegel `#b84020` als Marke, Fehler in Weinrot, Fokusring in dunklem Ziegel, eigene Rampe `stone` für das Büro), eigenes `--color-skeleton`. Fraunces neu gebaut aus der OFL-Quelle mit `ss01` (Achsen opsz · wght 400–700 · SOFT, 111,8 KiB), dazu Kursive als eigene Datei und eine vermessene Georgia-Fallback-Schrift. In `base.css` ersetzt: Typografie, Fokus, Links, Auswahl. Begründungen in `docs/design/ENTSCHEIDUNGEN.md`.
