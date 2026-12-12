@@ -18,4 +18,5 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 - Navigation: Tabs (`rh-tabs`), Segment-Umschalter (`rh-segmented`), App-Hülle (`rh-shell`).
 - Tabelle (`rh-table`) mit klebendem Kopf, Sortierkopf, Zahlen- und Betragsspalten.
 - `AGENTS.md` mit Regeln, Glossar, Overlay-Tabelle und Komponententabelle; README mit Einbindung und Browser-Grenzen.
+- Vergleichsbilder und axe-Prüfung für geöffnete Overlays (Dialog, SidePanel, Sheet, Toast).
 - CI (Prüfskript, Unit-Tests, Paketliste, Playwright im Container), Release-Workflow mit Archiv und Pattern-Library, Dependabot.

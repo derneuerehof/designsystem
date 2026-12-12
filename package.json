@@ -14,7 +14,8 @@
     "components/",
     "icons/",
     "js/",
-    "AGENTS.md"
+    "AGENTS.md",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": "./index.css",

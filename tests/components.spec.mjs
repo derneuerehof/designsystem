@@ -147,6 +147,14 @@ test.describe("formular", () => {
     await expect(input).toBeChecked();
   });
 
+  test("gesperrt: die iOS-Abdunklung (opacity .4 aus dem UA-Stil) greift nicht", async ({ page }) => {
+    await open(page);
+    // Nachbildung der iOS-Safari-Vorgabe, die Linux-WebKit nicht hat.
+    await page.addStyleTag({ content: "input:disabled, select:disabled { opacity: 0.4; }" });
+    const box = await fixture(page, '<input class="rh-input" disabled value="x" /><div class="rh-select"><select disabled><option>x</option></select></div>');
+    for (const sel of ["input", "select"]) await expect(box.locator(sel)).toHaveCSS("opacity", "1");
+  });
+
   test("gesperrt über Tokens", async ({ page }) => {
     await open(page);
     const box = await fixture(page, FIELD);
@@ -250,6 +258,12 @@ test.describe("navigation", () => {
     });
   }
 
+  test("Ein-Zeichen-Tabs und -Segmente sind ≥ 44 px breit", async ({ page }) => {
+    await open(page);
+    const box = await fixture(page, '<nav class="rh-tabs" aria-label="x"><a href="#x">A</a></nav><fieldset class="rh-segmented"><legend class="rh-visually-hidden">y</legend><label><input type="radio" name="y" />B</label></fieldset>');
+    for (const sel of [".rh-tabs > a", ".rh-segmented > label"]) expect((await box.locator(sel).boundingBox()).width).toBeGreaterThanOrEqual(44);
+  });
+
   test("Segment-Umschalter: Pfeil rechts wählt das nächste", async ({ page }) => {
     await open(page);
     const radios = page.locator("#segmented .rh-segmented input");
@@ -324,10 +338,39 @@ test.describe("tabelle", () => {
     });
   }
 
-  test("trennt keine Wörter, auch wenn außen hyphens: auto gilt", async ({ page }) => {
+  test("trennt keine Wörter in Zellen, auch wenn außen hyphens: auto gilt", async ({ page }) => {
     await open(page);
     await page.locator("#table .rh-table").evaluate((e) => (e.parentElement.style.hyphens = "auto"));
-    for (const sel of ["th", "td"]) await expect(page.locator(`#table .rh-table ${sel}`).first()).toHaveCSS("hyphens", "manual");
+    await expect(page.locator("#table .rh-table td").first()).toHaveCSS("hyphens", "manual");
+  });
+
+  test("langer Spaltenkopf bricht um (mehrspaltig, 200 px)", async ({ page }) => {
+    await open(page);
+    // Linux-WebKit (CI-Container) hat keine Trenn-Wörterbücher; Safari auf iPhone und Mac schon.
+    const canHyphenate = await page.evaluate((word) => {
+      const p = Object.assign(document.createElement("p"), { textContent: word, style: "inline-size: 4em; hyphens: auto" });
+      document.body.append(p);
+      const ok = p.scrollWidth <= p.clientWidth;
+      p.remove();
+      return ok;
+    }, LONG);
+    test.skip(!canHyphenate, "Browser ohne Silbentrennung für Deutsch");
+    const box = await fixture(page, `<div style="inline-size: 200px"><div class="rh-table"><table><thead><tr><th>${LONG}</th><th>Quartier</th><th data-type="number">Nächte</th></tr></thead><tbody><tr><td>Bauer</td><td>Hof</td><td data-type="number">5</td></tr></tbody></table></div></div>`);
+    const lines = await box.locator("th").first().evaluate((th) => {
+      const r = document.createRange();
+      r.selectNodeContents(th);
+      return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size;
+    });
+    expect(lines).toBeGreaterThan(1);
+  });
+
+  test("Zeilenköpfe kleben nicht und sehen nicht wie Spaltenköpfe aus", async ({ page }) => {
+    await open(page);
+    const box = await fixture(page, '<div class="rh-table"><table><thead><tr><th scope="col">Partei</th></tr></thead><tbody><tr><th scope="row">Bauer</th></tr></tbody></table></div>');
+    const row = box.locator('th[scope="row"]');
+    await expect(row).toHaveCSS("position", "static");
+    const cellSize = await page.locator("#table td").first().evaluate((e) => getComputedStyle(e).fontSize);
+    await expect(row).toHaveCSS("font-size", cellSize);
   });
 
   test("schmal: Tabelle scrollt, Seite nicht; lange Wörter im Kopf", async ({ page }) => {

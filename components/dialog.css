@@ -50,6 +50,11 @@ html:has(dialog[open]:modal) {
   }
 }
 
+/* Die übliche <form method="dialog"> als einziges Kind darf das Spaltenlayout nicht brechen. */
+.rh-dialog > form {
+  display: contents;
+}
+
 .rh-dialog::backdrop {
   background: var(--color-overlay);
 }

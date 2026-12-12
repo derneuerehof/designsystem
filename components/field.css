@@ -99,6 +99,9 @@ textarea.rh-input {
 
 /* Gesperrt über Tokens, nicht opacity (F42). */
 .rh-input:disabled {
+  /* iOS dunkelt gesperrte Eingaben per opacity ab und färbt den Text selbst — beides zurücknehmen (F42). */
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
   color: var(--color-text-muted);
   background: var(--color-surface-muted);
   cursor: not-allowed;

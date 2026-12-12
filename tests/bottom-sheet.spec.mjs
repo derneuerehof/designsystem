@@ -127,3 +127,39 @@ test.describe("bottom-sheet", () => {
     expect(await page.evaluate(() => [document.body.style.overflow, document.querySelectorAll("[inert]").length])).toEqual(["", 0]);
   });
 });
+
+test.describe("bottom-sheet mit anderen Ebenen", () => {
+  test.beforeEach(async ({ page }) => {
+    page.on("pageerror", (e) => { throw e; });
+    await open(page);
+  });
+
+  test("Dialog über dem Sheet ist bedienbar, Escape schließt nur den Dialog", async ({ page }) => {
+    await page.evaluate(() => {
+      const d = Object.assign(document.createElement("dialog"), { id: "ueber", innerHTML: '<button type="button" id="ueber-ok">OK</button>' });
+      document.body.append(d);
+      d.querySelector("button").onclick = () => (window.okClicks = (window.okClicks ?? 0) + 1);
+    });
+    await page.getByRole("button", { name: "Sheet öffnen" }).click();
+    await page.evaluate(() => document.getElementById("ueber").showModal());
+    await page.locator("#ueber-ok").click();
+    expect(await page.evaluate(() => window.okClicks)).toBe(1);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#ueber")).not.toHaveAttribute("open", "");
+    expect(await isOpen(page, "demo-sheet-a")).toBe(true);
+  });
+
+  test("schließt auch, wenn darin eine Endlos-Animation läuft", async ({ page }) => {
+    await sheet(page, "openSheet", "demo-sheet-a");
+    await page.locator("#demo-sheet-a-save").evaluate((b) => b.setAttribute("aria-busy", "true"));
+    await sheet(page, "closeSheet", "demo-sheet-a");
+    await expect(page.locator("#demo-sheet-a")).toBeHidden({ timeout: 1500 });
+  });
+
+  test("Scrim zeigt den Zeiger, außer bei data-dismiss=explicit (iOS synthetisiert sonst keinen Klick)", async ({ page }) => {
+    await sheet(page, "openSheet", "demo-sheet-a");
+    await expect(page.locator("#demo-sheet-a .rh-sheet__scrim")).toHaveCSS("cursor", "pointer");
+    await page.locator("#demo-sheet-a").evaluate((e) => (e.dataset.dismiss = "explicit"));
+    await expect(page.locator("#demo-sheet-a .rh-sheet__scrim")).toHaveCSS("cursor", "auto");
+  });
+});

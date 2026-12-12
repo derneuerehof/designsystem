@@ -27,6 +27,7 @@ Daten in Zeilen und Spalten, etwa Buchungen oder Abrechnungen im Büro.
 | Zahl (Anzahl, Nächte) | `data-type="number"` an `th` und `td`: rechtsbündig |
 | Betrag, Summe | `data-type="amount"`: rechtsbündig in Mono, damit die Stellen untereinander stehen |
 | sortierbar | `<button>` im `th`; die sortierte Spalte trägt `aria-sort="ascending"` bzw. `"descending"` |
+| Zeilenkopf | `<th scope="row">` in `tbody`: sieht aus wie eine Zelle, klebt nicht |
 
 Zeilenhöhe und Schrift folgen der Dichte (`data-density` auf `<html>`).
 
@@ -34,7 +35,9 @@ Zeilenhöhe und Schrift folgen der Dichte (`data-density` auf `<html>`).
 
 - `<caption>` (sichtbar oder `rh-visually-hidden`) und `scope="col"` an den Köpfen.
 - Sortieren über einen echten `<button>` — Tastatur und Vorleser funktionieren dann von selbst.
-- Schmal scrollt die Tabelle waagerecht im eigenen Rahmen; die Seite bleibt stehen.
+- Schmal scrollt die Tabelle waagerecht im eigenen Rahmen; die Seite bleibt stehen. Enthält sie
+  nichts Fokussierbares, bekommt der Rahmen `tabindex="0" role="region" aria-label="…"`, damit er
+  per Tastatur scrollbar ist.
 
 ## Tu / Lass
 

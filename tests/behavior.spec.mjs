@@ -117,3 +117,44 @@ test.describe("dialog", () => {
     await expect(primary).toHaveText("Wunsch löschen");
   });
 });
+
+test.describe("toast-zeitgeber", () => {
+  test("zweiter Aufruf binnen 6 s läuft volle 6 s ab dem zweiten", async ({ page }) => {
+    page.on("pageerror", (e) => { throw e; });
+    await page.clock.install();
+    await open(page);
+    const toast = page.locator("#demo-toast");
+    const openNow = () => toast.evaluate((t) => t.matches(":popover-open"));
+    await page.getByRole("button", { name: "Toast zeigen" }).click();
+    await page.clock.runFor(4000);
+    await page.getByRole("button", { name: "Toast zeigen" }).click();
+    await page.clock.runFor(4000);
+    expect(await openNow()).toBe(true);
+    await page.clock.runFor(2500);
+    expect(await openNow()).toBe(false);
+  });
+
+  test("Fokus verlassen, während die Maus darüber ist, schließt nicht", async ({ page }) => {
+    await page.clock.install();
+    await open(page);
+    await page.getByRole("button", { name: "Toast zeigen" }).click();
+    const toast = page.locator("#demo-toast");
+    await toast.hover();
+    await page.locator("#demo-toast-close").focus();
+    await page.evaluate(() => document.activeElement.blur());
+    await page.clock.runFor(8000);
+    expect(await toast.evaluate((t) => t.matches(":popover-open"))).toBe(true);
+  });
+});
+
+test.describe("dialog-layout", () => {
+  test("langer Inhalt: Körper scrollt, Fuß bleibt im Bild", async ({ page }) => {
+    await open(page, { width: 1280 });
+    await page.locator("#demo-side .rh-dialog__body").evaluate((b) => b.insertAdjacentHTML("beforeend", "<p>Zeile</p>".repeat(80)));
+    await page.getByRole("button", { name: "Details bearbeiten" }).click();
+    const body = page.locator("#demo-side .rh-dialog__body");
+    expect(await body.evaluate((b) => b.scrollHeight > b.clientHeight)).toBe(true);
+    const footer = await page.locator("#demo-side .rh-dialog__footer").boundingBox();
+    expect(footer.y + footer.height).toBeLessThanOrEqual(page.viewportSize().height);
+  });
+});

@@ -58,6 +58,9 @@
 }
 
 .rh-select > select:disabled {
+  /* iOS dunkelt gesperrte Eingaben per opacity ab und färbt den Text selbst — beides zurücknehmen (F42). */
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
   color: var(--color-text-muted);
   background: var(--color-surface-muted);
   cursor: not-allowed;

@@ -14,19 +14,23 @@ const ours = new Set(); // Elemente, die WIR auf inert gesetzt haben — fremde 
 let savedOverflow = "";
 let listening = false;
 
-/** Alles unter <body> außer dem obersten Sheet und Popovers (Toast mit „Rückgängig“) wird inert. */
+/**
+ * Alles unter <body> außer dem obersten Sheet, Popovers (Toast mit „Rückgängig“) und Dialogen
+ * (Bestätigung über dem Sheet, etwa „Wunsch löschen?“) wird inert.
+ */
 function syncInert() {
   const top = stack.at(-1);
   const wanted = new Set(
-    top ? [...document.body.children].filter((el) => el !== top && !el.hasAttribute("popover") && !el.hasAttribute("data-closing")) : [],
+    top ? [...document.body.children].filter((el) => el !== top && !el.matches("[popover], dialog, [data-closing]")) : [],
   );
   for (const el of ours) if (!wanted.has(el)) (el.inert = false), ours.delete(el);
   for (const el of wanted) if (!el.inert) (el.inert = true), ours.add(el);
 }
 
 function onKeyDown(event) {
-  // Nur das oberste Sheet reagiert — Escape schließt nie zwei auf einmal.
-  if (event.key !== "Escape" || !stack.length) return;
+  // Nur das oberste Sheet reagiert — Escape schließt nie zwei auf einmal. Liegt ein modaler
+  // Dialog darüber, gehört Escape ihm.
+  if (event.key !== "Escape" || !stack.length || event.defaultPrevented || document.querySelector("dialog:modal")) return;
   event.preventDefault();
   closeSheet(stack.at(-1), "escape");
 }
@@ -92,8 +96,9 @@ export function closeSheet(el, reason = "api") {
   if (trigger?.isConnected && trigger !== document.body) trigger.focus({ preventScroll: true });
   else if (el.contains(document.activeElement)) document.activeElement.blur();
 
-  // Danach verbergen — auch ohne laufende Animation, sonst bliebe das Sheet stehen.
-  Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => {
+  // Danach verbergen — auch ohne laufende Animation, sonst bliebe das Sheet stehen. Nur auf Scrim
+  // und Panel warten: ein Spinner darin läuft endlos, sein finished käme nie.
+  Promise.allSettled([...el.children].flatMap((n) => n.getAnimations()).map((a) => a.finished)).then(() => {
     if (!el.hasAttribute("data-closing")) return; // inzwischen wieder geöffnet
     el.removeAttribute("data-closing");
     el.inert = false;

@@ -52,14 +52,19 @@ sheet.addEventListener("rh-sheet-close", (e) => e.detail.reason); // escape | sc
 ```jsx
 function WunschSheet({ open, onClose, trigger }) {
   const ref = useRef(null);
+  const onCloseRef = useRef(onClose); // aktuelle Funktion, ohne den Effekt neu zu starten
+  onCloseRef.current = onClose;
+  const [mounted, setMounted] = useState(false); // Next rendert auch auf dem Server: dort gibt es kein document
+  useEffect(() => setMounted(true), []);
   useEffect(() => {
-    if (!open) return;
     const sheet = ref.current;
-    const close = () => onClose();
+    if (!open || !sheet) return;
+    const close = () => onCloseRef.current();
     sheet.addEventListener("rh-sheet-close", close);
     openSheet(sheet, { trigger });
     return () => { sheet.removeEventListener("rh-sheet-close", close); closeSheet(sheet); };
-  }, [open]);
+  }, [open, mounted, trigger]);
+  if (!mounted) return null;
   return createPortal(<div className="rh-sheet" ref={ref} hidden>…</div>, document.body);
 }
 ```

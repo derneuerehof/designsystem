@@ -56,11 +56,11 @@ export const overflows = (locator) => locator.evaluate((el) => el.scrollWidth > 
 
 export const LONG = "Grundstücksverwaltungsversammlung";
 
-/** Prüft, dass ein langes deutsches Wort im Element bei 320 px Breite umbricht statt überzulaufen. */
+/** Prüft, dass ein langes deutsches Wort im Element bei 200 px Breite umbricht statt überzulaufen. */
 export async function expectNoOverflow(page, html, selector) {
-  const box = await fixture(page, `<div style="inline-size: 320px">${html}</div>`, "long");
+  const box = await fixture(page, `<div style="inline-size: 200px">${html}</div>`, "long");
   const el = box.locator(selector);
   expect(await overflows(el)).toBe(false);
-  expect(await box.locator(":scope > div").evaluate((d) => d.scrollWidth <= 320)).toBe(true);
+  expect(await box.locator(":scope > div").evaluate((d) => d.scrollWidth <= 200)).toBe(true);
 }
 

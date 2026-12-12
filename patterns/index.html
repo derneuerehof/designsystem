@@ -542,15 +542,22 @@
 
       // Toast — dieselben Zeilen wie in components/toast.md.
       function showToast(toast, text, ms = 6000) {
-        toast.showPopover();
+        const status = toast.querySelector('[role="status"]');
+        const hide = () => toast.hidePopover();
+        // Ein Zeitgeber je Toast: ein neuer Aufruf startet die 6 s neu, statt vom alten geschlossen zu werden.
+        const start = () => {
+          clearTimeout(toast.rhTimer);
+          if (!toast.matches(":hover, :focus-within")) toast.rhTimer = setTimeout(hide, ms);
+        };
+        status.textContent = "";
+        if (!toast.matches(":popover-open")) toast.showPopover();
         // Text erst im nächsten Frame: eine Live-Region, die mit ihrem Inhalt zugleich erscheint, liest VoiceOver oft nicht vor.
-        requestAnimationFrame(() => (toast.querySelector('[role="status"]').textContent = text));
-        let timer = setTimeout(() => toast.hidePopover(), ms);
-        const pause = () => clearTimeout(timer);
-        const resume = () => (timer = setTimeout(() => toast.hidePopover(), ms));
-        toast.onmouseenter = toast.onfocusin = pause;
-        toast.onmouseleave = toast.onfocusout = resume;
-        toast.querySelector(".rh-toast__close").onclick = () => toast.hidePopover();
+        requestAnimationFrame(() => (status.textContent = text));
+        start();
+        toast.onmouseenter = toast.onfocusin = () => clearTimeout(toast.rhTimer);
+        // Erst im nächsten Frame prüfen, ob Maus oder Fokus noch drin sind.
+        toast.onmouseleave = toast.onfocusout = () => requestAnimationFrame(start);
+        toast.querySelector(".rh-toast__close").onclick = hide;
       }
       document.getElementById("demo-toast-open").onclick = () => showToast(document.getElementById("demo-toast"), "Wunsch gelöscht.");
       document.getElementById("demo-toast-undo").onclick = () => (window.demoUndo = (window.demoUndo ?? 0) + 1);

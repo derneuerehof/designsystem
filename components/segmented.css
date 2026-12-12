@@ -25,6 +25,7 @@
   justify-content: center;
   box-sizing: border-box;
   min-block-size: var(--size-control-md);
+  min-inline-size: var(--size-control-sm);
   padding: 0 var(--space-4);
   font-size: var(--text-body);
   line-height: var(--line-height-snug);

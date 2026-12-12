@@ -24,6 +24,11 @@
   animation: rh-fade-in var(--motion-base) var(--ease-out) both;
 }
 
+/* iOS Safari erzeugt Klicks auf Nicht-Bedienelementen nur mit Zeiger — ohne ihn schlösse das Tippen daneben nicht. */
+.rh-sheet:not([data-dismiss="explicit"]) .rh-sheet__scrim {
+  cursor: pointer;
+}
+
 .rh-sheet__panel {
   position: relative;
   display: flex;

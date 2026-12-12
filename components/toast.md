@@ -13,15 +13,21 @@ Kurze Bestätigung nach einer erfolgreichen Aktion, optional mit „Rückgängig
 
 ```js
 function showToast(toast, text, ms = 6000) {
-  toast.showPopover();
+  const status = toast.querySelector('[role="status"]');
+  const hide = () => toast.hidePopover();
+  // Ein Zeitgeber je Toast; pausiert, solange Maus oder Fokus drin sind.
+  const start = () => {
+    clearTimeout(toast.rhTimer);
+    if (!toast.matches(":hover, :focus-within")) toast.rhTimer = setTimeout(hide, ms);
+  };
+  status.textContent = "";
+  if (!toast.matches(":popover-open")) toast.showPopover();
   // Text erst im nächsten Frame, sonst liest VoiceOver ihn oft nicht vor.
-  requestAnimationFrame(() => (toast.querySelector('[role="status"]').textContent = text));
-  let timer = setTimeout(() => toast.hidePopover(), ms);
-  const pause = () => clearTimeout(timer);
-  const resume = () => (timer = setTimeout(() => toast.hidePopover(), ms));
-  toast.onmouseenter = toast.onfocusin = pause;
-  toast.onmouseleave = toast.onfocusout = resume;
-  toast.querySelector(".rh-toast__close").onclick = () => toast.hidePopover();
+  requestAnimationFrame(() => (status.textContent = text));
+  start();
+  toast.onmouseenter = toast.onfocusin = () => clearTimeout(toast.rhTimer);
+  toast.onmouseleave = toast.onfocusout = () => requestAnimationFrame(start);
+  toast.querySelector(".rh-toast__close").onclick = hide;
 }
 ```
 
@@ -32,7 +38,7 @@ function showToast(toast, text, ms = 6000) {
 ## Barrierefreiheit
 
 - `popover="manual"` (nicht `auto`: das schlösse bei jedem Klick daneben).
-- Mindestens 6 s sichtbar, pausiert bei Hover und Fokus; Schließen-Knopf 44 × 44 px.
+- Mindestens 6 s sichtbar, pausiert bei Hover und Fokus; ein neuer Aufruf zählt neu. Schließen-Knopf 44 × 44 px.
 - Liegt direkt unter `<body>` — so bleibt „Rückgängig“ auch bei offenem Bottom-Sheet bedienbar.
 
 ## Tu / Lass

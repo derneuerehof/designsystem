@@ -5,7 +5,7 @@ const { files } = JSON.parse(execFileSync("pnpm", ["pack", "--dry-run", "--json"
 const paths = files.map((f) => f.path);
 
 const required = [
-  "package.json", "README.md", "LICENSE", "AGENTS.md", "index.css", "base.css",
+  "package.json", "README.md", "LICENSE", "AGENTS.md", "CHANGELOG.md", "index.css", "base.css",
   "tokens/primitives.css", "tokens/semantic.css", "fonts/fonts.css", "js/bottom-sheet.js",
 ];
 const patterns = [/^components\/[\w-]+\.css$/, /^fonts\/[\w-]+\.woff2$/, /^icons\/[\w-]+\.svg$/];

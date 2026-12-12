@@ -42,7 +42,7 @@
   border-block-end: 1px solid var(--color-border);
 }
 
-.rh-table td {
+.rh-table :is(td, tbody th) {
   /* Höhe einer Zeile folgt der Dichte (bei Tabellenzellen wirkt height als Mindesthöhe). */
   block-size: var(--size-control-md);
   font-size: var(--text-body);
@@ -53,8 +53,14 @@
   border-block-end: 0;
 }
 
-/* Kopf: Satzschreibung, klein, halbfett, gedämpft — keine Versalien (F8). */
-.rh-table th {
+/*
+ * Spaltenkopf: Satzschreibung, klein, halbfett, gedämpft — keine Versalien (F8). Nur thead:
+ * Zeilenköpfe (<th scope="row">) sind Zellen und kleben nicht.
+ * Lange Köpfe dürfen trennen, kurze Wörter nicht (hyphenate-limit-chars; Safari trennt ohne Grenze).
+ */
+.rh-table thead th {
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
   position: sticky;
   inset-block-start: 0;
   z-index: 1;
@@ -65,11 +71,11 @@
   background: var(--color-surface);
 }
 
-html[data-density="compact"] .rh-table td {
+html[data-density="compact"] .rh-table :is(td, tbody th) {
   font-size: var(--text-small);
 }
 
-html[data-density="compact"] .rh-table th {
+html[data-density="compact"] .rh-table thead th {
   font-size: var(--text-caption);
 }
 

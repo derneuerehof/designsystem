@@ -69,6 +69,9 @@ Safari/iOS ab 17, Chrome, Edge und Firefox der letzten zwei Jahre. Geprüft je v
 | `transition-behavior: allow-discrete` | 17.4 | 117 | 129 | Toast und Dialog erscheinen ohne Animation |
 | `@starting-style` | 17.5 | 117 | 129 | ebenso |
 | `text-wrap: balance` | 17.5 | 114 | 121 | Überschriften brechen normal um |
+| `::backdrop` erbt Custom Properties | 17.4 | 122 | 120 | Dialog ohne abgedunkelten Hintergrund (iOS 17.0–17.3) |
+| `overlay` in Transitionen | — | 117 | — | Dialog verschwindet ohne Ausblenden |
+| `hyphenate-limit-chars` | — | 109 | — | Safari trennt auch kurze Wörter im Tabellenkopf |
 | `closedby` am Dialog | neuere Versionen, nicht iOS 17 | 134 | 141 | Schließen nur per Knopf und Escape |
 
 Alles bis zur Zeile `mask-image` ist ab iOS 17.0 vorhanden; die Zeilen darunter sind reine
