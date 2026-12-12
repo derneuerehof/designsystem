@@ -380,3 +380,47 @@ test.describe("tabelle", () => {
     await expectNoOverflow(page, `<div class="rh-table"><table><thead><tr><th>${LONG}</th></tr></thead></table></div>`, "th");
   });
 });
+
+test.describe("wortmarke", () => {
+  const MARK = `<a class="rh-wordmark" href="/"><span class="rh-wordmark__hof">Neuer Re:hof</span><span class="rh-wordmark__app">Wunschzettel</span></a>`;
+
+  for (const shell of ["#demo-shell-top", "#demo-shell-side"]) {
+    test(`steht als erstes Kind im Kopf der Hülle (${shell})`, async ({ page }) => {
+      await open(page);
+      const first = page.locator(`${shell} .rh-shell__header > :first-child`);
+      await expect(first).toHaveClass("rh-wordmark");
+      await expect(first.locator(".rh-wordmark__hof")).toHaveText("Neuer Re:hof");
+      await expect(first).toHaveAttribute("href", /./);
+    });
+
+    for (const theme of ["", "office"]) {
+      test(`Farben im Kopf: Marke und gedämpfter App-Name (${shell}, ${theme || "hof"})`, async ({ page }) => {
+        await open(page, { theme });
+        const mark = page.locator(`${shell} .rh-wordmark`);
+        await expectColor(mark.locator(".rh-wordmark__hof"), "color", "--color-brand");
+        await expectColor(mark.locator(".rh-wordmark__app"), "color", "--color-text-muted");
+      });
+    }
+  }
+
+  test("Teile untereinander, ohne Unterstrich", async ({ page }) => {
+    await open(page);
+    const box = await fixture(page, MARK);
+    const mark = box.locator(".rh-wordmark");
+    await expect(mark).toHaveCSS("flex-direction", "column");
+    await expect(mark).toHaveCSS("text-decoration-line", "none");
+    await expect(mark.locator(".rh-wordmark__hof")).toHaveCSS("font-weight", "700");
+  });
+
+  test("groß (Anmeldeseite): zentriert, Überschrift-1 und Fließtext", async ({ page }) => {
+    await open(page);
+    const box = await fixture(page, MARK.replace('class="rh-wordmark"', 'class="rh-wordmark" data-size="lg"'));
+    const mark = box.locator(".rh-wordmark");
+    await expect(mark).toHaveCSS("align-items", "center");
+    const [hof, app, h1, body] = await mark.evaluate((el) => {
+      const probe = (v) => { const s = document.createElement("span"); s.style.fontSize = `var(${v})`; el.append(s); const r = getComputedStyle(s).fontSize; s.remove(); return r; };
+      return [getComputedStyle(el.children[0]).fontSize, getComputedStyle(el.children[1]).fontSize, probe("--text-heading-1"), probe("--text-body")];
+    });
+    expect([hof, app]).toEqual([h1, body]);
+  });
+});

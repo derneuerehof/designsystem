@@ -20,6 +20,7 @@ function pairs() {
   add(["focus-inverse", "inverse-accent"], ["inverse-surface"], 3);
   add(["inverse-text", "inverse-text-muted"], ["inverse-surface"], 4.5);
   add(["skeleton"], ["surface", "bg"], 1.3);
+  add(["brand"], ["surface"], 4.5); // Wortmarke: „Neuer Re:hof“ ist Text in Markenfarbe
   return p;
 }
 

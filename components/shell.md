@@ -5,7 +5,7 @@ Rahmen einer App: Kopfzeile, Navigation, Inhalt — als Kopfzeile oder mit Seite
 ```html
 <div class="rh-shell" data-variant="topbar">
   <header class="rh-shell__header">
-    <strong>Wunschzettel</strong>
+    <a class="rh-wordmark" href="/"><span class="rh-wordmark__hof">Neuer Re:hof</span><span class="rh-wordmark__app">Wunschzettel</span></a>
     <a class="rh-button" data-variant="ghost" data-size="sm" href="/logout">Abmelden</a>
   </header>
   <nav class="rh-shell__nav rh-tabs" aria-label="Hauptnavigation">
@@ -28,7 +28,7 @@ Büro mit Seitennavigation: `data-variant="sidebar"`, das `<nav class="rh-shell_
 ## Barrierefreiheit
 
 - Aktuelle Seite per `aria-current="page"`.
-- Der erste Eintrag im Kopf ist der Name der App; alles danach steht rechts.
+- Der erste Eintrag im Kopf ist die Wortmarke (`rh-wordmark`); alles danach steht rechts.
 - Container Queries in Seiten beziehen sich auf `rh-shell__main` (`container-type: inline-size`).
 
 ## Tu / Lass
