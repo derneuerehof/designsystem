@@ -1,7 +1,7 @@
 /*
  * Toast — Bestätigung nach erfolgreicher Aktion, optional mit „Rückgängig“.
  * <div class="rh-toast" popover="manual"> als direktes Kind von <body>; darin ein role="status".
- * Nie für Fehler (die gehören ans Feld oder in ein Banner), mindestens 6 s, pausiert bei Hover
+ * Nie für Fehler (die gehören ans Feld oder in ein Banner), 6 s (mit „Rückgängig“ 10 s), pausiert bei Hover
  * und Fokus — das Ausblenden steuert die App (toast.md). Töne: neutral · success · info · warning.
  */
 

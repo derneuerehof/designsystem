@@ -25,6 +25,21 @@ test.describe("bottom-sheet", () => {
     await expect(page.locator("#demo-sheet-a-name")).toBeFocused();
   });
 
+  test("nach dem Einblenden misst sich position: fixed am Fenster, nicht am Panel", async ({ page }) => {
+    await page.getByRole("button", { name: "Sheet öffnen" }).click();
+    const panel = page.locator("#demo-sheet-a .rh-sheet__panel");
+    await panel.evaluate((p) => Promise.all(p.getAnimations().map((a) => a.finished)));
+    // Ein Toast oder Popover aus dem Sheet heraus säße sonst mitten auf dem Panel (F59).
+    const top = await panel.evaluate((p) => {
+      const probe = Object.assign(document.createElement("div"), { style: "position: fixed; inset: 0 auto auto 0; inline-size: 1px; block-size: 1px" });
+      p.append(probe);
+      const y = probe.getBoundingClientRect().top;
+      probe.remove();
+      return y;
+    });
+    expect(top).toBe(0);
+  });
+
   test("Fokus bleibt drin", async ({ page }) => {
     await page.getByRole("button", { name: "Sheet öffnen" }).click();
     // inert ersetzt die Tab-Falle (F38): hinter dem letzten Element geht der Fokus in die

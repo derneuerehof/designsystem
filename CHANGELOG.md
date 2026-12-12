@@ -5,6 +5,22 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+### Geändert
+
+- Tabs mit Unterstrich statt Pille: aktiv 3 px in Markenfarbe, Hover 2 px, darunter eine Linie.
+  So sind Navigation (Tabs) und Auswahl (Segment-Umschalter) unterscheidbar. Tabs stehen auf der
+  Seite (`--color-bg`), nicht auf einer Karte.
+- Hinweis und Fehler am Feld im Hof in Lesegröße (`--text-body`); im Büro weiter `--text-small`.
+- Toast mit „Rückgängig“ bleibt 10 s statt 6 s (auf Touch gibt es kein Pausieren).
+- Gefüllter Danger-Button nur im Bestätigungsdialog (Regel in AGENTS.md und button.md).
+
+### Behoben
+
+- Bottom-Sheet: Nach dem Einblenden war das Panel Bezugsrahmen für `position: fixed` — ein
+  Toast oder Popover aus dem Sheet saß mitten auf dem Panel.
+- Tabellenkopf in compact nicht mehr 13 px, sondern 14 px wie die Zellen.
+- Ladezustand: Das Snippet in button.md fängt Enter und Leertaste ab, solange `aria-busy` gesetzt ist.
+
 ## [0.2.0] – 2026-12-12
 
 Endgültige Werte: Hof-Palette „Lehm“ und Typografie ersetzen die vorläufigen Werte aus v0.1.0.

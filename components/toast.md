@@ -12,7 +12,8 @@ Kurze Bestätigung nach einer erfolgreichen Aktion, optional mit „Rückgängig
 ```
 
 ```js
-function showToast(toast, text, ms = 6000) {
+// Mit „Rückgängig“ 10 s statt 6 s: auf Touch gibt es kein Pausieren per Maus.
+function showToast(toast, text, ms = toast.querySelector(".rh-toast__action") ? 10000 : 6000) {
   const status = toast.querySelector('[role="status"]');
   const hide = () => toast.hidePopover();
   // Ein Zeitgeber je Toast; pausiert, solange Maus oder Fokus drin sind.
@@ -38,7 +39,7 @@ function showToast(toast, text, ms = 6000) {
 ## Barrierefreiheit
 
 - `popover="manual"` (nicht `auto`: das schlösse bei jedem Klick daneben).
-- Mindestens 6 s sichtbar, pausiert bei Hover und Fokus; ein neuer Aufruf zählt neu. Schließen-Knopf 44 × 44 px.
+- 6 s sichtbar, mit „Rückgängig“ 10 s (auf Touch gibt es kein Pausieren); pausiert bei Hover und Fokus; ein neuer Aufruf zählt neu. Schließen-Knopf 44 × 44 px.
 - Liegt direkt unter `<body>` — so bleibt „Rückgängig“ auch bei offenem Bottom-Sheet bedienbar.
 
 ## Tu / Lass

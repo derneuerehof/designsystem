@@ -36,6 +36,10 @@ Gemeinsames Aussehen aller Rehof-Apps: Tokens, Komponentenklassen (`rh-*`), ein 
 - Sichtbares `<label>` → kein zusätzliches `aria-label`. Icon-only-Knöpfe brauchen `aria-label`.
 - Keine Versalien und keine Sperrung; Tabellenköpfe und Eyebrows in Satzschreibung,
   `--text-small`, Gewicht 600, `--color-text-secondary`.
+- Danger: gefüllt (`data-tone="danger"` ohne Variante) nur im Bestätigungsdialog; der Auslöser
+  davor ist `secondary` oder `ghost`. Bei Rot-Grün-Schwäche sind gefülltes Danger und Marke kaum
+  zu unterscheiden.
+- Ladezustand: `aria-busy` sperrt nur die Maus — die App ignoriert weitere Klicks, solange es gesetzt ist.
 - Nie Google Fonts oder andere Drittanbieter-URLs — die Schrift liegt im Paket.
 - Erlaubt ohne Rückfrage: `:has()`, Container Queries, `color-mix()`, OKLCH, `popover`, `inert`,
   `<dialog>`. `closedby` nur als Verbesserung (ohne Unterstützung bleibt Knopf und Escape).
