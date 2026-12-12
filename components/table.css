@@ -76,7 +76,7 @@ html[data-density="compact"] .rh-table :is(td, tbody th) {
 }
 
 html[data-density="compact"] .rh-table thead th {
-  font-size: var(--text-caption);
+  font-size: var(--text-small); /* nicht kleiner als die Zellen (F52) */
 }
 
 /* Zahlen rechtsbündig. Fraunces hat keine Tabellenziffern — Beträge daher in Mono (F52). */

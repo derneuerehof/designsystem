@@ -25,3 +25,5 @@ Navigation zwischen Seiten eines Bereichs, als Reihe von Links.
 - **Tu:** 2–5 kurze Einträge.
 - **Tu:** für Auswahl innerhalb einer Seite den Segment-Umschalter (`segmented.md`) nehmen.
 - **Lass:** Tabs, die per JavaScript nur Inhalte ein- und ausblenden.
+- **Lass:** Tabs auf eine Karte oder andere Fläche setzen — sie stehen auf der Seite (`--color-bg`);
+  die Scroll-Abdeckung an den Enden hat diese Farbe.

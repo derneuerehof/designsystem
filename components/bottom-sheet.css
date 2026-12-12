@@ -41,7 +41,9 @@
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   box-shadow: var(--shadow-modal);
   overflow-wrap: break-word;
-  animation: rh-sheet-in var(--motion-slow) var(--ease-out) both;
+  /* backwards, nicht both (F59): ein gehaltenes translate machte das Panel zum Bezugsrahmen für
+     position: fixed darin — ein Toast aus dem Sheet säße dann mitten auf dem Panel. */
+  animation: rh-sheet-in var(--motion-slow) var(--ease-out) backwards;
 }
 
 .rh-sheet__header {

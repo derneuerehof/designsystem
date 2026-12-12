@@ -120,7 +120,7 @@ test.describe("dialog", () => {
 });
 
 test.describe("toast-zeitgeber", () => {
-  test("zweiter Aufruf binnen 6 s läuft volle 6 s ab dem zweiten", async ({ page }) => {
+  test("zweiter Aufruf läuft die volle Zeit ab dem zweiten", async ({ page }) => {
     page.on("pageerror", (e) => { throw e; });
     await page.clock.install();
     await open(page);
@@ -129,9 +129,28 @@ test.describe("toast-zeitgeber", () => {
     await page.getByRole("button", { name: "Toast zeigen" }).click();
     await page.clock.runFor(4000);
     await page.getByRole("button", { name: "Toast zeigen" }).click();
-    await page.clock.runFor(4000);
+    await page.clock.runFor(9500);
     expect(await openNow()).toBe(true);
-    await page.clock.runFor(2500);
+    await page.clock.runFor(1000);
+    expect(await openNow()).toBe(false);
+  });
+
+  test("mit „Rückgängig“ mindestens 10 s, ohne 6 s (auf Touch gibt es kein Pausieren)", async ({ page }) => {
+    await page.clock.install();
+    await open(page);
+    const toast = page.locator("#demo-toast");
+    const openNow = () => toast.evaluate((t) => t.matches(":popover-open"));
+    await page.getByRole("button", { name: "Toast zeigen" }).click();
+    await page.clock.runFor(9500);
+    expect(await openNow()).toBe(true);
+    await page.clock.runFor(1000);
+    expect(await openNow()).toBe(false);
+    // Ohne Handlung: Knopf entfernen, dann gelten 6 s.
+    await page.locator("#demo-toast-undo").evaluate((b) => b.remove());
+    await page.getByRole("button", { name: "Toast zeigen" }).click();
+    await page.clock.runFor(5500);
+    expect(await openNow()).toBe(true);
+    await page.clock.runFor(1000);
     expect(await openNow()).toBe(false);
   });
 

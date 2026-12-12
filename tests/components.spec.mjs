@@ -91,7 +91,7 @@ test.describe("formular", () => {
     await expectColor(box.locator("#f-name"), "border-top-color", "--color-border-control");
     await expectColor(box.locator("#f-tel"), "border-top-color", "--color-error");
     const error = box.locator(".rh-field__error");
-    await expect(error).toHaveCSS("font-size", "14px");
+    await expect(error).toHaveCSS("font-size", "16px"); // Hof: Lesegröße (F9)
     await expectColor(error, "color", "--color-error-strong");
     expect(await error.evaluate((e) => getComputedStyle(e, "::before").maskImage)).not.toBe("none");
   });
@@ -237,12 +237,45 @@ test.describe("navigation", () => {
     const current = tabs.locator('a[aria-current="page"]');
     await expect(current).toHaveCount(1);
     const other = tabs.locator("a:not([aria-current])").first();
-    const bg = (l) => l.evaluate((e) => getComputedStyle(e).backgroundColor);
-    expect(await bg(current)).not.toBe(await bg(other));
+    const shadow = (l) => l.evaluate((e) => getComputedStyle(e).boxShadow);
+    expect(await shadow(current)).not.toBe(await shadow(other));
+  });
+
+  // F8: Tabs (Navigation) und Segment-Umschalter (Filter) müssen unterscheidbar sein.
+  test("Tabs: Unterstrich statt Pille — keine Fläche, aktiv 3 px in Markenfarbe", async ({ page }) => {
+    await open(page);
+    const tabs = page.locator("#tabs .rh-tabs").first();
+    await expect(tabs).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const current = tabs.locator('a[aria-current="page"]');
+    await expect(current).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const [shadow, brand] = await current.evaluate(async (e) => {
+      const { toRgba, tokenColor } = await import("/patterns/contrast.js");
+      const m = getComputedStyle(e).boxShadow.match(/^(.*) 0px -3px 0px 0px inset$/);
+      return [m ? toRgba(m[1]) : null, tokenColor("--color-brand")];
+    });
+    expect(shadow, "inset 0 -3px 0 <brand>").not.toBeNull();
+    shadow.forEach((v, i) => expect(Math.abs(v - brand[i])).toBeLessThanOrEqual(i < 3 ? 1 : 0.01));
+  });
+
+  test("Tabs in der Kopfzeile: Grundlinie läuft bis zum Rand der Hülle", async ({ page }) => {
+    await open(page, { width: 1280 });
+    const [nav, shell, inset] = await page.evaluate(() => {
+      const shell = document.querySelector("#demo-shell-top");
+      const nav = shell.querySelector(".rh-shell__nav");
+      return [nav.getBoundingClientRect().right, shell.getBoundingClientRect().right, parseFloat(getComputedStyle(nav).marginInlineEnd)];
+    });
+    expect(Math.round(nav)).toBe(Math.round(shell - inset));
+  });
+
+  test("Tabs: Hover zeigt einen schmaleren Unterstrich als aktiv", async ({ page }) => {
+    await open(page);
+    const other = page.locator("#tabs .rh-tabs a:not([aria-current])").first();
+    await other.hover();
+    await expect.poll(() => other.evaluate((e) => getComputedStyle(e).boxShadow)).toMatch(/0px -2px 0px 0px inset$/);
   });
 
   for (const density of ["standard", "kiosk"]) {
-    test(`Tabs und Segmente gleich hoch und rund (${density})`, async ({ page }) => {
+    test(`Tabs und Segmente gleich hoch (${density})`, async ({ page }) => {
       await open(page, { density });
       const tab = page.locator("#tabs .rh-tabs a").first();
       const seg = page.locator("#segmented .rh-segmented label").first();
@@ -252,9 +285,6 @@ test.describe("navigation", () => {
         return p.offsetHeight;
       });
       for (const l of [tab, seg]) expect(await l.evaluate((e) => e.offsetHeight)).toBe(md);
-      const radius = (l) => l.evaluate((e) => getComputedStyle(e).borderRadius);
-      expect(await radius(tab)).toBe(await radius(seg));
-      expect(await radius(page.locator("#tabs .rh-tabs").first())).toBe(await radius(page.locator("#segmented .rh-segmented").first()));
     });
   }
 
@@ -378,6 +408,21 @@ test.describe("tabelle", () => {
     await expect(page.locator("#table .rh-table")).toHaveCSS("overflow-x", "auto");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await expectNoOverflow(page, `<div class="rh-table"><table><thead><tr><th>${LONG}</th></tr></thead></table></div>`, "th");
+  });
+});
+
+test.describe("befunde v0.2.0", () => {
+  for (const [theme, px] of [["", "16px"], ["office", "14px"]]) {
+    test(`Hinweis und Fehler am Feld: ${px} (${theme || "hof"})`, async ({ page }) => {
+      await open(page, { theme });
+      await expect(page.locator("#field .rh-field__hint").first()).toHaveCSS("font-size", px);
+      await expect(page.locator("#field .rh-field__error").first()).toHaveCSS("font-size", px);
+    });
+  }
+
+  test("Tabellenkopf in compact nicht unter 14 px", async ({ page }) => {
+    await open(page, { theme: "office", density: "compact" });
+    await expect(page.locator("#table .rh-table thead th").first()).toHaveCSS("font-size", "14px");
   });
 });
 

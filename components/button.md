@@ -5,7 +5,7 @@ Löst eine Aktion aus; als `<a class="rh-button">` auch für Navigation, die wie
 ```html
 <button class="rh-button" type="button">Speichern</button>
 <button class="rh-button" type="button" data-variant="secondary">Abbrechen</button>
-<button class="rh-button" type="button" data-tone="danger">Wunsch löschen</button>
+<button class="rh-button" type="button" data-variant="secondary" data-tone="danger">Wunsch löschen</button>
 <a class="rh-button" data-variant="ghost" href="/hilfe">Hilfe</a>
 ```
 
@@ -22,12 +22,21 @@ Löst eine Aktion aus; als `<a class="rh-button">` auch für Navigation, die wie
 Ladezustand — die App setzt Attribut, Text und Sperre; das CSS zeigt nur den Spinner:
 
 ```js
-button.setAttribute("aria-busy", "true");
-button.textContent = "Speichert …";
-await speichern();
-button.removeAttribute("aria-busy");
-button.textContent = "Speichern";
+async function onSave(button) {
+  // Das CSS sperrt nur die Maus — Enter und Leertaste lösen weiter aus. Darum hier abfangen.
+  if (button.getAttribute("aria-busy") === "true") return;
+  button.setAttribute("aria-busy", "true");
+  button.textContent = "Speichert …";
+  try {
+    await speichern();
+  } finally {
+    button.removeAttribute("aria-busy");
+    button.textContent = "Speichern";
+  }
+}
 ```
+
+Nicht zusätzlich `aria-disabled` setzen: Das färbt den Knopf grau, und der Spinner verliert seine Fläche.
 
 Damit die Breite nicht springt, gib dem Button in der App ein `min-inline-size`.
 
@@ -43,5 +52,8 @@ Damit die Breite nicht springt, gib dem Button in der App ein `min-inline-size`.
 
 - **Tu:** eine Primäraktion je Bereich; destruktive Bestätigung mit Verb („Wunsch löschen“), nie „OK“.
 - **Tu:** nebeneinander „Abbrechen“ links, Primär rechts; gestapelt Primär oben.
+- **Tu:** gefüllter Danger-Button nur im Bestätigungsdialog. Davor — in Listen, Karten,
+  Formularen — `data-variant="secondary"` oder `"ghost"`; der Dialog fragt dann nach. Gefüllt
+  sehen Danger und Marke bei Rot-Grün-Schwäche fast gleich aus (F28).
 - **Lass:** `opacity` für gesperrt, eigene Farben, `white-space: nowrap`.
 - **Lass:** einen `<div>` mit Klick-Handler statt `<button>`.

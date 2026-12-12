@@ -37,8 +37,9 @@
   grid-area: nav;
 }
 
+/* Gestreckt: die Grundlinie der Tabs schließt die Reihe bis zum Rand ab, die Links bleiben links. */
 .rh-shell[data-variant="topbar"] .rh-shell__nav {
-  justify-self: start;
+  justify-self: stretch;
   max-inline-size: calc(100% - var(--space-4) * 2); /* abzüglich der seitlichen Ränder */
   margin: var(--space-3) var(--space-4) 0;
 }

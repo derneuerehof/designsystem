@@ -15,11 +15,16 @@
   color: var(--color-text);
 }
 
+/* Im Hof in Lesegröße (F9): ältere Mitglieder auf dem Telefon. Im Büro bleibt es kompakter. */
 .rh-field__hint,
 .rh-field__error {
   margin: 0;
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   line-height: var(--line-height-snug);
+}
+
+html[data-theme="office"] :is(.rh-field__hint, .rh-field__error) {
+  font-size: var(--text-small);
 }
 
 .rh-field__hint {

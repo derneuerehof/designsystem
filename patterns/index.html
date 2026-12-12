@@ -33,6 +33,8 @@
       .pl-demo > * { min-inline-size: 0; overflow-wrap: break-word; hyphens: auto; }
       /* Eingebettet klebte der Kopf am Fensterrand statt an der Demo — in einer App ist die Hülle die Seite selbst. */
       .pl-demo .rh-shell__header { position: relative; }
+      /* Tabs stehen auf der Seite (--color-bg), nicht auf einer Karte — ihre Scroll-Abdeckung hat diese Farbe. */
+      #tabs .pl-demo { background: var(--color-bg); }
       /* Die große Wortmarke steht allein und zentriert, wie auf der Anmeldeseite. */
       #wordmark .pl-demo { display: grid; justify-items: start; }
       #wordmark .pl-demo [data-size="lg"] { justify-self: center; }
@@ -108,7 +110,7 @@
       <section id="button" data-component aria-labelledby="button-titel">
         <header class="pl-head">
           <h2 id="button-titel">Button</h2>
-          <p>Primär für die eine Hauptaktion, Secondary daneben, Ghost für Nebensächliches. Danger beschreibt die Absicht.</p>
+          <p>Primär für die eine Hauptaktion, Secondary daneben, Ghost für Nebensächliches. Danger beschreibt die Absicht; gefüllt nur im Bestätigungsdialog.</p>
         </header>
         <div class="pl-demo" data-snippet>
           <button class="rh-button" type="button">Speichern</button>
@@ -121,7 +123,6 @@
           <button class="rh-button" type="button" data-variant="ghost" data-tone="neutral">Neutral</button>
         </div>
         <div class="pl-demo" data-snippet>
-          <button class="rh-button" type="button" data-tone="danger">Wunsch löschen</button>
           <button class="rh-button" type="button" data-variant="secondary" data-tone="danger">Wunsch löschen</button>
           <button class="rh-button" type="button" data-variant="ghost" data-tone="danger">Wunsch löschen</button>
         </div>
@@ -347,7 +348,7 @@
       <section id="toast" data-component aria-labelledby="toast-titel">
         <header class="pl-head">
           <h2 id="toast-titel">Toast</h2>
-          <p>Bestätigung nach einer erfolgreichen Aktion, unten mittig, mindestens 6 s. Nie für Fehler.</p>
+          <p>Bestätigung nach einer erfolgreichen Aktion, unten mittig, 6 s, mit „Rückgängig“ 10 s. Nie für Fehler.</p>
         </header>
         <div class="pl-demo" data-snippet>
           <button class="rh-button" type="button" data-variant="secondary" id="demo-toast-open">Toast zeigen</button>
@@ -606,10 +607,11 @@
       document.getElementById("demo-sheet-a-save").onclick = () => showToast(document.getElementById("demo-toast"), "Entwurf gemerkt.");
 
       // Toast — dieselben Zeilen wie in components/toast.md.
-      function showToast(toast, text, ms = 6000) {
+      function showToast(toast, text, ms = toast.querySelector(".rh-toast__action") ? 10000 : 6000) {
         const status = toast.querySelector('[role="status"]');
         const hide = () => toast.hidePopover();
-        // Ein Zeitgeber je Toast: ein neuer Aufruf startet die 6 s neu, statt vom alten geschlossen zu werden.
+        // Ein Zeitgeber je Toast: ein neuer Aufruf startet die Zeit neu, statt vom alten geschlossen zu werden.
+        // Mit „Rückgängig“ 10 s statt 6 s: auf Touch gibt es kein Pausieren per Maus.
         const start = () => {
           clearTimeout(toast.rhTimer);
           if (!toast.matches(":hover, :focus-within")) toast.rhTimer = setTimeout(hide, ms);
