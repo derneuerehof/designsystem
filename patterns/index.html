@@ -209,6 +209,81 @@
           </label>
         </div>
       </section>
+      <section id="card" data-component aria-labelledby="card-titel">
+        <h2 id="card-titel">Karte</h2>
+        <p>Fasst Zusammengehöriges. Klickbar nur als <code>&lt;a class="rh-card"&gt;</code>.</p>
+        <div class="pl-demo" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr))" data-snippet>
+          <article class="rh-card">
+            <h3 class="rh-card__title">Hofgebäude</h3>
+            <p>6 Betten · Erdgeschoss · mit Garten</p>
+          </article>
+          <a class="rh-card" href="#card">
+            <h3 class="rh-card__title">Ferienwohnung</h3>
+            <p>4 Betten · Obergeschoss</p>
+          </a>
+        </div>
+      </section>
+
+      <section id="pill" data-component aria-labelledby="pill-titel">
+        <h2 id="pill-titel">Pill</h2>
+        <p>Zustand an einem Eintrag. Die App ordnet ihren Status einem Ton zu.</p>
+        <div class="pl-demo" data-snippet>
+          <span class="rh-pill">Entwurf</span>
+          <span class="rh-pill" data-tone="brand">Mitglied</span>
+          <span class="rh-pill" data-tone="success">Bezahlt</span>
+          <span class="rh-pill" data-tone="warning">Offen</span>
+          <span class="rh-pill" data-tone="error">Storniert</span>
+          <span class="rh-pill" data-tone="info">Angefragt</span>
+        </div>
+      </section>
+
+      <section id="banner" data-component aria-labelledby="banner-titel">
+        <h2 id="banner-titel">Banner</h2>
+        <p>Hinweis in der Seite. Bei Fehlern nach dem Absenden: <code>role="alert"</code>, Fokus dorthin, Links zu den Feldern.</p>
+        <div class="pl-demo" style="display: grid" data-snippet>
+          <div class="rh-banner" role="status">
+            <p class="rh-banner__title">Die Buchungsrunde läuft</p>
+            <p>Wünsche kannst du bis Sonntag eintragen.</p>
+          </div>
+          <div class="rh-banner" data-tone="success" role="status">
+            <p>Gespeichert. Deine Partei sieht den Wunsch jetzt im Kalender.</p>
+          </div>
+          <div class="rh-banner" data-tone="warning" role="status">
+            <p>Noch 3 Nächte in deinem Kontingent.</p>
+          </div>
+          <div class="rh-banner" data-tone="error" role="alert" tabindex="-1">
+            <p class="rh-banner__title">Zwei Angaben fehlen</p>
+            <p><a href="#demo-tel">Telefon</a> · <a href="#demo-von">Anreise</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="empty-state" data-component aria-labelledby="empty-state-titel">
+        <h2 id="empty-state-titel">Leerzustand</h2>
+        <div class="pl-demo" style="display: block" data-snippet>
+          <div class="rh-empty-state">
+            <p class="rh-empty-state__title">Noch keine Wünsche</p>
+            <p>Trag ein, wann du gern auf dem Hof wärst — die anderen sehen es im Kalender.</p>
+            <div class="rh-empty-state__action">
+              <a class="rh-button" href="#empty-state">Wunsch eintragen</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="details" data-component aria-labelledby="details-titel">
+        <h2 id="details-titel">Details</h2>
+        <div class="pl-demo" style="display: block" data-snippet>
+          <details class="rh-details">
+            <summary>Wie wird gelost?</summary>
+            <p>Bei Überbuchung entscheidet eine öffentliche Losnummer die Reihenfolge.</p>
+          </details>
+          <details class="rh-details">
+            <summary>Wer sieht meine Wünsche?</summary>
+            <p>Alle Mitglieder sehen den Kalender, mit Namen.</p>
+          </details>
+        </div>
+      </section>
     </main>
 
     <script type="module">

@@ -8,3 +8,8 @@
 @import "components/select.css";
 @import "components/choice.css";
 @import "components/switch.css";
+@import "components/card.css";
+@import "components/pill.css";
+@import "components/banner.css";
+@import "components/empty-state.css";
+@import "components/details.css";

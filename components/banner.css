@@ -1,0 +1,68 @@
+/*
+ * Banner — Hinweis in der Seite. data-tone: info (Standard) · success · warning · error.
+ * Voller Rand plus Icon, kein farbiger Seitenstreifen (F61); nie nur Farbe.
+ */
+
+.rh-banner {
+  --_line: var(--color-info);
+  --_soft: var(--color-info-soft);
+  --_strong: var(--color-info-strong);
+  --_icon: url("../icons/info.svg");
+
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-3);
+  align-items: start;
+  padding: var(--space-4);
+  color: var(--_strong);
+  background: var(--_soft);
+  border: 1px solid var(--_line);
+  border-radius: var(--radius-card);
+  overflow-wrap: break-word;
+}
+
+.rh-banner::before {
+  content: "";
+  grid-row: 1;
+  grid-column: 1;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  margin-block-start: 0.1em;
+  background-color: currentColor;
+  mask: var(--_icon) center / contain no-repeat;
+}
+
+.rh-banner > * {
+  grid-column: 2;
+  margin: 0;
+}
+
+.rh-banner__title {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Links im Banner in der Bannerfarbe (Fehler-Zusammenfassung verlinkt die Felder). */
+.rh-banner a:not([class]) {
+  color: inherit;
+}
+
+.rh-banner[data-tone="success"] {
+  --_line: var(--color-success);
+  --_soft: var(--color-success-soft);
+  --_strong: var(--color-success-strong);
+  --_icon: url("../icons/check.svg");
+}
+
+.rh-banner[data-tone="warning"] {
+  --_line: var(--color-warning);
+  --_soft: var(--color-warning-soft);
+  --_strong: var(--color-warning-strong);
+  --_icon: url("../icons/warning.svg");
+}
+
+.rh-banner[data-tone="error"] {
+  --_line: var(--color-error);
+  --_soft: var(--color-error-soft);
+  --_strong: var(--color-error-strong);
+  --_icon: url("../icons/error.svg");
+}

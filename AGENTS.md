@@ -11,3 +11,8 @@ Gemeinsames Aussehen aller Rehof-Apps: Tokens, Komponentenklassen, ein JS-Modul.
 | Select | natives `<select>` mit Pfeil | components/select.md |
 | Auswahl | Checkbox/Radio, inline oder als Karte | components/choice.md |
 | Switch | Schalter für sofort wirkende Einstellungen | components/switch.md |
+| Karte | Fläche für Zusammengehöriges, als `<a>` klickbar | components/card.md |
+| Pill | Zustand eines Eintrags in einem Wort | components/pill.md |
+| Banner | Hinweis in der Seite, Fehler-Zusammenfassung | components/banner.md |
+| Leerzustand | Wenn noch nichts da ist: was als Nächstes tun | components/empty-state.md |
+| Details | aufklappbarer Abschnitt | components/details.md |

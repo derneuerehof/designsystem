@@ -154,3 +154,69 @@ test.describe("formular", () => {
     await expect(box.locator("#f-aus")).toHaveCSS("opacity", "1");
   });
 });
+
+test.describe("inhalt", () => {
+  const TONES = ["neutral", "brand", "success", "warning", "error", "info"];
+
+  test("Pill-Schrift: 14 px, in compact 13 px", async ({ page }) => {
+    await open(page);
+    let box = await fixture(page, '<span class="rh-pill">Offen</span>');
+    await expect(box.locator(".rh-pill")).toHaveCSS("font-size", "14px");
+    await open(page, { density: "compact" });
+    box = await fixture(page, '<span class="rh-pill">Offen</span>');
+    await expect(box.locator(".rh-pill")).toHaveCSS("font-size", "13px");
+  });
+
+  test("Pill-Töne", async ({ page }) => {
+    await open(page);
+    const box = await fixture(page, TONES.map((t) => `<span class="rh-pill" data-tone="${t}">${t}</span>`).join(""));
+    for (const [i, t] of TONES.entries()) {
+      const pill = box.locator(".rh-pill").nth(i);
+      await expect(pill).toHaveCSS("color", await rgb(page, `--color-${t}-strong`));
+      await expect(pill).toHaveCSS("background-color", await rgb(page, `--color-${t}-soft`));
+    }
+  });
+
+  test("Banner ohne Seitenstreifen", async ({ page }) => {
+    await open(page);
+    const box = await fixture(page, '<div class="rh-banner" data-tone="warning" role="status">Achtung</div>');
+    const b = box.locator(".rh-banner");
+    const [left, right] = await b.evaluate((e) => [getComputedStyle(e).borderLeftWidth, getComputedStyle(e).borderRightWidth]);
+    expect(left).toBe(right);
+    expect(await b.evaluate((e) => getComputedStyle(e, "::before").maskImage)).toContain("warning.svg");
+  });
+
+  test("Karte als Link: Tab, Fokusring, Pfeil", async ({ page, browserName }) => {
+    await open(page);
+    const box = await fixture(page, '<a class="rh-card" href="#x"><h3 class="rh-card__title">Ferienwohnung</h3><p>4 Betten</p></a>');
+    const card = box.locator(".rh-card");
+    await card.evaluate((e) => {
+      const start = Object.assign(document.createElement("span"), { tabIndex: 0 });
+      e.before(start);
+      start.focus();
+    });
+    await page.keyboard.press("Tab");
+    // WebKit auf macOS springt per Tab nicht auf Links (Systemeinstellung); dort nach dem Tastendruck direkt fokussieren.
+    if (browserName === "webkit") await card.focus();
+    await expect(card).toBeFocused();
+    await expect(card).toHaveCSS("outline-width", "3px");
+    expect(await card.evaluate((e) => getComputedStyle(e, "::after").maskImage)).toContain("arrow-right.svg");
+  });
+
+  test("Details öffnet, Pfeil dreht sich", async ({ page }) => {
+    await open(page);
+    const box = await fixture(page, '<details class="rh-details"><summary>Mehr erfahren</summary><p>Inhalt</p></details>');
+    const arrow = () => box.locator("summary").evaluate((e) => getComputedStyle(e, "::after").transform);
+    const before = await arrow();
+    await box.locator("summary").click();
+    await expect(box.locator("details")).toHaveAttribute("open", "");
+    await expect.poll(arrow).not.toBe(before);
+  });
+
+  test("lange Wörter: Pill und Kartentitel", async ({ page }) => {
+    await open(page);
+    await expectNoOverflow(page, `<span class="rh-pill">${LONG}</span>`, ".rh-pill");
+    await page.locator("#long").evaluate((e) => e.remove());
+    await expectNoOverflow(page, `<article class="rh-card"><h3 class="rh-card__title">${LONG}</h3></article>`, ".rh-card");
+  });
+});
