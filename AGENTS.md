@@ -19,3 +19,4 @@ Gemeinsames Aussehen aller Rehof-Apps: Tokens, Komponentenklassen, ein JS-Modul.
 | Spinner | Ladeanzeige mit Text | components/spinner.md |
 | Skeleton | Platzhalter, solange Daten laden | components/skeleton.md |
 | Toast | Bestätigung nach Erfolg, optional „Rückgängig“ | components/toast.md |
+| Dialog | kurze Entscheidung (`<dialog>` + `showModal()`), SidePanel per `data-variant="side"` | components/dialog.md |

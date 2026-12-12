@@ -59,3 +59,61 @@ test.describe("ladeanzeigen", () => {
     await expect(box.locator(".rh-skeleton")).toHaveCSS("background-color", await rgb(page, "--color-skeleton"));
   });
 });
+
+test.describe("dialog", () => {
+  /** Öffnet per Tastatur, damit der Auslöser in jedem Browser den Fokus hat. */
+  async function openVia(page, name) {
+    const trigger = page.getByRole("button", { name });
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    return trigger;
+  }
+
+  test("öffnet modal, Escape schließt, Fokus kehrt zurück", async ({ page }) => {
+    await open(page);
+    const trigger = await openVia(page, "Bestätigung öffnen");
+    const dialog = page.locator("#demo-dialog");
+    await expect(dialog).toHaveAttribute("open", "");
+    expect(await dialog.evaluate((d) => d.matches(":modal"))).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(dialog).not.toHaveAttribute("open", "");
+    await expect(trigger).toBeFocused();
+  });
+
+  test("Scroll-Sperre per :has(), solange offen", async ({ page }) => {
+    await open(page);
+    const overflow = () => page.evaluate(() => getComputedStyle(document.documentElement).overflow);
+    await openVia(page, "Bestätigung öffnen");
+    expect(await overflow()).toBe("hidden");
+    await page.keyboard.press("Escape");
+    await expect.poll(overflow).not.toBe("hidden");
+  });
+
+  test("closedby: any schließt per Klick daneben, closerequest nicht", async ({ page }) => {
+    await open(page);
+    test.skip(!(await page.evaluate(() => "closedBy" in HTMLDialogElement.prototype)), "Browser kennt closedby nicht");
+    await openVia(page, "Bestätigung öffnen");
+    await page.mouse.click(5, 5);
+    await expect(page.locator("#demo-dialog")).not.toHaveAttribute("open", "");
+    await openVia(page, "Details bearbeiten");
+    await page.mouse.click(5, 5);
+    await expect(page.locator("#demo-side")).toHaveAttribute("open", "");
+  });
+
+  test("SidePanel rechts angedockt, höchstens 28rem breit", async ({ page }) => {
+    await open(page, { width: 1280 });
+    await openVia(page, "Details bearbeiten");
+    const side = page.locator("#demo-side");
+    // Erst nach dem Einblenden messen (es schiebt sich 2rem von rechts herein).
+    await expect.poll(async () => { const b = await side.boundingBox(); return Math.round(b.x + b.width); }).toBe(1280);
+    expect((await side.boundingBox()).width).toBeLessThanOrEqual(28 * 16);
+  });
+
+  test("destruktive Bestätigung: Danger-Knopf mit Verb", async ({ page }) => {
+    await open(page);
+    await openVia(page, "Löschen bestätigen");
+    const primary = page.locator("#demo-dialog-danger .rh-dialog__footer .rh-button").last();
+    await expect(primary).toHaveAttribute("data-tone", "danger");
+    await expect(primary).toHaveText("Wunsch löschen");
+  });
+});
