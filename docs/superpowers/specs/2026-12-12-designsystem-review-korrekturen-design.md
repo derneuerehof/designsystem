@@ -83,7 +83,19 @@ bekommt 20 px.
 | `--text-heading-1` | 2.125 | 34 | h1 |
 
 `--text-lg` und `--font-size-*` entfallen ersatzlos (es gibt noch keine Nutzer des Pakets).
-Kleinste Schrift außerhalb von `compact`: 14 px.
+Kleinste Schrift außerhalb von `compact`: 14 px, in `kiosk` 16 px.
+
+**F20 Kasse eine Stufe größer.** In der Dichte `kiosk` (Hofladen-Kasse: im Stehen, auf Armlänge)
+wächst jede Rolle um etwa eine Stufe (Faktor ≈ 1,125). `--text-caption` bleibt nur in `compact`.
+
+| Token | rem in `kiosk` | px bei 100 % |
+|---|---|---|
+| `--text-small` | 1 | 16 |
+| `--text-body` | 1.125 | 18 (Eingabefelder damit auch 18) |
+| `--text-lead` | 1.25 | 20 |
+| `--text-heading-3` | 1.375 | 22 |
+| `--text-heading-2` | 1.75 | 28 |
+| `--text-heading-1` | 2.375 | 38 |
 
 **F3 Fraunces richtig ansteuern.** `font-optical-sizing: auto` (optische Größe folgt der
 Schriftgröße). Nur die SOFT-Achse wird gesetzt, über eine Variable:
@@ -258,7 +270,7 @@ heutigen Tongrundfarben erreichen auf dunkler Fläche nur 2,2–2,9:1)*.
 | Attribut | Werte | Wirkung |
 |---|---|---|
 | `data-theme` | (ohne) · `office` | Farben |
-| `data-density` | `compact` · (ohne = standard) · `kiosk` | `--size-control-md`: 44 · 48 · 56 px |
+| `data-density` | `compact` · (ohne = standard) · `kiosk` | `--size-control-md`: 44 · 48 · 56 px; in `kiosk` auch `--size-control-sm` 56 px und die Schrift eine Stufe größer (F20) |
 
 Beliebig kombinierbar (Büro am Tablet = `office` + standard; Hofladen-Kasse = Hof + `kiosk`).
 Die alten Werte `laden`/`mobile`/`admin` entfallen. **Beide Attribute stehen nur auf `<html>`**
@@ -658,7 +670,7 @@ verwenden. Werte sind Sache der Design-Sitzung, außer wo hier fest angegeben.
 
 | Token | Wert |
 |---|---|
-| `--size-control-sm` | 2.75rem |
+| `--size-control-sm` | 2.75rem; `kiosk` = `--size-control-md` (3.5rem) |
 | `--size-control-md` | 3rem; `compact` 2.75rem; `kiosk` 3.5rem |
 | `--size-control-lg` | `calc(var(--size-control-md) + 0.5rem)` |
 | `--size-icon` | 1.25rem (Icons, Checkbox/Radio sichtbar) |
