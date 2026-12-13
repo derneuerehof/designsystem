@@ -71,4 +71,13 @@
   .rh-select::after {
     background-color: CanvasText;
   }
+
+  .rh-select > select:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+
+  .rh-select:has(> select:disabled)::after {
+    background-color: GrayText;
+  }
 }

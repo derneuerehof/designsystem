@@ -100,3 +100,25 @@ test("Büro-Seitenleiste: nur die aktive Seite trägt den Strich", async ({ page
   expect(await style(other, "border-left-color")).toBe(await style(nav, "background-color"));
   expect(await style(active, "border-left-color")).not.toBe(await style(nav, "background-color"));
 });
+
+test("Gesperrte Felder, Auswahl und Select in GrayText", async ({ page }) => {
+  const box = await fixture(
+    page,
+    `<input class="rh-input" aria-label="a" /><input class="rh-input" aria-label="b" value="R-0142" disabled />
+     <div class="rh-select"><select aria-label="c" disabled><option>x</option></select></div>
+     <label class="rh-choice"><input type="checkbox" disabled />Gesperrt</label>`,
+  );
+  const gray = await page.evaluate(() => {
+    const d = Object.assign(document.createElement("div"), { style: "color: GrayText" });
+    document.body.append(d);
+    return getComputedStyle(d).color;
+  });
+  const off = box.locator("input:disabled.rh-input");
+  expect(await style(off, "color")).toBe(gray);
+  expect(await style(off, "border-top-color")).toBe(gray);
+  expect(await style(off, "border-top-color")).not.toBe(await style(box.locator(".rh-input").first(), "border-top-color"));
+  const select = box.locator("select");
+  expect(await style(select, "color")).toBe(gray);
+  expect(await style(select, "border-top-color")).toBe(gray);
+  expect(await style(box.locator(".rh-choice"), "color")).toBe(gray);
+});

@@ -27,8 +27,8 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
   nicht mehr auf.
 - Windows-Kontrastmodus (`forced-colors`): Der Switch zeigt an und aus, Icons in Banner, Feld,
   Karte, Details, Select, Toast und Tabellenkopf bleiben sichtbar, die Pille behält einen Rand,
-  aktiver Tab und gewähltes Segment sind in `Highlight` markiert. In der Büro-Seitenleiste trägt
-  nur die aktive Seite den Strich.
+  aktiver Tab und gewähltes Segment sind in `Highlight` markiert. Gesperrte Felder, Selects und
+  Auswahlen stehen in `GrayText`. In der Büro-Seitenleiste trägt nur die aktive Seite den Strich.
 - Bottom-Sheet: Nach dem Einblenden war das Panel Bezugsrahmen für `position: fixed` — ein
   Toast oder Popover aus dem Sheet saß mitten auf dem Panel.
 - Tabellenkopf in compact nicht mehr 13 px, sondern 14 px wie die Zellen.

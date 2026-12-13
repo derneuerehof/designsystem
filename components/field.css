@@ -117,4 +117,10 @@ textarea.rh-input {
   .rh-field__error::before {
     background-color: CanvasText;
   }
+
+  /* Gesperrt: die Fläche fällt weg, also Text und Rand in GrayText — sonst wie ein aktives Feld. */
+  .rh-input:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
 }
