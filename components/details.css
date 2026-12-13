@@ -48,3 +48,10 @@
     transition: none;
   }
 }
+
+/* Kontrastmodus: die Icon-Fläche würde Canvas und verschwände — in der Systemfarbe des Texts malen. */
+@media (forced-colors: active) {
+  .rh-details > summary::after {
+    background-color: LinkText; /* <summary> erscheint im Kontrastmodus als Link */
+  }
+}

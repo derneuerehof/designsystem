@@ -75,8 +75,8 @@ bekommt 20 px.
 | Token | rem | px bei 100 % | Verwendung |
 |---|---|---|---|
 | `--text-caption` | 0.8125 | 13 | nur in Dichte `compact`: Tabellen-Metadaten. Komponenten-CSS darf es nur in Regeln unter `[data-density="compact"]` verwenden (prüft das Skript) |
-| `--text-small` | 0.875 | 14 | Labels, Hinweise, Fehlertexte, Pills, sekundärer Text |
-| `--text-body` | 1 | 16 | Fließtext **und Eingabefelder**. Darf nie kleiner werden (iOS-Zoom, Kommentar mitnehmen) |
+| `--text-small` | 0.875 | 14 | Pills, sekundärer Text; im Büro (`office`) auch Label, Hinweis und Fehler am Feld |
+| `--text-body` | 1 | 16 | Fließtext **und Eingabefelder**; im Hof auch Label, Hinweis und Fehler am Feld (F9, F13). Darf nie kleiner werden (iOS-Zoom, Kommentar mitnehmen) |
 | `--text-lead` | 1.125 | 18 | Einleitungen, Sheet-Untertitel |
 | `--text-heading-3` | 1.25 | 20 | h3, Kartentitel |
 | `--text-heading-2` | 1.625 | 26 | h2, Sheet-Titel |

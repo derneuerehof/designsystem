@@ -15,7 +15,7 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 - Tabs mit Unterstrich statt Pille: aktiv 3 px in Markenfarbe, Hover 2 px, darunter eine Linie.
   So sind Navigation (Tabs) und Auswahl (Segment-Umschalter) unterscheidbar. Tabs stehen auf der
   Seite (`--color-bg`), nicht auf einer Karte.
-- Hinweis und Fehler am Feld im Hof in Lesegröße (`--text-body`); im Büro weiter `--text-small`.
+- Label, Hinweis und Fehler am Feld im Hof in Lesegröße (`--text-body`); im Büro weiter `--text-small`.
 - Toast mit „Rückgängig“ bleibt 10 s statt 6 s (auf Touch gibt es kein Pausieren).
 - Gefüllter Danger-Button nur im Bestätigungsdialog (Regel in AGENTS.md und button.md).
 - Pattern-Library als Werkzeug: Inhaltsverzeichnis (am Desktop mitlaufend, am Handy
@@ -25,9 +25,14 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ### Behoben
 
-- Große Schrift: Tabs, Segment-Umschalter und Seitennavigation überlappen nicht mehr, sondern
-  scrollen mit Rand-Schatten; Switch, Banner, Button und Kopfzeile schieben bei 200 % die Seite
+- Große Schrift: Tabs brechen um und der Segment-Umschalter stellt die Optionen untereinander
+  (unter 18rem Breite des Elternelements), statt Einträge wegzuscrollen. Die Büro-Seitennavigation
+  scrollt mit Rand-Schatten. Höchstens 3 kurze Einträge je Tabs und Umschalter. Switch, Banner, Button und Kopfzeile schieben bei 200 % die Seite
   nicht mehr auf.
+- Windows-Kontrastmodus (`forced-colors`): Der Switch zeigt an und aus, Icons in Banner, Feld,
+  Karte, Details, Select, Toast und Tabellenkopf bleiben sichtbar, die Pille behält einen Rand,
+  aktiver Tab und gewähltes Segment sind in `Highlight` markiert. Gesperrte Felder, Selects und
+  Auswahlen stehen in `GrayText`. In der Büro-Seitenleiste trägt nur die aktive Seite den Strich.
 - Bottom-Sheet: Nach dem Einblenden war das Panel Bezugsrahmen für `position: fixed` — ein
   Toast oder Popover aus dem Sheet saß mitten auf dem Panel.
 - Tabellenkopf in compact nicht mehr 13 px, sondern 14 px wie die Zellen.

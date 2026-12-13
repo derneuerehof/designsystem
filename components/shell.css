@@ -122,3 +122,14 @@
     overflow-x: visible;
   }
 }
+
+/* Kontrastmodus: der transparente Rand würde zur Linkfarbe — nur die aktive Seite trägt den Strich. */
+@media (forced-colors: active) {
+  .rh-shell[data-variant="sidebar"] .rh-shell__nav a {
+    border-inline-start-color: Canvas;
+  }
+
+  .rh-shell[data-variant="sidebar"] .rh-shell__nav a[aria-current="page"] {
+    border-inline-start-color: Highlight;
+  }
+}

@@ -2,28 +2,22 @@
  * Tabs — Navigation zwischen Seiten: <nav class="rh-tabs"> mit Links, aktuelle Seite per
  * aria-current="page". Keine role="tab": das sind Seitenwechsel, keine Reiter auf einer Seite.
  * Unterstrich statt Pille (F8): so unterscheiden sie sich vom Segment-Umschalter, der innerhalb
- * einer Seite auswählt. Linien als inset-Schatten — ein negativer Rand würde vom scrollenden
- * Container abgeschnitten.
+ * einer Seite auswählt. Zu wenig Platz: die Reihe bricht um (F2), damit jeder Eintrag sichtbar
+ * bleibt — kein waagerechtes Scrollen. Linien als inset-Schatten, die Grundlinie läuft unter der Reihe.
  */
 
 .rh-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   box-sizing: border-box;
   max-inline-size: 100%;
-  overflow-x: auto;
-  /* Rand-Schatten zeigen, dass es seitlich weitergeht (Technik wie in table.css). Die Abdeckung
-     hat die Farbe der Seite, auf der die Tabs stehen (in der Hülle --color-bg). */
-  background:
-    linear-gradient(to right, var(--color-bg) 30%, transparent) left / 2rem 100% no-repeat local,
-    linear-gradient(to left, var(--color-bg) 30%, transparent) right / 2rem 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, color-mix(in oklch, var(--color-text) 22%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, color-mix(in oklch, var(--color-text) 22%, transparent), transparent) right / 0.75rem 100% no-repeat scroll;
   box-shadow: inset 0 -1px 0 var(--color-border);
 }
 
 .rh-tabs > a {
-  /* Nicht schrumpfen: sonst läuft der Text (nowrap) über den Nachbarn, statt dass die Reihe scrollt. */
-  flex: none;
+  /* Ein Eintrag, der allein breiter ist als die Zeile, bricht in sich um statt überzulaufen —
+     notfalls mitten im Wort (anywhere), sonst hielte das längste Wort die Reihe breit. */
+  flex: 0 1 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -34,7 +28,8 @@
   font-size: var(--text-body);
   line-height: var(--line-height-snug);
   color: var(--color-text-secondary);
-  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: anywhere;
   text-decoration: none;
   transition: box-shadow var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
 }
@@ -51,7 +46,7 @@
   box-shadow: inset 0 -3px 0 var(--color-brand);
 }
 
-/* Der Ring sitzt innen: außen schnitte ihn der scrollende Container ab. */
+/* Der Ring sitzt innen: außen läge er auf dem Nachbarn der nächsten Zeile. */
 .rh-tabs > a:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: -3px;
@@ -60,5 +55,16 @@
 @media (prefers-reduced-motion: reduce) {
   .rh-tabs > a {
     transition: none;
+  }
+}
+
+/* Kontrastmodus: Schatten fallen weg. Grundlinie und aktive Marke als Rand, die Marke in Highlight. */
+@media (forced-colors: active) {
+  .rh-tabs {
+    border-block-end: 1px solid CanvasText;
+  }
+
+  .rh-tabs > a[aria-current="page"] {
+    border-block-end: 3px solid Highlight;
   }
 }
