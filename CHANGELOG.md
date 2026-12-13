@@ -21,8 +21,8 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 - Vergleichsseite der Pattern-Library: Die Tabelle in der Kassen-Ansicht ist per Tastatur scrollbar.
 - Toast bei großer Schrift: Ab 150 % fiel der Meldungstext auf 0 px Breite (ein Buchstabe je
-  Zeile), bei 200 % lag Schließen außerhalb des Fensters. Jetzt rückt „Rückgängig“ in die nächste
-  Zeile, Schließen bleibt oben rechts.
+  Zeile), bei 200 % lag Schließen außerhalb des Fensters. Jetzt rückt bei Platzmangel zuerst
+  „Rückgängig“ in die nächste Zeile, Schließen bleibt oben rechts, das Icon bleibt beim Text.
 - Pattern-Library: Ein aufgeklappter Code-Block machte die Seite am Handy breiter, statt selbst zu
   scrollen.
 
