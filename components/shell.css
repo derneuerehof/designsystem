@@ -1,7 +1,7 @@
 /*
  * App-Hülle — <div class="rh-shell" data-variant="topbar|sidebar"> mit <header>, <nav>, <main>.
  * topbar: Kopfzeile für Mitglieder, mobil zuerst; die Navigation ist dort ein rh-tabs.
- * sidebar: Seitennavigation fürs Büro in Inverse-Tokens, ab 64rem links, darunter als Zeile.
+ * sidebar: Seitennavigation fürs Büro in Inverse-Tokens, ab 64rem links (Seitenstrich), darunter als Zeile (Unterstrich).
  * Container Queries beziehen sich auf rh-shell__main (F33).
  */
 
@@ -85,7 +85,9 @@
   color: var(--color-inverse-text-muted);
   white-space: nowrap;
   text-decoration: none;
-  border-inline-start: 3px solid transparent;
+  /* Waagerecht unterstrichen wie Tabs, senkrecht ab 64rem der Seitenstrich (F21). */
+  border: 0 solid transparent;
+  border-block-end-width: 3px;
   border-radius: var(--radius-control);
 }
 
@@ -99,7 +101,7 @@
   font-weight: var(--font-weight-semibold);
   color: var(--color-inverse-text);
   background: var(--color-inverse-border);
-  border-inline-start-color: var(--color-inverse-accent);
+  border-color: var(--color-inverse-accent);
 }
 
 .rh-shell[data-variant="sidebar"] .rh-shell__nav a:focus-visible {
@@ -121,15 +123,20 @@
     padding: var(--space-4) var(--space-3);
     overflow-x: visible;
   }
+
+  .rh-shell[data-variant="sidebar"] .rh-shell__nav a {
+    border-block-end-width: 0;
+    border-inline-start-width: 3px;
+  }
 }
 
 /* Kontrastmodus: der transparente Rand würde zur Linkfarbe — nur die aktive Seite trägt den Strich. */
 @media (forced-colors: active) {
   .rh-shell[data-variant="sidebar"] .rh-shell__nav a {
-    border-inline-start-color: Canvas;
+    border-color: Canvas;
   }
 
   .rh-shell[data-variant="sidebar"] .rh-shell__nav a[aria-current="page"] {
-    border-inline-start-color: Highlight;
+    border-color: Highlight;
   }
 }

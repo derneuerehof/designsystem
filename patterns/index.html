@@ -10,6 +10,7 @@
       if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
       if (q.get("density")) document.documentElement.dataset.density = q.get("density");
     </script>
+    <link rel="preload" href="../fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../index.css" />
     <style>
       /* Nur die Hülle dieser Seite; Präfix pl- (Pattern-Library), kein Teil des Pakets. */
@@ -28,7 +29,8 @@
       .pl-main > section > * { min-inline-size: 0; }
       .pl-head { display: grid; gap: var(--space-2); }
       .pl-head > * { margin: 0; }
-      .pl-demo { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: start; padding: var(--space-6);
+      /* Polster höchstens 4vw: bei großer Schrift fräße space-6 sonst die schmale Spalte und trennte Wörter (F35). */
+      .pl-demo { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: start; padding: min(var(--space-6), 4vw);
         border: 1px solid var(--color-border); border-radius: var(--radius-card); }
       .pl-demo > * { min-inline-size: 0; overflow-wrap: break-word; hyphens: auto; }
       /* Eingebettet klebte der Kopf am Fensterrand statt an der Demo — in einer App ist die Hülle die Seite selbst. */
@@ -36,6 +38,14 @@
       /* Die große Wortmarke steht allein und zentriert, wie auf der Anmeldeseite. */
       #wordmark .pl-demo { display: grid; justify-items: start; }
       #wordmark .pl-demo [data-size="lg"] { justify-self: center; }
+      .pl-intro { max-inline-size: 40rem; margin: var(--space-6) 0 0; font-size: var(--text-lead); }
+      .pl-meta { font-size: var(--text-small); color: var(--color-text-secondary); }
+      /* Snippets eingeklappt (F18); Polster statt flex für die 44-px-Tippfläche wie im Inhaltsverzeichnis. */
+      .pl-code { display: grid; gap: var(--space-2); }
+      .pl-code summary { inline-size: fit-content; padding-block: calc((var(--size-control-sm) - 1lh) / 2); cursor: pointer; color: var(--color-text-secondary); }
+      .pl-code[open] { gap: var(--space-3); }
+      .pl-footer { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between;
+        padding-block: var(--space-6); border-block-start: 1px solid var(--color-border); color: var(--color-text-secondary); }
       .pl-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); }
       .pl-swatch { display: grid; grid-template-columns: var(--space-12) 1fr; gap: var(--space-3); align-items: center;
         font-size: var(--text-small); padding: var(--space-2); background: var(--color-surface); border-radius: var(--radius-control); }
@@ -106,6 +116,9 @@
     </div>
 
     <main class="pl-main">
+      <p class="pl-intro">Hier stehen die Bausteine, aus denen die Apps vom Neuen Re:hof gebaut sind. Jeder
+        Abschnitt zeigt eine Komponente so, wie sie in der App aussieht, darunter den Code zum Kopieren und den
+        Weg zur Doku. Mit Theme und Dichte siehst du dieselbe Seite fürs Büro oder für die Kasse im Hofladen.</p>
       <section id="farben" aria-labelledby="farben-titel">
         <header class="pl-head">
           <h2 id="farben-titel">Farben</h2>
@@ -212,7 +225,7 @@
       <section id="select" data-component aria-labelledby="select-titel">
         <header class="pl-head">
           <h2 id="select-titel">Select</h2>
-          <p>Natives <code>&lt;select&gt;</code> — Tastatur, Screenreader und Telefon-Auswahl liefert der Browser.</p>
+          <p>Natives <code>&lt;select&gt;</code> – Tastatur, Screenreader und Telefon-Auswahl liefert der Browser.</p>
         </header>
         <div class="pl-demo" style="display: grid; max-inline-size: 28rem" data-snippet>
           <div class="rh-field">
@@ -336,7 +349,7 @@
         <div class="pl-demo" style="display: block" data-snippet>
           <div class="rh-empty-state">
             <p class="rh-empty-state__title">Noch keine Wünsche</p>
-            <p>Trag ein, wann du gern auf dem Hof wärst — die anderen sehen es im Kalender.</p>
+            <p>Trag ein, wann du gern auf dem Hof wärst – die anderen sehen es im Kalender.</p>
             <div class="rh-empty-state__action">
               <a class="rh-button" href="#empty-state">Wunsch eintragen</a>
             </div>
@@ -519,7 +532,7 @@
                 <button class="rh-sheet__close" type="button" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
               </div>
               <div class="rh-sheet__body">
-                <p>Hofgebäude oder Ferienwohnung — die Auswahl folgt.</p>
+                <p>Hofgebäude oder Ferienwohnung – die Auswahl folgt.</p>
               </div>
               <div class="rh-sheet__footer">
                 <button class="rh-button rh-sheet__close" type="button" data-variant="secondary">Abbrechen</button>
@@ -530,7 +543,7 @@
         <script type="module" data-snippet-js>
           // In der App aus dem Paket importieren, siehe components/bottom-sheet.md.
           import { openSheet } from "../js/bottom-sheet.js";
-          // Auslöser ausdrücklich übergeben — Safari fokussiert Buttons beim Klick nicht.
+          // Auslöser ausdrücklich übergeben – Safari fokussiert Buttons beim Klick nicht.
           const open = (id) => (event) => openSheet(document.getElementById(id), { trigger: event.currentTarget });
           document.getElementById("demo-sheet-a-open").onclick = open("demo-sheet-a");
           document.getElementById("demo-sheet-b-open").onclick = open("demo-sheet-b");
@@ -553,7 +566,7 @@
       <section id="segmented" data-component aria-labelledby="segmented-titel">
         <header class="pl-head">
           <h2 id="segmented-titel">Segment-Umschalter</h2>
-          <p>Auswahl innerhalb einer Seite, mit nativen Radios — Pfeiltasten wechseln.</p>
+          <p>Auswahl innerhalb einer Seite, mit nativen Radios – Pfeiltasten wechseln.</p>
         </header>
         <div class="pl-demo" data-snippet>
           <fieldset class="rh-segmented">
@@ -644,6 +657,13 @@
           <figure><figcaption>Hof · Kasse (kiosk)</figcaption><iframe src="vergleich.html?density=kiosk" title="Vergleich: Hof, Kasse"></iframe></figure>
         </div>
       </section>
+      <footer class="pl-footer">
+        <p>Weiter lesen:
+          <a href="https://github.com/derneuerehof/designsystem/blob/main/README.md">README</a> (Einbinden) ·
+          <a href="https://github.com/derneuerehof/designsystem/blob/main/AGENTS.md">AGENTS.md</a> (Regeln, auch für KI-Agenten) ·
+          <a href="https://github.com/derneuerehof/designsystem/blob/main/CHANGELOG.md">Änderungen</a></p>
+        <p><a href="#">Nach oben</a></p>
+      </footer>
     </main>
     </div>
 
@@ -675,7 +695,17 @@
         renderSwatches();
       });
 
-      fetch("../package.json").then((r) => r.json()).then((p) => (document.getElementById("pl-version").textContent = p.version));
+      fetch("../package.json").then((r) => r.json()).then(({ version }) => {
+        document.getElementById("pl-version").textContent = version;
+        const blob = `https://github.com/derneuerehof/designsystem/blob/v${version}/`;
+        for (const a of document.querySelectorAll(".pl-footer a[href*='/blob/main/']")) a.href = a.href.replace(/.*\/blob\/main\//, blob);
+        for (const s of document.querySelectorAll(".pl-main > section[data-component]")) {
+          const meta = Object.assign(document.createElement("p"), { className: "pl-meta" });
+          const cls = s.id === "bottom-sheet" ? "rh-sheet" : `rh-${s.id}`;
+          meta.innerHTML = `<code>${cls}</code> · Doku: <a href="${blob}components/${s.id}.md">${s.id}.md</a>`;
+          s.querySelector(".pl-head").append(meta);
+        }
+      });
 
       // Snippets unter jeder Demo, aus ihrem eigenen HTML und dem Skript daneben — so laufen Beispiel
       // und Code nie auseinander (F4: was hier steht, läuft auch so).
@@ -684,16 +714,23 @@
         const indent = Math.min(...lines.map((l) => l.match(/^ */)[0].length));
         return lines.map((l) => l.slice(indent)).join("\n");
       };
+      // Tab-Stopp nur, wo der Code seitlich überläuft; eingeklappt hat er keine Breite (F18).
+      const fit = new ResizeObserver((entries) => {
+        for (const { target: p } of entries) p.scrollWidth > p.clientWidth ? (p.tabIndex = 0) : p.removeAttribute("tabindex");
+      });
       const snippet = (text, lang, label) => {
         const pre = document.createElement("pre");
         pre.appendChild(document.createElement("code")).textContent = dedent(text);
-        Object.assign(pre, { tabIndex: 0 });
         pre.dataset.lang = lang;
+        pre.setAttribute("role", "region");
         pre.setAttribute("aria-label", label);
+        fit.observe(pre);
         return pre;
       };
       for (const demo of document.querySelectorAll("[data-snippet]")) {
-        const title = demo.closest("section").querySelector("h2").textContent;
+        const section = demo.closest("section");
+        const demos = [...section.querySelectorAll("[data-snippet]")];
+        const title = section.querySelector("h2").textContent + (demos.length > 1 ? ` ${demos.indexOf(demo) + 1}` : "");
         // Teile, die woanders stehen müssen (Toast direkt unter <body>), mit Hinweis anhängen.
         const extra = demo.dataset.snippetExtra && document.getElementById(demo.dataset.snippetExtra);
         // outerHTML beginnt ohne die Einrückung seiner ersten Zeile — die steht im Text davor.
@@ -701,10 +738,12 @@
         const markup = extra
           ? `${dedent(demo.innerHTML)}\n<!-- direktes Kind von <body> -->\n${dedent(lead + extra.outerHTML)}`
           : demo.innerHTML;
-        const html = snippet(markup, "html", `HTML-Beispiel: ${title}`);
-        demo.after(html);
-        const script = demo.closest("section").querySelector("script[data-snippet-js]");
-        if (script) html.after(snippet(script.textContent, "js", `JavaScript-Beispiel: ${title}`));
+        const code = Object.assign(document.createElement("details"), { className: "pl-code" });
+        code.innerHTML = `<summary>Code<span class="rh-visually-hidden">: ${title}</span></summary>`;
+        code.append(snippet(markup, "html", `HTML-Beispiel: ${title}`));
+        const script = section.querySelector("script[data-snippet-js]");
+        if (script) code.append(snippet(script.textContent, "js", `JavaScript-Beispiel: ${title}`));
+        demo.after(code);
       }
 
       // Aus dem Sheet heraus: Toast über dem Sheet (prüft auch, dass das Panel kein Bezugsrahmen ist).
