@@ -146,9 +146,10 @@ test("F18: Snippets eingeklappt, als benannte Region, Tab-Stopp nur bei Überlau
   // Geschlossen kein Tab-Stopp; offen nur, wo der Code seitlich überläuft.
   expect(await page.locator(".pl-main pre[tabindex]").count()).toBe(0);
   await page.locator("#button details.pl-code summary").first().click();
-  const tabs = await page.locator("#button details.pl-code[open] pre").evaluateAll((ps) => ps.map((p) => [p.scrollWidth > p.clientWidth, p.tabIndex === 0]));
-  expect(tabs.length).toBeGreaterThan(0);
-  for (const [overflows, focusable] of tabs) expect(focusable).toBe(overflows);
+  const pres = page.locator("#button details.pl-code[open] pre");
+  expect(await pres.count()).toBeGreaterThan(0);
+  // Den Tab-Stopp setzt ein ResizeObserver, also asynchron: warten, bis kein Block widerspricht.
+  await expect.poll(() => pres.evaluateAll((ps) => ps.filter((p) => (p.scrollWidth > p.clientWidth) !== (p.tabIndex === 0)).length)).toBe(0);
 });
 
 test("Offener Code bei 390 px scrollt im Block, nicht die Seite; breite Blöcke bekommen den Tab-Stopp", async ({ page }) => {

@@ -7,9 +7,9 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## [0.4.0] – 2026-12-13
 
-Pattern-Library fertig zum Nachschlagen, Bottom-Sheet und schmale Büro-Seitenleiste nachgeschärft.
-Keine Token oder Klassen umbenannt. Apps sollten Bottom-Sheet und Büro-Navigation auf dem Handy
-ansehen. Im Repo prüfen jetzt Barrierefreiheits-Abbilder, eine Liste der öffentlichen Klassen und
+Toast bei großer Schrift repariert, Info-Ton als Schiefer, Pattern-Library fertig zum Nachschlagen,
+Bottom-Sheet und schmale Büro-Seitenleiste nachgeschärft. Keine Token oder Klassen umbenannt. Apps
+sollten Toast, Info-Hinweise, Bottom-Sheet und Büro-Navigation auf dem Handy ansehen. Im Repo prüfen jetzt Barrierefreiheits-Abbilder, eine Liste der öffentlichen Klassen und
 Token (`api.txt`) und die Browser-Unterstützung jede Änderung mit.
 
 ### Geändert
