@@ -10,8 +10,9 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 - Bottom-Sheet: Das Schließen-Kreuz hat dieselbe Form wie im Dialog (ohne Fläche, Ecken wie
   Bedienelemente, Hover in `--color-neutral-soft`). Der Inhalt setzt Abstände selbst
   (`gap: var(--space-4)`), Feld und Knopf kleben nicht mehr aneinander.
-- Büro-Seitenleiste: Unter 64rem, wo die Navigation eine Zeile ist, ist die aktive Seite
-  unterstrichen wie bei Tabs. Den Seitenstrich gibt es erst, wenn die Leiste links steht.
+- Büro-Seitenleiste: Unter 64rem, wo die Navigation eine Zeile ist, ist die aktive Seite nur
+  unterstrichen wie bei Tabs, ohne Fläche. Seitenstrich und Fläche gibt es erst, wenn die Leiste
+  links steht.
 - Pattern-Library: Einstieg in drei Sätzen, Klassenname und Link zur Doku je Komponente, Code
   eingeklappt und nur bei Überlauf per Tab erreichbar, Fußzeile mit README, AGENTS.md und
   Änderungen, Schrift wird vorgeladen, Vorführrahmen mit weniger Polster bei großer Schrift.
