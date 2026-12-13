@@ -133,3 +133,10 @@ html[data-density="compact"] .rh-table thead th {
 .rh-table th[aria-sort="ascending"] > button::after {
   rotate: 180deg;
 }
+
+/* Kontrastmodus: die Icon-Fläche würde Canvas und verschwände — in der Systemfarbe des Texts malen. */
+@media (forced-colors: active) {
+  .rh-table th:is([aria-sort="ascending"], [aria-sort="descending"]) > button::after {
+    background-color: ButtonText;
+  }
+}

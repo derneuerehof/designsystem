@@ -65,3 +65,10 @@
   background: var(--color-surface-muted);
   cursor: not-allowed;
 }
+
+/* Kontrastmodus: die Icon-Fläche würde Canvas und verschwände — in der Systemfarbe des Texts malen. */
+@media (forced-colors: active) {
+  .rh-select::after {
+    background-color: CanvasText;
+  }
+}

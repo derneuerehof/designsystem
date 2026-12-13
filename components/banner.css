@@ -67,3 +67,10 @@
   --_strong: var(--color-error-strong);
   --_icon: url("../icons/error.svg");
 }
+
+/* Kontrastmodus: die Icon-Fläche würde Canvas und verschwände — in der Systemfarbe des Texts malen. */
+@media (forced-colors: active) {
+  .rh-banner::before {
+    background-color: CanvasText;
+  }
+}

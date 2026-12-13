@@ -51,3 +51,11 @@ html[data-density="compact"] .rh-pill {
   --_soft: var(--color-info-soft);
   --_strong: var(--color-info-strong);
 }
+
+/* Kontrastmodus: die Fläche fällt weg, der Rand hält die Pille zusammen. */
+@media (forced-colors: active) {
+  .rh-pill {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
