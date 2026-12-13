@@ -14,6 +14,7 @@ Token (`api.txt`) und die Browser-Unterstützung jede Änderung mit.
 
 ### Geändert
 
+- Info-Ton (Schiefer): die hellen Stufen `--slate-100` bis `--slate-300` haben weniger Chroma. Hinweisflächen, Info-Pill und Info-Banner wirken grau-blau wie Schiefer statt himmelblau. Kontraste unverändert bestanden.
 - Bottom-Sheet: Das Schließen-Kreuz hat dieselbe Form wie im Dialog (ohne Fläche, Ecken wie
   Bedienelemente, Hover in `--color-neutral-soft`). Der Inhalt setzt Abstände selbst
   (`gap: var(--space-4)`), Feld und Knopf kleben nicht mehr aneinander.
@@ -27,6 +28,11 @@ Token (`api.txt`) und die Browser-Unterstützung jede Änderung mit.
 ### Behoben
 
 - Vergleichsseite der Pattern-Library: Die Tabelle in der Kassen-Ansicht ist per Tastatur scrollbar.
+- Toast bei großer Schrift: Ab 150 % fiel der Meldungstext auf 0 px Breite (ein Buchstabe je
+  Zeile), bei 200 % lag Schließen außerhalb des Fensters. Jetzt rückt bei Platzmangel zuerst
+  „Rückgängig“ in die nächste Zeile, Schließen bleibt oben rechts, das Icon bleibt beim Text.
+- Pattern-Library: Ein aufgeklappter Code-Block machte die Seite am Handy breiter, statt selbst zu
+  scrollen.
 
 ## [0.3.0] – 2026-12-13
 
