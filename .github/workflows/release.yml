@@ -30,6 +30,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm check:browsers
+      - run: pnpm check:api
       - run: pnpm test:unit
       - run: pnpm check:pack
       - run: pnpm test:e2e:container

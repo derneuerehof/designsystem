@@ -1,0 +1,6 @@
+- dialog "Quartier wechseln?":
+  - heading "Quartier wechseln?" [level=2]
+  - button "Schließen"
+  - paragraph: Dein Wunsch zieht ins Hofgebäude um. Die Nächte bleiben gleich.
+  - button "Abbrechen"
+  - button "Wechseln"

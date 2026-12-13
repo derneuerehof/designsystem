@@ -1,0 +1,7 @@
+- navigation "Bereiche":
+  - link "Kalender":
+    - /url: "#tabs"
+  - link "Meine Wünsche":
+    - /url: "#tabs"
+  - link "Regeln":
+    - /url: "#tabs"

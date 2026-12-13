@@ -1,0 +1,4 @@
+- switch "Erinnerungen per Mail" [checked]
+- text: Erinnerungen per Mail
+- switch "Wochenübersicht am Montag"
+- text: Wochenübersicht am Montag

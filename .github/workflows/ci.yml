@@ -22,6 +22,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm check:browsers
+      # api.txt von main holen: was dort steht und hier fehlt, muss CHANGELOG.md nennen.
+      - run: git fetch --depth=1 origin main
+      - run: pnpm check:api
       - run: pnpm test:unit
       - run: pnpm check:pack
       # Playwright im offiziellen Container — gleiche Schriftglättung wie beim Erzeugen der Vergleichsbilder.

@@ -1,0 +1,7 @@
+- article:
+  - heading "Hofgebäude" [level=3]
+  - paragraph: 6 Betten · Erdgeschoss · mit Garten
+- link "Ferienwohnung 4 Betten · Obergeschoss":
+  - /url: "#card"
+  - heading "Ferienwohnung" [level=3]
+  - paragraph: 4 Betten · Obergeschoss

@@ -11,6 +11,9 @@ importers:
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.66.0)
+      '@mdn/browser-compat-data':
+        specifier: 8.1.13
+        version: 8.1.13
       '@playwright/test':
         specifier: 1.66.0
         version: 1.66.0
@@ -22,6 +25,9 @@ packages:
     engines: {node: '>=22.12.0'}
     peerDependencies:
       playwright-core: '>= 1.0.0'
+
+  '@mdn/browser-compat-data@8.1.13':
+    resolution: {integrity: sha512-g1JR8GXfzPYUt7VhVAFmA+/hi9YwrLVe1ZphkICGj99WntzAvRZz1Saycfv/7DKleDGKHY0pUonJhDDAf4JQiQ==}
 
   '@playwright/test@1.66.0':
     resolution: {integrity: sha512-P+EWb/ZNUIcVi5ohPAEZaNk1udV7Q+aW+AuQ4P2QKKOrU90AGjBL4TV0zZKNTON7KkEX6i7OQJisgwIqfozbAw==}
@@ -48,6 +54,8 @@ snapshots:
     dependencies:
       axe-core: 4.14.1
       playwright-core: 1.66.0
+
+  '@mdn/browser-compat-data@8.1.13': {}
 
   '@playwright/test@1.66.0':
     dependencies:
