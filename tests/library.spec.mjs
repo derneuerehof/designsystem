@@ -155,9 +155,10 @@ test("Offener Code bei 390 px scrollt im Block, nicht die Seite; breite Blöcke 
   await open(page, { width: 390 });
   await page.locator(".pl-main details.pl-code").evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  const pres = await page.locator(".pl-main details.pl-code pre").evaluateAll((ps) => ps.map((p) => [p.scrollWidth > p.clientWidth, p.tabIndex === 0]));
-  expect(pres.some(([overflows]) => overflows)).toBe(true);
-  for (const [overflows, focusable] of pres) expect(focusable).toBe(overflows);
+  const pres = () => page.locator(".pl-main details.pl-code pre").evaluateAll((ps) => ps.map((p) => [p.scrollWidth > p.clientWidth, p.tabIndex === 0]));
+  expect((await pres()).some(([overflows]) => overflows)).toBe(true);
+  // Den Tab-Stopp setzt ein ResizeObserver, also asynchron: warten statt sofort lesen.
+  await expect.poll(async () => (await pres()).every(([overflows, focusable]) => overflows === focusable)).toBe(true);
 });
 
 test("F32: Fraunces wird vor dem Stylesheet vorgeladen", async ({ page }) => {
