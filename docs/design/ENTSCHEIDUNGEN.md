@@ -91,3 +91,18 @@ Design-Sitzung, um Werte vor dem PR zu prüfen.
 - Die Rutenberg-Website nachträglich ansehen, sobald sie erreichbar ist.
 - Wenn die Gemeinschaft mehr Wärme will: `loam`-Chroma über 0,012 hinaus heben (re-hof.de hat
   0,023). Das ändert die Spec-Grenze und braucht eine Entscheidung.
+
+## Nachtrag 2026-12-13: Schrift in der Dichte kiosk
+
+Critique-Befund F20 (Kiosk vergrößert nur die Höhen). Er fiel in zwei unabhängigen Läufen auf.
+Der Auftraggeber hat entschieden, dass die Schrift an der Kasse größer wird:
+
+- Die Rollen wachsen um eine Stufe (Faktor ≈ 1,125), die Abstände zwischen ihnen bleiben erhalten:
+  - small 16 px
+  - body 18 px, damit auch Eingabefelder
+  - lead 20 px
+  - h3 22 px, h2 28 px, h1 38 px
+- `--size-control-sm` = `md` (56 px). Wie in compact sind sm und md gleich.
+- Grund: An der Kasse liest man im Stehen auf Armlänge. 56-px-Knöpfe mit 14-px-Beschriftung
+  passen nicht zusammen.
+- Unverändert: compact und standard. `--text-caption` gibt es weiter nur in compact.
