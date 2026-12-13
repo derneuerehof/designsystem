@@ -23,7 +23,7 @@ Büro mit Seitennavigation: `data-variant="sidebar"`, das `<nav class="rh-shell_
 | Variante | Für | Verhalten |
 |---|---|---|
 | `topbar` | Mitglieder, Telefon zuerst | Kopfzeile klebt oben, Navigation als Tabs darunter |
-| `sidebar` | Büro am Desktop | ab 64rem Navigation links in dunklen Inverse-Farben, darunter als Zeile |
+| `sidebar` | Büro am Desktop | ab 64rem Navigation links in dunklen Inverse-Farben, aktive Seite mit Seitenstrich; darunter als Zeile, aktive Seite unterstrichen |
 
 ## Barrierefreiheit
 

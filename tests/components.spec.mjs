@@ -433,6 +433,41 @@ test.describe("befunde v0.2.0", () => {
     });
   }
 
+  test("Sheet: Feld und Knopf im Inhalt mit Abstand (F23)", async ({ page }) => {
+    await open(page);
+    await fixture(page, `<div class="rh-sheet__body"><div class="rh-field"><label class="rh-field__label" for="f23">Wer?</label><input class="rh-input" id="f23" /></div><p><button class="rh-button">Quartier wählen</button></p></div>`);
+    const field = await page.locator("#fixture .rh-field").boundingBox();
+    const p = await page.locator("#fixture .rh-sheet__body > p").boundingBox();
+    // --space-4 = 1rem
+    const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+    expect(p.y - (field.y + field.height)).toBeGreaterThanOrEqual(rem - 0.5);
+  });
+
+  test("Schließen-Knöpfe in Dialog und Sheet in einer Form (F22)", async ({ page }) => {
+    await open(page);
+    await fixture(page, `<button class="rh-dialog__close" aria-label="Schließen">x</button><button class="rh-sheet__close" aria-label="Schließen">x</button>`);
+    const look = (sel) => page.locator(`#fixture ${sel}`).evaluate((e) => {
+      const c = getComputedStyle(e);
+      return [c.backgroundColor, c.borderRadius, c.color, c.inlineSize, c.blockSize];
+    });
+    expect(await look(".rh-sheet__close")).toEqual(await look(".rh-dialog__close"));
+    await page.locator("#fixture .rh-dialog__close").hover();
+    const dialogHover = await look(".rh-dialog__close");
+    await page.locator("#fixture .rh-sheet__close").hover();
+    expect(await look(".rh-sheet__close")).toEqual(dialogHover);
+  });
+
+  test("Seitenleiste unter 64rem: aktive Seite unterstrichen statt Seitenstrich (F21)", async ({ page }) => {
+    await open(page, { width: 390 });
+    const current = page.locator('#demo-shell-side .rh-shell__nav a[aria-current="page"]');
+    await expect(current).toHaveCSS("border-left-width", "0px");
+    await expect(current).toHaveCSS("border-bottom-width", "3px");
+    await expectColor(current, "border-bottom-color", "--color-inverse-accent");
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(current).toHaveCSS("border-left-width", "3px");
+    await expect(current).toHaveCSS("border-bottom-width", "0px");
+  });
+
   test("Tabellenkopf in compact nicht unter 14 px", async ({ page }) => {
     await open(page, { theme: "office", density: "compact" });
     await expect(page.locator("#table .rh-table thead th").first()).toHaveCSS("font-size", "14px");

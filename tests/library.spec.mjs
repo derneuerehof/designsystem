@@ -52,11 +52,11 @@ test("F27: Seitenkopf trägt die Wortmarke als Seitentitel", async ({ page }) =>
 test("F4: Snippets sind lauffähig — keine Library-Verdrahtung, JS daneben", async ({ page }) => {
   await open(page);
   expect(await page.locator("[data-open], [data-sheet]").count()).toBe(0);
-  const js = (id) => page.locator(`#${id} pre[data-lang="js"]`).innerText();
+  const js = (id) => page.locator(`#${id} pre[data-lang="js"]`).textContent();
   expect(await js("dialog")).toContain("showModal()");
   expect(await js("bottom-sheet")).toContain("openSheet(");
   expect(await js("toast")).toContain("showPopover()");
-  expect(await page.locator('#toast pre[data-lang="html"]').innerText()).toContain('class="rh-toast"');
+  expect(await page.locator('#toast pre[data-lang="html"]').textContent()).toContain('class="rh-toast"');
 });
 
 test("F1: Inhaltsverzeichnis führt zu jedem Abschnitt, jede Überschrift hat einen Anker", async ({ page }) => {
@@ -93,4 +93,76 @@ test("F12: Vergleichsfeld zeigt Hof standard, Büro compact und Hof kiosk nebene
 test("F31: Vorführrahmen ohne eigene Fläche — Komponenten stehen auf der Seite", async ({ page }) => {
   await open(page);
   await expect(page.locator(".pl-demo").first()).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+});
+
+test("F35: Demo-Rahmen lässt bei 200 % auf 390 px Platz — kein Wort im Segment-Umschalter getrennt", async ({ page }) => {
+  await open(page, { width: 390 });
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  const lines = await page.locator("#segmented .rh-segmented > label").evaluateAll((labels) =>
+    labels.map((l) => {
+      const r = document.createRange();
+      r.selectNodeContents(l.lastChild);
+      return [l.textContent, new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size];
+    }));
+  expect(lines).toEqual([["Übersicht", 1], ["Wohnung", 1], ["Hof", 1]]);
+});
+
+test("F16/F17: jeder Komponenten-Abschnitt nennt die Klasse als Code und verlinkt seine Doku", async ({ page }) => {
+  await open(page);
+  const version = (await page.evaluate(() => fetch("../package.json").then((r) => r.json()))).version;
+  await expect(page.locator("#pl-version")).toHaveText(version);
+  for (const id of SECTIONS) {
+    const meta = page.locator(`#${id} .pl-meta`);
+    await expect(meta.locator("code")).toHaveText(id === "bottom-sheet" ? "rh-sheet" : `rh-${id}`);
+    await expect(meta.locator("a")).toHaveAttribute("href",
+      `https://github.com/derneuerehof/designsystem/blob/v${version}/components/${id}.md`);
+  }
+});
+
+test("F17: Fußzeile mit Doku für Menschen und Agenten, Änderungen und Weg nach oben", async ({ page }) => {
+  await open(page);
+  const footer = page.locator("footer.pl-footer");
+  for (const file of ["README.md", "AGENTS.md", "CHANGELOG.md"])
+    await expect(footer.locator(`a[href$="/${file}"]`)).toHaveCount(1);
+  await expect(footer.getByRole("link", { name: "Nach oben" })).toHaveAttribute("href", "#");
+});
+
+test("F19: Einstieg in zwei, drei Sätzen vor dem ersten Abschnitt", async ({ page }) => {
+  await open(page);
+  const intro = await page.locator(".pl-main > .pl-intro").innerText();
+  expect(intro.split(/[.!?](\s|$)/).filter((s) => s.trim().length > 10).length).toBeGreaterThanOrEqual(2);
+  expect(await page.locator(".pl-main > *").first().evaluate((el) => el.className)).toBe("pl-intro");
+});
+
+test("F18: Snippets eingeklappt, als benannte Region, Tab-Stopp nur bei Überlauf", async ({ page }) => {
+  await open(page, { width: 1280 });
+  const codes = page.locator(".pl-main details.pl-code");
+  expect(await codes.count()).toBeGreaterThan(15);
+  expect(await codes.evaluateAll((ds) => ds.filter((d) => d.open).length)).toBe(0);
+  expect(await page.locator(".pl-main pre:not(details.pl-code pre)").count()).toBe(0);
+  const labels = await page.locator(".pl-main details.pl-code pre").evaluateAll((ps) => ps.map((p) => [p.getAttribute("role"), p.getAttribute("aria-label")]));
+  expect(labels.every(([role]) => role === "region")).toBe(true);
+  expect(new Set(labels.map(([, l]) => l)).size).toBe(labels.length);
+  // Geschlossen kein Tab-Stopp; offen nur, wo der Code seitlich überläuft.
+  expect(await page.locator(".pl-main pre[tabindex]").count()).toBe(0);
+  await page.locator("#button details.pl-code summary").first().click();
+  const tabs = await page.locator("#button details.pl-code[open] pre").evaluateAll((ps) => ps.map((p) => [p.scrollWidth > p.clientWidth, p.tabIndex === 0]));
+  expect(tabs.length).toBeGreaterThan(0);
+  for (const [overflows, focusable] of tabs) expect(focusable).toBe(overflows);
+});
+
+test("F32: Fraunces wird vor dem Stylesheet vorgeladen", async ({ page }) => {
+  await open(page);
+  const link = page.locator('head link[rel="preload"][as="font"]');
+  await expect(link).toHaveAttribute("href", "../fonts/fraunces-latin.woff2");
+  await expect(link).toHaveAttribute("crossorigin", "");
+  expect(await page.evaluate(() => {
+    const els = [...document.head.querySelectorAll("link")];
+    return els.findIndex((l) => l.rel === "preload") < els.findIndex((l) => l.rel === "stylesheet");
+  })).toBe(true);
+});
+
+test("F33: Gedankenstrich im sichtbaren Text als Halbgeviert", async ({ page }) => {
+  await open(page);
+  expect(await page.locator("body").innerText()).not.toContain("—");
 });
