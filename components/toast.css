@@ -17,6 +17,7 @@
   max-inline-size: min(var(--width-dialog), calc(100% - var(--space-8)));
   margin: 0 auto;
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   font-size: var(--text-body);
@@ -56,13 +57,14 @@
   transition-timing-function: var(--ease-in);
 }
 
-/* Icon in Textfarbe der inversen Fläche — Tonfarben erreichen auf Dunkel keine 3:1. */
-.rh-toast::before {
+/* Icon in Textfarbe der inversen Fläche — Tonfarben erreichen auf Dunkel keine 3:1.
+   Es hängt am Meldungstext, damit beide nie getrennt umbrechen; mittig auf der ersten Zeile. */
+.rh-toast [role="status"]::before {
   content: "";
   flex: none;
   display: var(--_icon-display, none);
   inline-size: var(--size-icon);
-  block-size: var(--size-icon);
+  block-size: 1lh;
   background-color: currentColor;
   mask: var(--_icon) center / contain no-repeat;
 }
@@ -83,8 +85,11 @@
 }
 
 .rh-toast [role="status"] {
-  flex: 1;
-  min-inline-size: 0;
+  /* Wird es eng, rückt zuerst „Rückgängig“ in die nächste Zeile, erst dann bricht der Text (F1). */
+  display: flex;
+  gap: var(--space-3);
+  flex: 1 1 auto;
+  min-inline-size: min(6ch, 100%);
   margin: 0;
 }
 
@@ -106,7 +111,15 @@
   cursor: pointer;
 }
 
+/* Schließen sitzt fest oben rechts, auch wenn der Inhalt umbricht (F1). */
+.rh-toast:has(> .rh-toast__close) {
+  padding-inline-end: calc(var(--space-2) * 2 + var(--size-control-sm));
+}
+
 .rh-toast__close {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
   padding: 0;
 }
 
@@ -141,7 +154,7 @@
 
 /* Kontrastmodus: die Icon-Fläche würde Canvas und verschwände — in der Systemfarbe des Texts malen. */
 @media (forced-colors: active) {
-  .rh-toast::before {
+  .rh-toast [role="status"]::before {
     background-color: CanvasText;
   }
 }
