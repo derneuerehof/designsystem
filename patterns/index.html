@@ -75,7 +75,10 @@
     <div class="pl-side">
     <header class="pl-header">
       <div>
-        <h1>Rehof-Designsystem</h1>
+        <h1 class="rh-wordmark">
+          <span class="rh-wordmark__hof">Neuer Re:hof</span>
+          <span class="rh-wordmark__app">Designsystem</span>
+        </h1>
         <p>Pattern-Library · Version <span id="pl-version">…</span></p>
       </div>
       <form class="pl-switch" aria-label="Darstellung">
@@ -106,7 +109,7 @@
       <section id="farben" aria-labelledby="farben-titel">
         <header class="pl-head">
           <h2 id="farben-titel">Farben</h2>
-          <p>Kontrast jedes Tokens mit seinem Partner (Text auf Fläche), live im Browser gemessen.</p>
+          <p>Kontrast jedes Tokens mit seinem Partner (Text auf Fläche) und das Ziel aus der Kontrastprüfung, live im Browser gemessen.</p>
         </header>
         <div class="pl-grid" id="pl-swatches"></div>
       </section>
@@ -747,26 +750,31 @@
         ...tones.flatMap((t) => [t, `${t}-soft`, `${t}-strong`, `${t}-solid`]),
         "inverse-surface", "inverse-text", "inverse-text-muted", "inverse-accent", "inverse-border",
       ].map((n) => `--color-${n}`);
-      // Partner je Token (F5): Text auf seiner Fläche, Fläche mit ihrem Text — sonst sagt die Zahl nichts.
+      // Partner und Ziel je Token (F5): Paare und Ziele wie tests/contrast.spec.mjs (Korrektur-Spec Abschnitt 8).
       const partner = (t) => {
         const n = t.slice(8);
         const tone = tones.find((x) => n.startsWith(`${x}-`) || n === x);
-        if (["bg", "surface", "surface-muted"].includes(n)) return ["--color-text", t];
-        if (n === "on-solid") return [t, "--color-brand-solid"];
-        if (n === "inverse-surface") return ["--color-inverse-text", t];
-        if (n.startsWith("inverse-") || n === "focus-inverse") return [t, "--color-inverse-surface"];
-        if (tone && n.endsWith("-soft")) return [`--color-${tone}-strong`, t];
-        if (tone && n.endsWith("-strong")) return [t, `--color-${tone}-soft`];
-        if (tone && n.endsWith("-solid")) return ["--color-on-solid", t];
-        return [t, "--color-surface"];
+        if (["bg", "surface", "surface-muted"].includes(n)) return ["--color-text", t, 4.5];
+        if (n === "on-solid") return [t, "--color-brand-solid", 4.5];
+        if (n === "inverse-surface") return ["--color-inverse-text", t, 4.5];
+        if (["inverse-text", "inverse-text-muted"].includes(n)) return [t, "--color-inverse-surface", 4.5];
+        if (n === "inverse-border") return [t, "--color-inverse-surface", null];
+        if (n.startsWith("inverse-") || n === "focus-inverse") return [t, "--color-inverse-surface", 3];
+        if (tone && n.endsWith("-soft")) return [`--color-${tone}-strong`, t, 4.5];
+        if (tone && n.endsWith("-strong")) return [t, `--color-${tone}-soft`, 4.5];
+        if (tone && n.endsWith("-solid")) return ["--color-on-solid", t, 4.5];
+        const min = { skeleton: 1.3, border: null, "border-control": 3, focus: 3, brand: 4.5 }[n];
+        return [t, "--color-surface", min !== undefined ? min : n.startsWith("text") ? 4.5 : 3];
       };
       function renderSwatches() {
         document.getElementById("pl-swatches").innerHTML = tokens
           .map((t) => {
-            const [fg, bg] = partner(t);
+            const [fg, bg, min] = partner(t);
             const other = fg === t ? bg : fg;
+            const ratio = contrastRatio(tokenColor(fg), tokenColor(bg));
+            const goal = min == null ? "ohne Anforderung" : `Ziel ${min} ${ratio >= min ? "✓" : "✗"}`;
             return `<div class="pl-swatch" data-token="${t}"><span style="background: var(${t})"></span>
-              <span><code>${t}</code><br />${contrastRatio(tokenColor(fg), tokenColor(bg)).toFixed(2)}:1 mit <code>${other}</code></span></div>`;
+              <span><code>${t}</code><br />${ratio.toFixed(2)}:1 mit <code>${other}</code><br />${goal}</span></div>`;
           })
           .join("");
       }

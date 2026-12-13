@@ -31,6 +31,24 @@ test("F5: Kontrast gegen das Zielpaar, nicht pauschal gegen surface", async ({ p
   expect(strong).toBeGreaterThanOrEqual(4.5);
 });
 
+test("F5: Ziel neben dem Wert — Rand ohne Anforderung, Skeleton gegen 1,3", async ({ page }) => {
+  await open(page);
+  const text = (token) => page.locator(`.pl-swatch[data-token="${token}"]`).innerText();
+  expect(await text("--color-border")).toContain("ohne Anforderung");
+  expect(await text("--color-skeleton")).toContain("Ziel 1.3 ✓");
+  expect(await text("--color-text")).toContain("Ziel 4.5 ✓");
+  expect(await text("--color-border-control")).toContain("Ziel 3 ✓");
+  expect(await page.locator(".pl-swatch", { hasText: "✗" }).count()).toBe(0);
+});
+
+test("F27: Seitenkopf trägt die Wortmarke als Seitentitel", async ({ page }) => {
+  await open(page);
+  const h1 = page.locator("h1");
+  await expect(h1).toHaveClass(/rh-wordmark/);
+  await expect(h1.locator(".rh-wordmark__app")).toHaveText("Designsystem");
+  await expect(page.getByRole("heading", { level: 1, name: "Neuer Re:hof Designsystem" })).toBeVisible();
+});
+
 test("F4: Snippets sind lauffähig — keine Library-Verdrahtung, JS daneben", async ({ page }) => {
   await open(page);
   expect(await page.locator("[data-open], [data-sheet]").count()).toBe(0);
