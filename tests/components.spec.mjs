@@ -11,7 +11,7 @@ test.describe("button", () => {
   for (const [density, expected] of [
     ["", ["44px", "48px", "56px"]],
     ["compact", ["44px", "44px", "52px"]],
-    ["kiosk", ["44px", "56px", "64px"]],
+    ["kiosk", ["56px", "56px", "64px"]],
   ]) {
     test(`Höhen sm/md/lg (${density || "standard"})`, async ({ page }) => {
       await open(page, { density });

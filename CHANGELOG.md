@@ -12,6 +12,7 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ### Geändert
 
+- Dichte `kiosk` (Hofladen-Kasse) vergrößert jetzt auch die Schrift um eine Stufe: kleinste Schrift 16 px, Fließtext und Eingabefelder 18 px, Überschriften entsprechend. `--size-control-sm` ist dort so groß wie `md` (56 px), damit Checkbox, Switch, Details und Schließen-Knöpfe nicht kleiner bleiben als die Buttons.
 - Tabs mit Unterstrich statt Pille: aktiv 3 px in Markenfarbe, Hover 2 px, darunter eine Linie.
   So sind Navigation (Tabs) und Auswahl (Segment-Umschalter) unterscheidbar. Tabs stehen auf der
   Seite (`--color-bg`), nicht auf einer Karte.
