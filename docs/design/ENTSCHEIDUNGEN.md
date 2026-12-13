@@ -106,3 +106,17 @@ Der Auftraggeber hat entschieden, dass die Schrift an der Kasse größer wird:
 - Grund: An der Kasse liest man im Stehen auf Armlänge. 56-px-Knöpfe mit 14-px-Beschriftung
   passen nicht zusammen.
 - Unverändert: compact und standard. `--text-caption` gibt es weiter nur in compact.
+
+## Nachtrag 2026-12-13: Schiefer statt Himmelblau
+
+Critique-Befund F31 (Info-Ton wirkt wie Standard-Hellblau). Die Rampe `slate` behält Farbton 245 und
+die Stufen ab 400. Nur die hellen Flächen-Stufen 50–300 bekommen 60 % ihres bisherigen Chromas:
+
+| Stufe | vorher | jetzt |
+|---|---|---|
+| 100 (info-soft) | #e0effc | #e5eef6 |
+| 200 | #cee3f5 | #d6e1ec |
+| 300 | #bad3e9 | #c3d1de |
+
+Text auf den Flächen (slate-700) behält seinen Kontrast. Die Info-Fläche bleibt vom warmen
+Neutral-Grau unterscheidbar, wirkt aber wie Schiefer vom Dach, nicht wie ein Systemhinweis.
