@@ -10,12 +10,12 @@
 }
 
 .rh-field__label {
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text);
 }
 
-/* Im Hof in Lesegröße (F9): ältere Mitglieder auf dem Telefon. Im Büro bleibt es kompakter. */
+/* Im Hof in Lesegröße (F9, F13): ältere Mitglieder auf dem Telefon. Im Büro bleibt es kompakter. */
 .rh-field__hint,
 .rh-field__error {
   margin: 0;
@@ -23,7 +23,7 @@
   line-height: var(--line-height-snug);
 }
 
-html[data-theme="office"] :is(.rh-field__hint, .rh-field__error) {
+html[data-theme="office"] :is(.rh-field__label, .rh-field__hint, .rh-field__error) {
   font-size: var(--text-small);
 }
 
@@ -110,4 +110,17 @@ textarea.rh-input {
   color: var(--color-text-muted);
   background: var(--color-surface-muted);
   cursor: not-allowed;
+}
+
+/* Kontrastmodus: die Icon-Fläche würde Canvas und verschwände — in der Systemfarbe des Texts malen. */
+@media (forced-colors: active) {
+  .rh-field__error::before {
+    background-color: CanvasText;
+  }
+
+  /* Gesperrt: die Fläche fällt weg, also Text und Rand in GrayText — sonst wie ein aktives Feld. */
+  .rh-input:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
 }

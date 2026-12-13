@@ -2,30 +2,30 @@
  * Segment-Umschalter — Auswahl INNERHALB einer Seite (Ansicht, Filter).
  * <fieldset class="rh-segmented"> mit <legend> und <label><input type="radio">…</label>:
  * Pfeiltasten und Gruppenlogik liefert das native Radio (F56). Seitenwechsel: tabs.css.
+ * Zu wenig Platz (F3): statt zu scrollen stehen die Optionen untereinander, volle Breite.
+ * Gemessen wird der Elternteil (Container Query) — die Reihe selbst hat Inhaltsbreite.
  */
+
+:where(:has(> .rh-segmented)) {
+  container-type: inline-size;
+}
 
 .rh-segmented {
   display: inline-flex;
+  /* Rückfall, falls längere Optionen über 18rem nicht in eine Reihe passen: umbrechen, nie verstecken. */
+  flex-wrap: wrap;
   gap: var(--space-1);
   box-sizing: border-box;
   min-inline-size: 0;
   max-inline-size: 100%;
   margin: 0;
   padding: var(--space-1);
-  overflow-x: auto;
-  /* Rand-Schatten zeigen, dass es seitlich weitergeht (Technik wie in table.css). */
-  background:
-    linear-gradient(to right, var(--color-surface-muted) 30%, transparent) left / 2rem 100% no-repeat local,
-    linear-gradient(to left, var(--color-surface-muted) 30%, transparent) right / 2rem 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, color-mix(in oklch, var(--color-text) 22%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, color-mix(in oklch, var(--color-text) 22%, transparent), transparent) right / 0.75rem 100% no-repeat scroll,
-    var(--color-surface-muted);
+  background: var(--color-surface-muted);
   border: 0;
   border-radius: calc(var(--radius-control) + var(--space-1));
 }
 
 .rh-segmented > label {
-  /* Nicht schrumpfen: sonst läuft der Text (nowrap) über den Nachbarn, statt dass die Reihe scrollt. */
   flex: none;
   position: relative;
   display: inline-flex;
@@ -77,5 +77,34 @@
 @media (prefers-reduced-motion: reduce) {
   .rh-segmented > label {
     transition: none;
+  }
+}
+
+/* Drei kurze Optionen brauchen in Lesegröße etwa 18rem; darunter stapeln. rem wächst mit der Schrift. */
+@container (inline-size < 18rem) {
+  .rh-segmented {
+    display: flex;
+    flex-flow: column nowrap;
+    inline-size: 100%;
+  }
+
+  .rh-segmented > label {
+    justify-content: flex-start;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Kontrastmodus: Fläche und Schatten der Auswahl fielen weg — gewählt wie eine Systemauswahl. */
+@media (forced-colors: active) {
+  .rh-segmented > label:has(> input:checked) {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .rh-segmented > label:has(> input:focus-visible) {
+    outline-color: CanvasText;
+    outline-offset: 2px;
   }
 }

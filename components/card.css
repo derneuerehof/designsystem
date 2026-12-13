@@ -61,3 +61,10 @@ a.rh-card:focus-visible {
     transition: none;
   }
 }
+
+/* Kontrastmodus: die Icon-Fläche würde Canvas und verschwände — in der Systemfarbe des Texts malen. */
+@media (forced-colors: active) {
+  a.rh-card::after {
+    background-color: LinkText;
+  }
+}

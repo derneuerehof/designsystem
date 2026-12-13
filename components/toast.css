@@ -138,3 +138,10 @@
     }
   }
 }
+
+/* Kontrastmodus: die Icon-Fläche würde Canvas und verschwände — in der Systemfarbe des Texts malen. */
+@media (forced-colors: active) {
+  .rh-toast::before {
+    background-color: CanvasText;
+  }
+}

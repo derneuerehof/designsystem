@@ -92,8 +92,21 @@ test.describe("formular", () => {
     await expectColor(box.locator("#f-tel"), "border-top-color", "--color-error");
     const error = box.locator(".rh-field__error");
     await expect(error).toHaveCSS("font-size", "16px"); // Hof: Lesegröße (F9)
+    await expect(box.locator(".rh-field__label").first()).toHaveCSS("font-size", "16px"); // F13
     await expectColor(error, "color", "--color-error-strong");
     expect(await error.evaluate((e) => getComputedStyle(e, "::before").maskImage)).not.toBe("none");
+  });
+
+  test("Büro: Label, Hinweis und Fehler kompakt in --text-small", async ({ page }) => {
+    await open(page, { theme: "office" });
+    const box = await fixture(page, FIELD);
+    const small = await box.evaluate((b) => {
+      const p = Object.assign(document.createElement("span"), { style: "font-size: var(--text-small)" });
+      b.append(p);
+      return getComputedStyle(p).fontSize;
+    });
+    for (const sel of [".rh-field__label", ".rh-field__hint", ".rh-field__error"])
+      expect(await box.locator(sel).first().evaluate((e) => getComputedStyle(e).fontSize), sel).toBe(small);
   });
 
   for (const density of ["", "compact", "kiosk"]) {

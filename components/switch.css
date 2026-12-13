@@ -74,3 +74,31 @@
     transition: none;
   }
 }
+
+/* Kontrastmodus: der Verlauf (Knopf) fiele weg, an sähe aus wie aus. Selbst in Systemfarben malen. */
+@media (forced-colors: active) {
+  .rh-switch > input {
+    --_track: Canvas;
+    --_knob: ButtonText;
+
+    forced-color-adjust: none;
+    border-color: ButtonText;
+  }
+
+  .rh-switch > input:checked {
+    --_track: Canvas;
+    --_knob: Highlight;
+
+    border-color: Highlight;
+  }
+
+  .rh-switch > input:disabled {
+    --_knob: GrayText;
+
+    border-color: GrayText;
+  }
+
+  .rh-switch > input:focus-visible {
+    outline-color: CanvasText;
+  }
+}
