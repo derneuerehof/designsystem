@@ -68,6 +68,8 @@ Safari/iOS ab 17, Chrome, Edge und Firefox der letzten zwei Jahre. Geprüft je v
 | `transition-behavior: allow-discrete` | 17.4 | 117 | 129 | Toast und Dialog erscheinen ohne Animation |
 | `@starting-style` | 17.5 | 117 | 129 | ebenso |
 | `text-wrap: balance` | 17.5 | 114 | 121 | Überschriften brechen normal um |
+| `text-wrap: pretty` | 26 | 117 | — | Absätze können mit einem einzelnen Wort in der letzten Zeile enden |
+| `::selection` | Desktop 1.1, iOS — | 1 | 62 | iOS markiert Text in der Systemfarbe |
 | `::backdrop` erbt Custom Properties | 17.4 | 122 | 120 | Dialog ohne abgedunkelten Hintergrund (iOS 17.0–17.3) |
 | `overlay` in Transitionen | — | 117 | — | Dialog verschwindet ohne Ausblenden |
 | `hyphenate-limit-chars` | — | 109 | — | Safari trennt auch kurze Wörter im Tabellenkopf |
@@ -81,8 +83,12 @@ Verbesserungen — ohne sie fehlt höchstens eine Bequemlichkeit, nie eine Funkt
 ```sh
 pnpm install
 pnpm check          # statische Prüfung: nur erlaubte Tokens, keine Farbliterale, Doku vollständig
-pnpm test:unit      # Prüfskript und Kontrast-Rechnung
-pnpm test:e2e       # Playwright: Kontrast, axe, Tippflächen, Verhalten (Chromium + WebKit)
+pnpm check:browsers # jede CSS-Funktion läuft ab iOS 17.0 – oder steht oben als Verbesserung
+pnpm check:api      # api.txt passt zum Code; was gegenüber main wegfällt, nennt CHANGELOG.md
+pnpm test:unit      # Prüfskripte und Kontrast-Rechnung
+pnpm test:e2e       # Playwright: Kontrast, axe, ARIA-Snapshots, Tippflächen, Verhalten (Chromium + WebKit)
+pnpm api:update     # api.txt neu schreiben, nachdem Klassen, Attribute oder Tokens dazukamen/wegfielen
+pnpm aria:update    # ARIA-Snapshots neu erzeugen (tests/__aria__/), wenn sich das Vorgelesene gewollt ändert
 node scripts/serve.mjs   # Pattern-Library unter http://localhost:4173/patterns/
 ```
 
