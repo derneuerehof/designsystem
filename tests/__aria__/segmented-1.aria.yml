@@ -1,0 +1,8 @@
+- group "Ansicht":
+  - text: ""
+  - radio "Übersicht" [checked]
+  - text: Übersicht
+  - radio "Wohnung"
+  - text: Wohnung
+  - radio "Hof"
+  - text: Hof

@@ -1,0 +1,9 @@
+- dialog "Wunsch eintragen":
+  - heading "Wunsch eintragen" [level=2]
+  - button "Schließen"
+  - text: Wer kommt?
+  - textbox "Wer kommt?"
+  - paragraph:
+    - button "Quartier wählen"
+  - button "Abbrechen"
+  - button "Entwurf merken"

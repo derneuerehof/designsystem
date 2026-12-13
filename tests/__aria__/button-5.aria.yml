@@ -1,0 +1,5 @@
+- button "Absenden" [disabled]
+- text: Erst ein Datum wählen.
+- button "Speichert …"
+- link "Link als Button":
+  - /url: "#button"

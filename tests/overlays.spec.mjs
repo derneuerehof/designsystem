@@ -1,4 +1,4 @@
-// Geöffnete Overlays: axe, Schließen-Knöpfe ≥ 44 × 44 (F35) und Vergleichsbilder.
+// Geöffnete Overlays: axe, ARIA-Snapshot, Schließen-Knöpfe ≥ 44 × 44 (F35) und Vergleichsbilder.
 // Die anderen Specs sehen Dialog, SidePanel, Sheet und Toast nur geschlossen.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -26,6 +26,11 @@ for (const o of OVERLAYS) {
     await show(page, o);
     const { violations } = await new AxeBuilder({ page }).include(o.el).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(violations.map((v) => v.id)).toEqual([]);
+  });
+
+  test(`@aria ${o.name} offen`, async ({ page }) => {
+    await show(page, o);
+    await expect(page.locator(o.el)).toMatchAriaSnapshot({ name: `offen-${o.name}.aria.yml` });
   });
 
   test(`${o.name} offen: Schließen-Knopf ≥ 44 × 44`, async ({ page }) => {

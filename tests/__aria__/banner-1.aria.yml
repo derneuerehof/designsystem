@@ -1,0 +1,15 @@
+- status:
+  - paragraph: Die Buchungsrunde läuft
+  - paragraph: Wünsche kannst du bis Sonntag eintragen.
+- status:
+  - paragraph: Gespeichert. Deine Partei sieht den Wunsch jetzt im Kalender.
+- status:
+  - paragraph: Noch 3 Nächte in deinem Kontingent.
+- alert:
+  - paragraph: Zwei Angaben fehlen
+  - paragraph:
+    - link "Telefon":
+      - /url: "#demo-tel"
+    - text: ·
+    - link "Anreise":
+      - /url: "#demo-von"
