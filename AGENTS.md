@@ -115,7 +115,8 @@ arrow-right. Inline einfügen; Abmelden nie als Icon.
 
 - **Komponente:** `components/<name>.css` + `<name>.md` (Zweck, Snippet, Varianten,
   Barrierefreiheit, Tu/Lass), Import in `index.css`, Zeile oben in der Tabelle, Abschnitt
-  `<section id="<name>" data-component>` in `patterns/index.html`, Tests. `pnpm check` muss grün sein.
+  `<section id="<name>" data-component>` in `patterns/index.html`, Tests. `pnpm check` muss grün sein;
+  danach `pnpm api:update` und `pnpm aria:update` und beide Diffs lesen.
 - **Token:** nur in `tokens/semantic.css`, abgeleitet aus einer Rampe in `tokens/primitives.css`;
   Kontrastziel in den Kommentar, Paar in `tests/contrast.spec.mjs`.
 

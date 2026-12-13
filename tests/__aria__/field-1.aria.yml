@@ -1,0 +1,13 @@
+- text: Name
+- textbox "Name"
+- paragraph: So, wie er auf dem Klingelschild steht.
+- text: Telefon
+- textbox "Telefon" [invalid]: /\d+/
+- paragraph: Bitte eine Nummer mit Vorwahl eingeben.
+- text: Anreise
+- textbox "Anreise"
+- text: Notiz
+- textbox "Notiz"
+- text: Mitgliedsnummer
+- textbox "Mitgliedsnummer" [disabled]: /R-\d+/
+- paragraph: Vergibt das Büro, nicht änderbar.

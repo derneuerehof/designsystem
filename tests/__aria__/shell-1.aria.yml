@@ -1,0 +1,22 @@
+- link "Neuer Re:hof Wunschzettel":
+  - /url: "#shell"
+- link "Abmelden":
+  - /url: "#shell"
+- navigation "Hauptnavigation":
+  - link "Kalender":
+    - /url: "#shell"
+  - link "Meine Wünsche":
+    - /url: "#shell"
+- paragraph: Inhalt der Seite.
+- link "Neuer Re:hof Hofbüro":
+  - /url: "#shell"
+- link "Abmelden":
+  - /url: "#shell"
+- navigation "Büro":
+  - link "Mitglieder":
+    - /url: "#shell"
+  - link "Buchungen":
+    - /url: "#shell"
+  - link "Abrechnung":
+    - /url: "#shell"
+- paragraph: Inhalt der Seite.

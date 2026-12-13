@@ -1,0 +1,7 @@
+- dialog "Mitglied bearbeiten":
+  - heading "Mitglied bearbeiten" [level=2]
+  - button "Schließen"
+  - text: Name
+  - textbox "Name": Nina Weber
+  - button "Abbrechen"
+  - button "Speichern"

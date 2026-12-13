@@ -1,0 +1,10 @@
+- group "Priorität":
+  - text: ""
+  - radio "Erste Wahl Wird zuerst berücksichtigt." [checked]
+  - text: Erste Wahl Wird zuerst berücksichtigt.
+  - radio "Zweite Wahl Falls die erste nicht klappt."
+  - text: Zweite Wahl Falls die erste nicht klappt.
+- checkbox "Mit Hund" [checked]
+- text: Mit Hund
+- checkbox "Barrierefrei (in diesem Quartier nicht möglich)" [disabled]
+- text: Barrierefrei (in diesem Quartier nicht möglich)

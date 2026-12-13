@@ -1,0 +1,25 @@
+- table "Buchungen im Juli":
+  - caption: Buchungen im Juli
+  - rowgroup:
+    - row "Partei Quartier Nächte Betrag":
+      - columnheader "Partei":
+        - button "Partei"
+      - columnheader "Quartier"
+      - columnheader "Nächte"
+      - columnheader "Betrag"
+  - rowgroup:
+    - row /Bauer Hofgebäude 5 \d+,\d+ €/:
+      - cell "Bauer"
+      - cell "Hofgebäude"
+      - cell "5"
+      - cell /\d+,\d+ €/
+    - row /Lindner Ferienwohnung \d+ \d+\.\d+,\d+ €/:
+      - cell "Lindner"
+      - cell "Ferienwohnung"
+      - cell /\d+/
+      - cell /\d+\.\d+,\d+ €/
+    - row /Weber Scheune 3 \d+,\d+ €/:
+      - cell "Weber"
+      - cell "Scheune"
+      - cell "3"
+      - cell /\d+,\d+ €/
