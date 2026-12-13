@@ -87,9 +87,9 @@
 
   /* ── slate: Info (Schiefer). Der einzige Info-Ton. ── */
   --slate-50: oklch(0.985 0.007 245); /* #f6fbff */
-  --slate-100: oklch(0.945 0.024 245); /* #e0effc */
-  --slate-200: oklch(0.905 0.033 245); /* #cee3f5 */
-  --slate-300: oklch(0.855 0.041 245); /* #bad3e9 */
+  --slate-100: oklch(0.945 0.014 245); /* #e5eef6 */
+  --slate-200: oklch(0.905 0.019 245); /* #d6e1ec */
+  --slate-300: oklch(0.855 0.024 245); /* #c3d1de */
   --slate-400: oklch(0.74 0.049 245); /* #92afc8 */
   --slate-500: oklch(0.64 0.055 245); /* #7090ac */
   --slate-600: oklch(0.54 0.055 245); /* #53728d */

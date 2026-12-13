@@ -13,6 +13,7 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ### Geändert
 
+- Info-Ton (Schiefer): die hellen Stufen `--slate-100` bis `--slate-300` haben weniger Chroma. Hinweisflächen, Info-Pill und Info-Banner wirken grau-blau wie Schiefer statt himmelblau. Kontraste unverändert bestanden.
 - Bottom-Sheet: Das Schließen-Kreuz hat dieselbe Form wie im Dialog (ohne Fläche, Ecken wie
   Bedienelemente, Hover in `--color-neutral-soft`). Der Inhalt setzt Abstände selbst
   (`gap: var(--space-4)`), Feld und Knopf kleben nicht mehr aneinander.
