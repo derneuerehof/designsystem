@@ -41,7 +41,7 @@
       .pl-intro { max-inline-size: 40rem; margin: var(--space-6) 0 0; font-size: var(--text-lead); }
       .pl-meta { font-size: var(--text-small); color: var(--color-text-secondary); }
       /* Snippets eingeklappt (F18); Polster statt flex für die 44-px-Tippfläche wie im Inhaltsverzeichnis. */
-      .pl-code { display: grid; gap: var(--space-2); }
+      .pl-code { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
       .pl-code summary { inline-size: fit-content; padding-block: calc((var(--size-control-sm) - 1lh) / 2); cursor: pointer; color: var(--color-text-secondary); }
       .pl-code[open] { gap: var(--space-3); }
       .pl-footer { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between;
