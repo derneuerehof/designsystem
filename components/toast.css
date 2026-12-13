@@ -17,6 +17,7 @@
   max-inline-size: min(var(--width-dialog), calc(100% - var(--space-8)));
   margin: 0 auto;
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   font-size: var(--text-body);
@@ -83,7 +84,8 @@
 }
 
 .rh-toast [role="status"] {
-  flex: 1;
+  /* Bei großer Schrift rückt „Rückgängig“ in die nächste Zeile, statt den Text auf 0 zu drücken (F1). */
+  flex: 1 1 6ch;
   min-inline-size: 0;
   margin: 0;
 }
@@ -106,7 +108,15 @@
   cursor: pointer;
 }
 
+/* Schließen sitzt fest oben rechts, auch wenn der Inhalt umbricht (F1). */
+.rh-toast:has(> .rh-toast__close) {
+  padding-inline-end: calc(var(--space-2) * 2 + var(--size-control-sm));
+}
+
 .rh-toast__close {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
   padding: 0;
 }
 

@@ -47,3 +47,29 @@ for (const o of OVERLAYS) {
     });
   }
 }
+
+for (const size of ["150%", "200%"]) {
+  test(`F1: Toast bei ${size} Schrift auf 390 px — Text lesbar breit, Knöpfe im Fenster`, async ({ page }) => {
+    await open(page, { width: 390 });
+    await page.addStyleTag({ content: `html { font-size: ${size} }` });
+    await page.getByRole("button", { name: "Toast zeigen" }).click();
+    const toast = page.locator("#demo-toast");
+    await expect(toast.locator('[role="status"]')).not.toBeEmpty();
+    const m = await toast.evaluate((t) => {
+      const ch = Object.assign(document.createElement("span"), { textContent: "0" });
+      t.querySelector('[role="status"]').append(ch);
+      const chW = ch.getBoundingClientRect().width;
+      ch.remove();
+      return {
+        status: t.querySelector('[role="status"]').getBoundingClientRect().width / chW,
+        closeTop: t.querySelector(".rh-toast__close").getBoundingClientRect().top - t.getBoundingClientRect().top,
+        statusBottom: t.querySelector('[role="status"]').getBoundingClientRect().bottom - t.getBoundingClientRect().top,
+        buttons: [...t.querySelectorAll("button")].map((b) => b.getBoundingClientRect()).map((r) => [r.left, r.right]),
+      };
+    });
+    // Bei 200 % auf 390 px bleiben neben dem Schließen-Platz rund 8ch — die volle Toast-Breite.
+    expect(m.status).toBeGreaterThanOrEqual(8);
+    expect(m.closeTop, "Schließen bleibt oben").toBeLessThan(m.statusBottom);
+    for (const [l, r] of m.buttons) expect(l >= 0 && r <= 390, `Knopf ${l}–${r}`).toBe(true);
+  });
+}

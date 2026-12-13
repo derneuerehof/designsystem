@@ -151,6 +151,15 @@ test("F18: Snippets eingeklappt, als benannte Region, Tab-Stopp nur bei Überlau
   for (const [overflows, focusable] of tabs) expect(focusable).toBe(overflows);
 });
 
+test("Offener Code bei 390 px scrollt im Block, nicht die Seite; breite Blöcke bekommen den Tab-Stopp", async ({ page }) => {
+  await open(page, { width: 390 });
+  await page.locator(".pl-main details.pl-code").evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  const pres = await page.locator(".pl-main details.pl-code pre").evaluateAll((ps) => ps.map((p) => [p.scrollWidth > p.clientWidth, p.tabIndex === 0]));
+  expect(pres.some(([overflows]) => overflows)).toBe(true);
+  for (const [overflows, focusable] of pres) expect(focusable).toBe(overflows);
+});
+
 test("F32: Fraunces wird vor dem Stylesheet vorgeladen", async ({ page }) => {
   await open(page);
   const link = page.locator('head link[rel="preload"][as="font"]');
