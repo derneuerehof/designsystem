@@ -463,9 +463,12 @@ test.describe("befunde v0.2.0", () => {
     await expect(current).toHaveCSS("border-left-width", "0px");
     await expect(current).toHaveCSS("border-bottom-width", "3px");
     await expectColor(current, "border-bottom-color", "--color-inverse-accent");
+    // Ein Zeichen in der Zeile: nur der Unterstrich, keine Fläche (sonst wirkt er wie ein Pillenrand).
+    await expect(current).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(current).toHaveCSS("border-left-width", "3px");
     await expect(current).toHaveCSS("border-bottom-width", "0px");
+    await expectColor(current, "background-color", "--color-inverse-border");
   });
 
   test("Tabellenkopf in compact nicht unter 14 px", async ({ page }) => {
