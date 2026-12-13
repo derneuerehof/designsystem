@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vergleich der Dichten · Rehof-Designsystem</title>
+    <script>
+      // Theme und Dichte aus der URL, bevor etwas gemalt wird — die Pattern-Library bettet diese Seite
+      // dreimal ein, weil data-theme und data-density nur am <html> wirken.
+      const q = new URLSearchParams(location.search);
+      if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
+      if (q.get("density")) document.documentElement.dataset.density = q.get("density");
+    </script>
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      body { margin: 0; padding: var(--space-4); background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-base); }
+      main { display: grid; gap: var(--space-4); }
+      form { display: grid; gap: var(--space-4); }
+      .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <form onsubmit="return false">
+        <div class="rh-field">
+          <label class="rh-field__label" for="v-name">Name</label>
+          <input class="rh-input" id="v-name" value="Nina Weber" aria-describedby="v-name-hint" />
+          <p class="rh-field__hint" id="v-name-hint">So, wie er auf dem Klingelschild steht.</p>
+        </div>
+        <div class="rh-field">
+          <label class="rh-field__label" for="v-quartier">Quartier</label>
+          <div class="rh-select">
+            <select id="v-quartier">
+              <option>Hofgebäude</option>
+              <option>Ferienwohnung</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="rh-button" type="button" data-variant="secondary">Abbrechen</button>
+          <button class="rh-button" type="submit">Speichern</button>
+        </div>
+      </form>
+      <div class="rh-table">
+        <table>
+          <caption class="rh-visually-hidden">Buchungen im Juli</caption>
+          <thead>
+            <tr>
+              <th scope="col">Partei</th>
+              <th scope="col" data-type="number">Nächte</th>
+              <th scope="col" data-type="amount">Betrag</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Bauer</td><td data-type="number">5</td><td data-type="amount">210,00 €</td></tr>
+            <tr><td>Lindner</td><td data-type="number">12</td><td data-type="amount">1.044,50 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

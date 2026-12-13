@@ -18,6 +18,10 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 - Label, Hinweis und Fehler am Feld im Hof in Lesegröße (`--text-body`); im Büro weiter `--text-small`.
 - Toast mit „Rückgängig“ bleibt 10 s statt 6 s (auf Touch gibt es kein Pausieren).
 - Gefüllter Danger-Button nur im Bestätigungsdialog (Regel in AGENTS.md und button.md).
+- Pattern-Library als Werkzeug: Inhaltsverzeichnis (am Desktop mitlaufend, am Handy
+  eingeklappt), Anker an jeder Überschrift, Theme-Wechsel ohne Neuladen, Kontrast je Token gegen
+  seinen Partner, Snippets für Dialog, Bottom-Sheet und Toast samt JavaScript und ohne
+  Library-Verdrahtung, Vergleichsfeld der Dichten, Vorführrahmen ohne eigene Fläche.
 
 ### Behoben
 
