@@ -5,6 +5,12 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+## [0.3.0] – 2026-12-13
+
+Wortmarke, größere Schrift an der Kasse, Tabs mit Unterstrich, Windows-Kontrastmodus und große
+Schrift. Keine Token oder Klassen umbenannt. Apps sollten Kasse, Tabs und Formulare nach dem
+Anheben des Tags ansehen.
+
 ### Neu
 
 - Wortmarke `rh-wordmark` (`__hof` „Neuer Re:hof“, `__app` App-Name, `data-size="lg"` für die

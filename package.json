@@ -1,6 +1,6 @@
 {
   "name": "@derneuerehof/designsystem",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Gemeinsames Designsystem für die Apps des Rehofs: Tokens, Komponentenklassen, ein JS-Modul.",
   "license": "MIT",
   "type": "module",
