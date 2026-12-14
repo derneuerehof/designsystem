@@ -5,6 +5,12 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+### Hinzugefügt
+
+- Pattern-Library: Beispielseite „Büro-Übersicht“ (`patterns/buero.html`) als Entwurf zur
+  Diskussion. Kacheln unterschiedlicher Größe aus `rh-card` in einem Raster mit einer, zwei
+  oder vier Spalten. Das Raster ist noch nicht im Paket.
+
 ## [0.4.0] – 2026-12-13
 
 Toast bei großer Schrift repariert, Info-Ton als Schiefer, Pattern-Library fertig zum Nachschlagen,
