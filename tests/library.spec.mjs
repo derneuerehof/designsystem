@@ -81,6 +81,15 @@ test("F13: Schriftmuster nennt Token, rem, px, Zeilenhöhe und Gewicht, live je 
   await expect.poll(px).toEqual([38, 28, 22, 20, 18, 16]);
 });
 
+test("F6/F13 am Handy: Hof-Farben zweispaltig, Schriftwerte brechen nur zwischen den Angaben", async ({ page }) => {
+  await open(page, { width: 390, density: "kiosk" });
+  const cols = await page.locator("#farben .pl-hof").evaluate((u) => getComputedStyle(u).gridTemplateColumns.split(" ").length);
+  expect(cols).toBe(2);
+  const split = await page.locator("#schrift .pl-type dd > span").evaluateAll((ss) => ss.filter((s) => s.getClientRects().length > 1).map((s) => s.textContent));
+  expect(await page.locator("#schrift .pl-type dd > span").count()).toBe(6 * 5);
+  expect(split).toEqual([]);
+});
+
 test("F27: Seitenkopf trägt die Wortmarke als Seitentitel", async ({ page }) => {
   await open(page);
   const h1 = page.locator("h1");
