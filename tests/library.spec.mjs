@@ -17,8 +17,8 @@ test("F11: Theme-Wechsel ohne Neuladen, Scroll-Position bleibt", async ({ page }
 test("F5: Kontrast gegen das Zielpaar, nicht pauschal gegen surface", async ({ page }) => {
   await open(page);
   const swatch = async (token) => {
-    const text = await page.locator(`.pl-swatch[data-token="${token}"]`).innerText();
-    return [parseFloat(text.match(/([\d.]+):1/)[1]), text];
+    const text = await page.locator(`.pl-swatch[data-token="${token}"]`).textContent();
+    return [parseFloat(text.match(/(\d+(?:,\d+)?):1/)[1].replace(",", ".")), text];
   };
   const [onSolid, onSolidText] = await swatch("--color-on-solid");
   expect(onSolidText).toContain("--color-brand-solid");
@@ -33,12 +33,52 @@ test("F5: Kontrast gegen das Zielpaar, nicht pauschal gegen surface", async ({ p
 
 test("F5: Ziel neben dem Wert — Rand ohne Anforderung, Skeleton gegen 1,3", async ({ page }) => {
   await open(page);
-  const text = (token) => page.locator(`.pl-swatch[data-token="${token}"]`).innerText();
+  const text = (token) => page.locator(`.pl-swatch[data-token="${token}"]`).textContent();
   expect(await text("--color-border")).toContain("ohne Anforderung");
-  expect(await text("--color-skeleton")).toContain("Ziel 1.3 ✓");
-  expect(await text("--color-text")).toContain("Ziel 4.5 ✓");
+  expect(await text("--color-skeleton")).toContain("Ziel 1,3 ✓");
+  expect(await text("--color-text")).toContain("Ziel 4,5 ✓");
   expect(await text("--color-border-control")).toContain("Ziel 3 ✓");
   expect(await page.locator(".pl-swatch", { hasText: "✗" }).count()).toBe(0);
+});
+
+test("F6: Farben beginnen mit den fünf Hof-Farben, die Kontrastmatrix ist eingeklappt dahinter", async ({ page }) => {
+  await open(page);
+  const hof = page.locator("#farben > ul.pl-hof > li");
+  await expect(hof.locator(".pl-hof__name")).toHaveText(["Ziegel", "Lehm", "Oliv", "Ocker", "Schiefer"]);
+  const pruefung = page.locator("#farben > details.pl-pruefung");
+  await expect(pruefung).not.toHaveAttribute("open", /.*/);
+  await expect(pruefung.locator("#pl-swatches .pl-swatch").first()).toBeAttached();
+  // Flächen hängen an semantischen Tokens: im Büro schaltet Ziegel mit.
+  const ziegel = hof.first().locator(".pl-hof__farbe");
+  const brand = () => page.evaluate(() => {
+    const p = Object.assign(document.createElement("span"), { style: "color: var(--color-brand-solid)" });
+    document.body.append(p);
+    const c = getComputedStyle(p).color;
+    p.remove();
+    return c;
+  });
+  await expect(ziegel).toHaveCSS("background-color", await brand());
+  await page.locator('.pl-switch select[name="theme"]').selectOption("office");
+  await expect(ziegel).toHaveCSS("background-color", await brand());
+});
+
+test("F23: Kontrastwerte mit deutschem Dezimalkomma", async ({ page }) => {
+  await open(page);
+  const texts = await page.locator(".pl-swatch").allTextContents();
+  expect(texts.filter((t) => /\d\.\d/.test(t))).toEqual([]);
+  expect(texts.some((t) => /\d,\d{1,2}:1/.test(t))).toBe(true);
+});
+
+test("F13: Schriftmuster nennt Token, rem, px, Zeilenhöhe und Gewicht, live je Dichte", async ({ page }) => {
+  await open(page);
+  await expect(page.locator("#schrift [style*='font-size']:not(.pl-type dt)")).toHaveCount(0);
+  const dts = page.locator("#schrift dl.pl-type dt");
+  expect(await dts.evaluateAll((ds) => ds.map((d) => d.dataset.rolle))).toEqual(["heading-1", "heading-2", "heading-3", "lead", "body", "small"]);
+  const dd = page.locator("#schrift dl.pl-type dd");
+  await expect(dd.first()).toContainText(/--text-heading-1 · [\d,]+ rem · \d+ px · Zeilenhöhe [\d,]+ · \S+/);
+  const px = () => dd.evaluateAll((ds) => ds.map((d) => Number(d.textContent.match(/(\d+) px/)[1])));
+  await page.locator('.pl-switch select[name="density"]').selectOption("kiosk");
+  await expect.poll(px).toEqual([38, 28, 22, 20, 18, 16]);
 });
 
 test("F27: Seitenkopf trägt die Wortmarke als Seitentitel", async ({ page }) => {
