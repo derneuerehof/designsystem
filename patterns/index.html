@@ -703,6 +703,17 @@
           </div>
         </div>
       </section>
+      <section id="beispielseite" aria-labelledby="beispielseite-titel">
+        <header class="pl-head">
+          <h2 id="beispielseite-titel">Beispielseite: Büro-Übersicht</h2>
+          <p>Entwurf zur Diskussion, nicht im Paket: Kacheln unterschiedlicher Größe aus <code>rh-card</code>
+            in einem Raster, das an <code>rh-shell__main</code> misst. Eine Spalte am Handy, ab 40rem zwei, ab 64rem vier.
+            <a href="buero.html">Seite einzeln öffnen</a>, um alle Breiten zu sehen.</p>
+        </header>
+        <div class="pl-compare" style="grid-template-columns: minmax(0, 1fr)">
+          <figure><figcaption>Büro · compact</figcaption><iframe src="buero.html" title="Beispielseite: Büro-Übersicht" loading="lazy" style="block-size: 52rem"></iframe></figure>
+        </div>
+      </section>
       <section id="vergleich" aria-labelledby="vergleich-titel">
         <header class="pl-head">
           <h2 id="vergleich-titel">Vergleich der Dichten</h2>
@@ -814,6 +825,7 @@
         Inhalt: ["card", "pill", "banner", "empty-state", "details", "spinner", "skeleton", "table"],
         Overlays: ["toast", "dialog", "bottom-sheet"],
         Navigation: ["tabs", "segmented", "wordmark", "shell"],
+        Seiten: ["beispielseite"],
         Werkzeuge: ["vergleich"],
       };
       const sections = [...document.querySelectorAll(".pl-main > section[id]")];

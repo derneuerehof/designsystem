@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de" data-theme="office" data-density="compact">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Übersicht · Neuer Re:hof Hofbüro</title>
+    <script>
+      // Beispielseite fürs Büro: ohne Angabe office + compact; ?theme=&density= schaltet um.
+      const q = new URLSearchParams(location.search);
+      if (q.has("theme")) document.documentElement.dataset.theme = q.get("theme");
+      if (q.has("density")) document.documentElement.dataset.density = q.get("density");
+    </script>
+    <link rel="preload" href="../fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../index.css" />
+    <style>
+      /* Entwurf: Kachelraster für eine Übersichtsseite. Nur hier (Präfix pl-), nicht im Paket. */
+      body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-base); }
+      .pl-page-head { display: grid; gap: var(--space-1); margin-block-end: var(--space-6); }
+      .pl-page-head h1 { margin: 0; font-size: var(--text-heading-1); line-height: var(--line-height-snug); }
+      .pl-page-head p { color: var(--color-text-secondary); }
+
+      /* Eine Spalte am Handy; ab 40rem zwei, ab 64rem vier — gemessen an rh-shell__main. */
+      .pl-bento { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+      .pl-bento > * { min-inline-size: 0; }
+      @container (min-width: 40rem) {
+        .pl-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .pl-bento [data-span~="wide"] { grid-column: span 2; }
+      }
+      @container (min-width: 64rem) {
+        .pl-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .pl-bento [data-span~="tall"] { grid-row: span 2; }
+      }
+
+      /* Kennzahl: die Zahl ist der Inhalt, Fraunces in Überschriftgröße. */
+      .pl-figure { display: block; margin-block: var(--space-2); font-size: var(--text-heading-1);
+        font-weight: var(--font-weight-semibold); line-height: 1; }
+      .pl-tile-text { color: var(--color-text-secondary); }
+      .pl-tile-text + .rh-pill { margin-block-start: var(--space-3); }
+
+      /* Offene Frage: Tabelle in der Kachel ohne eigenen Rahmen — Rahmen im Rahmen.
+         Kommt das Raster ins Paket, braucht rh-table dafür eine Variante. */
+      .pl-bento .rh-card > .rh-table { border: 0; border-radius: 0; margin-inline: calc(var(--space-5) * -1); }
+    </style>
+  </head>
+  <body>
+    <div class="rh-shell" data-variant="sidebar">
+      <header class="rh-shell__header">
+        <a class="rh-wordmark" href="#"><span class="rh-wordmark__hof">Neuer Re:hof</span><span class="rh-wordmark__app">Hofbüro</span></a>
+        <a class="rh-button" data-variant="ghost" data-size="sm" href="#">Abmelden</a>
+      </header>
+      <nav class="rh-shell__nav" aria-label="Büro">
+        <a href="#" aria-current="page">Übersicht</a>
+        <a href="#">Mitglieder</a>
+        <a href="#">Buchungen</a>
+        <a href="#">Abrechnung</a>
+      </nav>
+      <main class="rh-shell__main">
+        <header class="pl-page-head">
+          <h1>Übersicht</h1>
+          <p>Woche vom 14. bis 20. Dezember</p>
+        </header>
+
+        <div class="pl-bento">
+          <section class="rh-card" data-span="wide tall" aria-labelledby="t-anreisen">
+            <h2 class="rh-card__title" id="t-anreisen">Anreisen diese Woche</h2>
+            <div class="rh-table" tabindex="0" role="region" aria-labelledby="t-anreisen">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Partei</th>
+                    <th scope="col">Quartier</th>
+                    <th scope="col">Anreise</th>
+                    <th scope="col" data-type="number">Nächte</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Bauer</td><td>Hofgebäude</td><td>Mo&nbsp;14.12.</td><td data-type="number">5</td></tr>
+                  <tr><td>Lindner</td><td>Ferienwohnung</td><td>Mi&nbsp;16.12.</td><td data-type="number">12</td></tr>
+                  <tr><td>Weber</td><td>Scheune</td><td>Fr&nbsp;18.12.</td><td data-type="number">3</td></tr>
+                  <tr><td>Okafor</td><td>Hofgebäude</td><td>Sa&nbsp;19.12.</td><td data-type="number">7</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="rh-card" aria-labelledby="t-belegung">
+            <h2 class="rh-card__title" id="t-belegung">Belegung</h2>
+            <span class="pl-figure">78 %</span>
+            <p class="pl-tile-text">11 von 14 Nächten im Hofgebäude</p>
+          </section>
+
+          <section class="rh-card" aria-labelledby="t-rechnungen">
+            <h2 class="rh-card__title" id="t-rechnungen">Offene Rechnungen</h2>
+            <span class="pl-figure">3</span>
+            <p class="pl-tile-text">zusammen 1.254,50 €</p>
+            <span class="rh-pill" data-tone="warning">2 überfällig</span>
+          </section>
+
+          <a class="rh-card" data-span="wide" href="#">
+            <h2 class="rh-card__title">Abrechnung November abschließen</h2>
+            <p class="pl-tile-text">Alle Buchungen sind erfasst. Danach gehen die Rechnungen an 23 Parteien.</p>
+          </a>
+
+          <section class="rh-card" data-span="wide" aria-labelledby="t-mitglieder">
+            <h2 class="rh-card__title" id="t-mitglieder">Neue Mitglieder</h2>
+            <p class="pl-tile-text">Familie Hoffmann und Jana Krüger warten auf Freischaltung.</p>
+          </section>
+
+          <section class="rh-card" data-span="wide" aria-labelledby="t-wuensche">
+            <h2 class="rh-card__title" id="t-wuensche">Wünsche ohne Quartier</h2>
+            <div class="rh-empty-state">
+              <p class="rh-empty-state__title">Alle Wünsche sind verteilt</p>
+              <p>Neue Wünsche für Januar erscheinen hier.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

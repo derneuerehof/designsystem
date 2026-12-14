@@ -5,6 +5,12 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+### Hinzugefügt
+
+- Pattern-Library: Beispielseite „Büro-Übersicht“ (`patterns/buero.html`) als Entwurf zur
+  Diskussion. Kacheln unterschiedlicher Größe aus `rh-card` in einem Raster mit einer, zwei
+  oder vier Spalten. Das Raster ist noch nicht im Paket.
+
 ### Geändert
 
 - Pattern-Library, Farben: Am Anfang stehen die fünf Hof-Farben (Ziegel, Lehm, Oliv, Ocker,
