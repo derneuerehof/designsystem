@@ -1,7 +1,7 @@
 /*
  * Button — <button> oder <a class="rh-button">.
  * data-variant: primary (Standard) · secondary · ghost
- * data-tone:    brand (Standard) · neutral · danger (Absicht der Aktion, nutzt --color-error-*)
+ * data-tone:    brand (Standard) · neutral · error (destruktive Absicht, nutzt --color-error-*; danger ist Alias)
  * data-size:    sm · md (Standard) · lg → --size-control-*; nie unter 44 px
  * Zustände:     :disabled / aria-disabled="true", aria-busy="true" (die App setzt Text und Sperre)
  */
@@ -57,7 +57,7 @@
   --_solid: var(--color-neutral-solid);
 }
 
-.rh-button[data-tone="danger"] {
+.rh-button:is([data-tone="error"], [data-tone="danger"]) {
   --_line: var(--color-error);
   --_soft: var(--color-error-soft);
   --_strong: var(--color-error-strong);
@@ -72,7 +72,7 @@
   --_bg-active: color-mix(in oklch, var(--_soft), var(--_strong) 15%);
 }
 
-.rh-button[data-variant="secondary"][data-tone="danger"] {
+.rh-button[data-variant="secondary"]:is([data-tone="error"], [data-tone="danger"]) {
   --_border: var(--_line);
 }
 

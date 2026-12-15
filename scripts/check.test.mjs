@@ -135,6 +135,25 @@ test("[doku] Komponente fehlt in AGENTS.md", async () => {
   assert.ok(has(e, "doku", "AGENTS.md", "x"), e.join("\n"));
 });
 
+test("[ton] Ton, den die Komponente nicht kennt, in Doku und Pattern-Seite", async () => {
+  const e = await errorsFor({
+    ...comp('.rh-x[data-tone="error"]{color:var(--color-text)}'),
+    "components/x.md": '# x\n<p class="rh-x" data-tone="error">a</p><p class="rh-x b" data-tone="danger">b</p>',
+    "patterns/index.html": '<span data-tone="brand" class="rh-x">c</span>',
+  });
+  assert.ok(has(e, "ton", "components/x.md", "rh-x", "danger"), e.join("\n"));
+  assert.ok(has(e, "ton", "patterns/index.html", "rh-x", "brand"), e.join("\n"));
+  assert.equal(e.filter((x) => x.startsWith("[ton]")).length, 2, e.join("\n"));
+});
+
+test("[ton] Komponente ohne Töne und Töne in :is() zählen richtig", async () => {
+  const e = await errorsFor({
+    ...comp('.rh-x:is([data-tone="error"], [data-tone="danger"]){color:var(--color-text)}'),
+    "components/x.md": '# x\n<p class="rh-x" data-tone="danger">a</p><p class="rh-y" data-tone="egal">b</p>',
+  });
+  assert.deepEqual(e.filter((x) => x.startsWith("[ton]")), []);
+});
+
 test("[paket] toter Import", async () => {
   const e = await errorsFor({ "index.css": '@import "missing.css";' });
   assert.ok(has(e, "paket", "missing.css"), e.join("\n"));

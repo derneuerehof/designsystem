@@ -114,7 +114,7 @@ test.describe("dialog", () => {
     await open(page);
     await openVia(page, "Löschen bestätigen");
     const primary = page.locator("#demo-dialog-danger .rh-dialog__footer .rh-button").last();
-    await expect(primary).toHaveAttribute("data-tone", "danger");
+    await expect(primary).toHaveAttribute("data-tone", "error");
     await expect(primary).toHaveText("Wunsch löschen");
   });
 });

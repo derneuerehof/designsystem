@@ -5,14 +5,12 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
-### Behoben
+### Neu
 
-- Toast: Eine Aktion mit `hidden` (etwa „Rückgängig“ nach dem Zurücknehmen) blieb sichtbar, weil
-  die Komponente `display` setzt. toast.md zeigt den Ablauf nach „Rückgängig“.
-- Pattern-Library: „Rückgängig“ im Toast bestätigt („Wiederhergestellt.“, im Sheet „Entwurf verworfen.“) und gibt den Fokus an
-  den Auslöser zurück. Am Handy klebt „Inhalt“ oben, ein Eintrag springt hin und schließt das
-  Verzeichnis. Das Sheet-Snippet zeigt den Paketpfad `@derneuerehof/designsystem/bottom-sheet.js`.
-  Die brand-Pill zeigt einen Zustand („Neu“) statt einer Kategorie.
+- Button: `data-tone="error"` für destruktive Aktionen, derselbe Name wie bei Banner und Pill.
+  `danger` bleibt als Alias und wirkt gleich; Doku, AGENTS.md und Beispiele schreiben `error`.
+- `pnpm check` meldet unter `[ton]` Töne in Doku und Pattern-Seiten, die die Komponente nicht
+  gestaltet (etwa `danger` an einer Pill).
 
 ### Geändert
 
@@ -21,6 +19,15 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
   Kontrastprüfung aller Tokens ist dahinter eingeklappt und zeigt Werte mit Dezimalkomma.
 - Pattern-Library, Schrift: Schriftmuster je Rolle mit Token, rem, px, Zeilenhöhe und Gewicht,
   live gemessen (an der Kasse also mit deren Stufen), dazu ein Satz zu Fraunces.
+
+### Behoben
+
+- Toast: Eine Aktion mit `hidden` (etwa „Rückgängig“ nach dem Zurücknehmen) blieb sichtbar, weil
+  die Komponente `display` setzt. toast.md zeigt den Ablauf nach „Rückgängig“.
+- Pattern-Library: „Rückgängig“ im Toast bestätigt („Wiederhergestellt.“, im Sheet „Entwurf verworfen.“) und gibt den Fokus an
+  den Auslöser zurück. Am Handy klebt „Inhalt“ oben, ein Eintrag springt hin und schließt das
+  Verzeichnis. Das Sheet-Snippet zeigt den Paketpfad `@derneuerehof/designsystem/bottom-sheet.js`.
+  Die brand-Pill zeigt einen Zustand („Neu“) statt einer Kategorie.
 
 ## [0.4.1] – 2026-12-14
 
