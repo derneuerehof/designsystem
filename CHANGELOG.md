@@ -5,6 +5,14 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+## [0.5.0] – 2026-12-15
+
+Neuer Button-Ton `error` für Knöpfe, die etwas löschen; `danger` wirkt weiter gleich. Der Toast
+blendet eine Aktion mit `hidden` jetzt wirklich aus. Die Pattern-Library beginnt mit den
+Hof-Farben und zeigt ein Schriftmuster mit Werten. Keine Token oder Klassen umbenannt oder
+entfernt. Apps können `danger` nach und nach durch `error` ersetzen und sollten ihr „Rückgängig“
+im Toast ansehen.
+
 ### Neu
 
 - Button: `data-tone="error"` für destruktive Aktionen, derselbe Name wie bei Banner und Pill.
