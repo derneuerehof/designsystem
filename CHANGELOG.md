@@ -5,6 +5,11 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+## [0.4.1] – 2026-12-14
+
+Nur die Pattern-Library: neue Beispielseite fürs Büro als Entwurf zur Diskussion. Paket, Token und
+Klassen unverändert, Apps müssen nichts tun.
+
 ### Hinzugefügt
 
 - Pattern-Library: Beispielseite „Büro-Übersicht“ (`patterns/buero.html`) als Entwurf zur

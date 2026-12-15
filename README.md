@@ -15,7 +15,7 @@ Palette „Lehm“ und Typografie (Fraunces) sind gestaltet und begründet in
 **Mit pnpm (per Git-Tag, kein npm-Registry):**
 
 ```sh
-pnpm add github:derneuerehof/designsystem#v0.4.0
+pnpm add github:derneuerehof/designsystem#v0.4.1
 ```
 
 ```css
