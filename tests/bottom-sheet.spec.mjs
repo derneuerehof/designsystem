@@ -60,6 +60,8 @@ test.describe("bottom-sheet", () => {
     await page.getByRole("button", { name: "Entwurf merken" }).click();
     await page.locator("#demo-toast-undo").click();
     expect(await page.evaluate(() => window.demoUndo)).toBe(1);
+    // Einen gemerkten Entwurf zurückzunehmen verwirft ihn — „Wiederhergestellt.“ wäre falsch.
+    await expect(page.locator('#demo-toast [role="status"]')).toHaveText("Entwurf verworfen.");
   });
 
   test("Escape schließt nur das obere", async ({ page }) => {

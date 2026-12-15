@@ -489,7 +489,7 @@
             toast.querySelector(".rh-toast__close").onclick = hide;
           }
           // „Rückgängig“: Aktion zurücknehmen, kurz bestätigen, Fokus zurück an den Auslöser.
-          function showUndoToast(event, text) {
+          function showUndoToast(event, text, undone = "Wiederhergestellt.") {
             const toast = document.getElementById("demo-toast");
             const undo = toast.querySelector(".rh-toast__action");
             const trigger = event.currentTarget;
@@ -498,7 +498,7 @@
               // Hier nimmt die App die Aktion zurück.
               undo.hidden = true;
               trigger.focus();
-              showToast(toast, "Wiederhergestellt.", 6000);
+              showToast(toast, undone, 6000);
             };
             showToast(toast, text);
           }
@@ -839,7 +839,7 @@
       }
 
       // Aus dem Sheet heraus: Toast über dem Sheet (prüft auch, dass das Panel kein Bezugsrahmen ist).
-      document.getElementById("demo-sheet-a-save").onclick = (event) => showUndoToast(event, "Entwurf gemerkt.");
+      document.getElementById("demo-sheet-a-save").onclick = (event) => showUndoToast(event, "Entwurf gemerkt.", "Entwurf verworfen.");
 
       // Inhaltsverzeichnis nach Kategorien (F1); Abschnitte ohne Eintrag landen unter „Weitere“.
       const groups = {
