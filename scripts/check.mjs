@@ -95,6 +95,7 @@ function lastTopIndex(text, sep) {
 }
 
 const VAR = /var\(\s*(--[\w-]+)/g;
+const COMPOUND = /\.(rh-[a-z-]+)((?:\[[^\]]*\]|::?[\w-]+(?:\((?:[^()]|\([^()]*\))*\))?|\.[\w-]+)*)/g;
 const HEX = /#[0-9a-f]{3,8}\b/i;
 const COLOR_FN = /\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/i;
 // ponytail: nur white/black; volle Liste der 148 Farbnamen, falls je gebraucht
@@ -196,6 +197,32 @@ export async function runChecks(root) {
     }
     if (!agents.includes(`components/${name}.md`)) {
       errors.push(`[doku] AGENTS.md: Komponente ${name} fehlt (Verweis auf components/${name}.md)`);
+    }
+  }
+
+  // [ton]: In Doku und Pattern-Seiten nur Töne, die die Komponente selbst gestaltet (F7).
+  const tones = {};
+  for (const { rules } of Object.values(css)) {
+    for (const { selectors } of rules) {
+      // Ton gehört zur Klasse in derselben Verbindung, auch in :is(…): .rh-a .rh-b[data-tone] zählt für rh-b.
+      for (const [, block, compound] of selectors.at(-1).matchAll(COMPOUND)) {
+        for (const [, tone] of compound.matchAll(/\[data-tone=["']?([\w-]+)/g)) (tones[block] ??= new Set()).add(tone);
+      }
+    }
+  }
+  const pages = [
+    ...componentNames.map((n) => `components/${n}.md`),
+    ...(await list(join(root, "patterns"), ".html")).map((f) => `patterns/${f}`),
+  ];
+  for (const page of pages) {
+    for (const [tag] of ((await read(join(root, page))) ?? "").matchAll(/<[a-z][^>]*\bdata-tone=[^>]*>/g)) {
+      const tone = tag.match(/data-tone=["']([\w-]+)/)?.[1];
+      const classes = tag.match(/class=["']([^"']*)/)?.[1].split(/\s+/) ?? [];
+      for (const block of classes.filter((c) => tones[c])) {
+        if (!tones[block].has(tone)) {
+          errors.push(`[ton] ${page}: ${block} kennt data-tone="${tone}" nicht (${[...tones[block]].join(" · ")})`);
+        }
+      }
     }
   }
 

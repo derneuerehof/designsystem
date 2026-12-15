@@ -5,6 +5,13 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+### Neu
+
+- Button: `data-tone="error"` für destruktive Aktionen, derselbe Name wie bei Banner und Pill.
+  `danger` bleibt als Alias und wirkt gleich; Doku, AGENTS.md und Beispiele schreiben `error`.
+- `pnpm check` meldet unter `[ton]` Töne in Doku und Pattern-Seiten, die die Komponente nicht
+  gestaltet (etwa `danger` an einer Pill).
+
 ### Geändert
 
 - Pattern-Library, Farben: Am Anfang stehen die fünf Hof-Farben (Ziegel, Lehm, Oliv, Ocker,

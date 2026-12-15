@@ -33,16 +33,19 @@ test.describe("button", () => {
     });
   }
 
-  test("Danger", async ({ page }) => {
-    await open(page);
-    const box = await fixture(
-      page,
-      '<button class="rh-button" data-tone="danger">Löschen</button>' +
-        '<button class="rh-button" data-variant="secondary" data-tone="danger">Löschen</button>',
-    );
-    await expectColor(box.locator("button").first(), "background-color", "--color-error-solid");
-    await expectColor(box.locator("button").nth(1), "border-top-color", "--color-error");
-  });
+  // error ist der Name wie bei Banner und Pill; danger bleibt als Alias, damit nichts bricht (F7).
+  for (const tone of ["error", "danger"]) {
+    test(`Ton ${tone}`, async ({ page }) => {
+      await open(page);
+      const box = await fixture(
+        page,
+        `<button class="rh-button" data-tone="${tone}">Löschen</button>` +
+          `<button class="rh-button" data-variant="secondary" data-tone="${tone}">Löschen</button>`,
+      );
+      await expectColor(box.locator("button").first(), "background-color", "--color-error-solid");
+      await expectColor(box.locator("button").nth(1), "border-top-color", "--color-error");
+    });
+  }
 
   test("aria-busy", async ({ page }) => {
     await open(page);

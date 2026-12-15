@@ -5,7 +5,7 @@ Löst eine Aktion aus; als `<a class="rh-button">` auch für Navigation, die wie
 ```html
 <button class="rh-button" type="button">Speichern</button>
 <button class="rh-button" type="button" data-variant="secondary">Abbrechen</button>
-<button class="rh-button" type="button" data-variant="secondary" data-tone="danger">Wunsch löschen</button>
+<button class="rh-button" type="button" data-variant="secondary" data-tone="error">Wunsch löschen</button>
 <a class="rh-button" data-variant="ghost" href="/hilfe">Hilfe</a>
 ```
 
@@ -14,10 +14,11 @@ Löst eine Aktion aus; als `<a class="rh-button">` auch für Navigation, die wie
 | Attribut | Werte | Wirkung |
 |---|---|---|
 | `data-variant` | `primary` (Standard) · `secondary` · `ghost` | gefüllt · Rand · nur Text |
-| `data-tone` | `brand` (Standard) · `neutral` · `danger` | `danger` = destruktive Absicht, nutzt `--color-error-*` |
+| `data-tone` | `brand` (Standard) · `neutral` · `error` | `error` = destruktive Absicht, nutzt `--color-error-*` |
 | `data-size` | `sm` · `md` (Standard) · `lg` | Höhe `--size-control-sm/md/lg`, folgt `data-density` |
 
-`danger` gibt es nur am Button. Hinweise, Pills und Toasts nutzen Zustands-Töne (`error`, `warning` …).
+`error` heißt wie bei Banner und Pill, meint am Button aber die Absicht der Aktion, keinen Zustand.
+`danger` ist der alte Name und wirkt weiter gleich; neu immer `error` schreiben.
 
 Ladezustand — die App setzt Attribut, Text und Sperre; das CSS zeigt nur den Spinner:
 

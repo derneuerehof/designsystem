@@ -218,7 +218,7 @@
       <section id="button" data-component aria-labelledby="button-titel">
         <header class="pl-head">
           <h2 id="button-titel">Button</h2>
-          <p>Primär für die eine Hauptaktion, Secondary daneben, Ghost für Nebensächliches. Danger beschreibt die Absicht; gefüllt nur im Bestätigungsdialog.</p>
+          <p>Primär für die eine Hauptaktion, Secondary daneben, Ghost für Nebensächliches. Der Ton <code>error</code> markiert eine Aktion, die etwas löscht; gefüllt nur im Bestätigungsdialog.</p>
         </header>
         <div class="pl-demo" data-snippet>
           <button class="rh-button" type="button">Speichern</button>
@@ -231,8 +231,8 @@
           <button class="rh-button" type="button" data-variant="ghost" data-tone="neutral">Neutral</button>
         </div>
         <div class="pl-demo" data-snippet>
-          <button class="rh-button" type="button" data-variant="secondary" data-tone="danger">Wunsch löschen</button>
-          <button class="rh-button" type="button" data-variant="ghost" data-tone="danger">Wunsch löschen</button>
+          <button class="rh-button" type="button" data-variant="secondary" data-tone="error">Wunsch löschen</button>
+          <button class="rh-button" type="button" data-variant="ghost" data-tone="error">Wunsch löschen</button>
         </div>
         <div class="pl-demo" data-snippet>
           <button class="rh-button" type="button" data-size="sm">Klein</button>
@@ -492,7 +492,7 @@
         </header>
         <div class="pl-demo" data-snippet>
           <button class="rh-button" type="button" data-variant="secondary" id="demo-dialog-open">Bestätigung öffnen</button>
-          <button class="rh-button" type="button" data-variant="secondary" data-tone="danger" id="demo-danger-open">Löschen bestätigen</button>
+          <button class="rh-button" type="button" data-variant="secondary" data-tone="error" id="demo-danger-open">Löschen bestätigen</button>
           <button class="rh-button" type="button" data-variant="secondary" id="demo-side-open">Details bearbeiten</button>
 
           <dialog class="rh-dialog" id="demo-dialog" closedby="any" aria-labelledby="demo-dialog-title">
@@ -522,7 +522,7 @@
               <div class="rh-dialog__body"><p>Die 5 Nächte gehen zurück in euer Kontingent.</p></div>
               <div class="rh-dialog__footer">
                 <button class="rh-button" data-variant="secondary" value="abbrechen">Abbrechen</button>
-                <button class="rh-button" data-tone="danger" value="loeschen">Wunsch löschen</button>
+                <button class="rh-button" data-tone="error" value="loeschen">Wunsch löschen</button>
               </div>
             </form>
           </dialog>

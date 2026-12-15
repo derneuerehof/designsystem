@@ -14,7 +14,7 @@ Modaler Dialog für kurze Entscheidungen; als `data-variant="side"` ein SidePane
     <div class="rh-dialog__body"><p>Die 5 Nächte gehen zurück in euer Kontingent.</p></div>
     <div class="rh-dialog__footer">
       <button class="rh-button" data-variant="secondary" value="abbrechen">Abbrechen</button>
-      <button class="rh-button" data-tone="danger" value="loeschen">Wunsch löschen</button>
+      <button class="rh-button" data-tone="error" value="loeschen">Wunsch löschen</button>
     </div>
   </form>
 </dialog>

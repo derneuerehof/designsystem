@@ -36,9 +36,9 @@ Gemeinsames Aussehen aller Rehof-Apps: Tokens, Komponentenklassen (`rh-*`), ein 
 - Sichtbares `<label>` → kein zusätzliches `aria-label`. Icon-only-Knöpfe brauchen `aria-label`.
 - Keine Versalien und keine Sperrung; Tabellenköpfe und Eyebrows in Satzschreibung,
   `--text-small`, Gewicht 600, `--color-text-secondary`.
-- Danger: gefüllt (`data-tone="danger"` ohne Variante) nur im Bestätigungsdialog; der Auslöser
-  davor ist `secondary` oder `ghost`. Bei Rot-Grün-Schwäche sind gefülltes Danger und Marke kaum
-  zu unterscheiden.
+- Destruktiv: gefüllt (`data-tone="error"` ohne Variante) nur im Bestätigungsdialog; der Auslöser
+  davor ist `secondary` oder `ghost`. Bei Rot-Grün-Schwäche sind gefüllter Error-Knopf und Marke
+  kaum zu unterscheiden. `danger` ist der alte Name für denselben Ton; neu immer `error`.
 - Ladezustand: `aria-busy` sperrt nur die Maus — die App ignoriert weitere Klicks, solange es gesetzt ist.
 - Wortmarke: Teil 1 immer wörtlich „Neuer Re:hof“, Teil 2 der App-Name; erstes Kind in
   `rh-shell__header`, verlinkt auf die Startseite der App. `<title>`: „Seite · Neuer Re:hof Wunschzettel“.
@@ -61,7 +61,7 @@ Beschriftungen kommen von der App; Klassen und Tokens sind englisch, Texte deuts
 | SidePanel (`rh-dialog data-variant="side"`) | Detailansicht/Bearbeiten neben einer Liste, Büro |
 | Toast (`popover="manual"`) | Bestätigung nach Erfolg, optional „Rückgängig“; nie Fehler |
 
-Destruktiv: Titel als Frage, Primärknopf `data-tone="danger"` mit Verb („Wunsch löschen“).
+Destruktiv: Titel als Frage, Primärknopf `data-tone="error"` mit Verb („Wunsch löschen“).
 Knöpfe nebeneinander „Abbrechen“ links, Primär rechts. Im Sheet unten immer „Abbrechen“.
 
 ## Bottom-Sheet-Modul
@@ -90,7 +90,7 @@ arrow-right. Inline einfügen; Abmelden nie als Icon.
 
 | Komponente | Zweck | Doku |
 |---|---|---|
-| Button | Aktion auslösen; Varianten primary/secondary/ghost, Ton brand/neutral/danger | components/button.md |
+| Button | Aktion auslösen; Varianten primary/secondary/ghost, Ton brand/neutral/error | components/button.md |
 | Feld | Label, Eingabe (`rh-input`), Hinweis, Fehler | components/field.md |
 | Select | natives `<select>` mit Pfeil | components/select.md |
 | Auswahl | Checkbox/Radio, inline oder als Karte | components/choice.md |
