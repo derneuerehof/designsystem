@@ -5,6 +5,14 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+### Geändert
+
+- Pattern-Library, Farben: Am Anfang stehen die fünf Hof-Farben (Ziegel, Lehm, Oliv, Ocker,
+  Schiefer) mit Rolle, Fläche und weichem Streifen; sie schalten mit Büro und Kasse um. Die
+  Kontrastprüfung aller Tokens ist dahinter eingeklappt und zeigt Werte mit Dezimalkomma.
+- Pattern-Library, Schrift: Schriftmuster je Rolle mit Token, rem, px, Zeilenhöhe und Gewicht,
+  live gemessen (an der Kasse also mit deren Stufen), dazu ein Satz zu Fraunces.
+
 ## [0.4.1] – 2026-12-14
 
 Nur die Pattern-Library: neue Beispielseite fürs Büro als Entwurf zur Diskussion. Paket, Token und
@@ -15,14 +23,6 @@ Klassen unverändert, Apps müssen nichts tun.
 - Pattern-Library: Beispielseite „Büro-Übersicht“ (`patterns/buero.html`) als Entwurf zur
   Diskussion. Kacheln unterschiedlicher Größe aus `rh-card` in einem Raster mit einer, zwei
   oder vier Spalten. Das Raster ist noch nicht im Paket.
-
-### Geändert
-
-- Pattern-Library, Farben: Am Anfang stehen die fünf Hof-Farben (Ziegel, Lehm, Oliv, Ocker,
-  Schiefer) mit Rolle, Fläche und weichem Streifen; sie schalten mit Büro und Kasse um. Die
-  Kontrastprüfung aller Tokens ist dahinter eingeklappt und zeigt Werte mit Dezimalkomma.
-- Pattern-Library, Schrift: Schriftmuster je Rolle mit Token, rem, px, Zeilenhöhe und Gewicht,
-  live gemessen (an der Kasse also mit deren Stufen), dazu ein Satz zu Fraunces.
 
 ## [0.4.0] – 2026-12-13
 
