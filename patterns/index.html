@@ -42,7 +42,7 @@
       .pl-meta { font-size: var(--text-small); color: var(--color-text-secondary); }
       /* Snippets eingeklappt (F18); Polster statt flex für die 44-px-Tippfläche wie im Inhaltsverzeichnis. */
       .pl-code { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-      .pl-code summary { inline-size: fit-content; padding-block: calc((var(--size-control-sm) - 1lh) / 2); cursor: pointer; color: var(--color-text-secondary); }
+      .pl-code summary, .pl-pruefung > summary { inline-size: fit-content; padding-block: calc((var(--size-control-sm) - 1lh) / 2); cursor: pointer; color: var(--color-text-secondary); }
       .pl-code[open] { gap: var(--space-3); }
       .pl-footer { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between;
         padding-block: var(--space-6); border-block-start: 1px solid var(--color-border); color: var(--color-text-secondary); }
@@ -51,6 +51,33 @@
         font-size: var(--text-small); padding: var(--space-2); background: var(--color-surface); border-radius: var(--radius-control); }
       .pl-swatch span:first-child { block-size: var(--space-12); border-radius: var(--radius-control); border: 1px solid var(--color-border); }
       .pl-swatch code { font-family: var(--font-family-mono); }
+      /* F6: Hof-Farben zuerst. Flächen sind semantische Tokens, damit Büro/Kasse mitschalten. */
+      .pl-hof { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+        margin: 0; padding: 0; list-style: none; }
+      .pl-hof li { display: grid; grid-template-rows: auto auto 1fr; gap: var(--space-1);
+        background: var(--color-surface); border-radius: var(--radius-card); overflow: hidden; }
+      .pl-hof__farbe { block-size: 5rem; background: var(--_solid); border-block-end: var(--space-3) solid var(--_soft); }
+      .pl-hof__name { margin: var(--space-3) var(--space-4) 0; font-size: var(--text-heading-3); font-weight: var(--font-weight-bold); line-height: var(--line-height-snug); }
+      .pl-hof__rolle { margin: 0 var(--space-4) var(--space-4); color: var(--color-text-secondary); }
+      .pl-hof__rolle code { font-family: var(--font-family-mono); font-size: var(--text-small); overflow-wrap: anywhere; }
+      /* Lehm ist die Seite selbst: Text darauf zeigen, sonst wirkt das Feld leer. */
+      .pl-hof__lehm .pl-hof__farbe { display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--color-border);
+        color: var(--color-text); font-size: var(--text-heading-2); font-weight: var(--font-weight-bold); }
+      .pl-hof-extra { max-inline-size: 40rem; margin: var(--space-4) 0 0; color: var(--color-text-secondary); }
+      .pl-pruefung { display: grid; gap: var(--space-3); margin-block-start: var(--space-2); }
+
+      /* F13: Schriftmuster mit Werten. Werte werden live gemessen (Kasse zeigt ihre Stufen). */
+      .pl-type { display: grid; gap: var(--space-4); margin: 0; }
+      .pl-type > div { display: grid; gap: var(--space-1); padding-block-end: var(--space-4); border-block-end: 1px solid var(--color-border); }
+      .pl-type > div:last-child { border-block-end: 0; padding-block-end: 0; }
+      .pl-type dt { margin: 0; overflow-wrap: anywhere; }
+      .pl-type dd { margin: 0; font-size: var(--text-small); color: var(--color-text-secondary); }
+      .pl-type dd code { font-family: var(--font-family-mono); }
+      /* Trenner hängt am Wert davor; pretty hält das Gewicht nicht allein in der letzten Zeile. */
+      .pl-type dd { text-wrap: pretty; }
+      .pl-type dd > span { white-space: nowrap; }
+    .pl-type [data-rolle^="heading"] { font-weight: var(--font-weight-bold); line-height: var(--line-height-snug); }
+    .pl-type [data-rolle="lead"], .pl-type [data-rolle="body"], .pl-type [data-rolle="small"] { line-height: var(--line-height-normal); }
       pre { margin: 0; overflow-x: auto; padding: var(--space-4); background: var(--color-surface-muted); border-radius: var(--radius-control); font-size: var(--text-small); }
       code { font-family: var(--font-family-mono); }
       /* Inhaltsverzeichnis (F1): am Handy eingeklappt unter dem Kopf, am Desktop als Spalte, die mitläuft. */
@@ -122,23 +149,56 @@
       <section id="farben" aria-labelledby="farben-titel">
         <header class="pl-head">
           <h2 id="farben-titel">Farben</h2>
-          <p>Kontrast jedes Tokens mit seinem Partner (Text auf Fläche) und das Ziel aus der Kontrastprüfung, live im Browser gemessen.</p>
+          <p>Fünf Farben vom Hof. Jede hat eine Aufgabe; alles andere bleibt Lehm. Der helle Streifen ist die weiche Fläche desselben Tons, etwa für Pills und Banner.</p>
         </header>
-        <div class="pl-grid" id="pl-swatches"></div>
+        <ul class="pl-hof">
+          <li style="--_solid: var(--color-brand-solid); --_soft: var(--color-brand-soft)">
+            <span class="pl-hof__farbe" aria-hidden="true"></span>
+            <p class="pl-hof__name">Ziegel</p>
+            <p class="pl-hof__rolle">Marke, Hauptknopf, Links. <code>brand</code></p>
+          </li>
+          <li class="pl-hof__lehm" style="--_solid: var(--color-bg); --_soft: var(--color-surface-muted)">
+            <span class="pl-hof__farbe" aria-hidden="true">Aa</span>
+            <p class="pl-hof__name">Lehm</p>
+            <p class="pl-hof__rolle">Hintergrund, Flächen, Text. <code>bg · surface · text</code></p>
+          </li>
+          <li style="--_solid: var(--color-success-solid); --_soft: var(--color-success-soft)">
+            <span class="pl-hof__farbe" aria-hidden="true"></span>
+            <p class="pl-hof__name">Oliv</p>
+            <p class="pl-hof__rolle">Erledigt, bestätigt, bezahlt. <code>success</code></p>
+          </li>
+          <li style="--_solid: var(--color-warning-solid); --_soft: var(--color-warning-soft)">
+            <span class="pl-hof__farbe" aria-hidden="true"></span>
+            <p class="pl-hof__name">Ocker</p>
+            <p class="pl-hof__rolle">Offen, wartet, bitte prüfen. <code>warning</code></p>
+          </li>
+          <li style="--_solid: var(--color-info-solid); --_soft: var(--color-info-soft)">
+            <span class="pl-hof__farbe" aria-hidden="true"></span>
+            <p class="pl-hof__name">Schiefer</p>
+            <p class="pl-hof__rolle">Hinweis, angefragt, neutral informativ. <code>info</code></p>
+          </li>
+        </ul>
+        <p class="pl-hof-extra">Dazu Karmin, nur für Fehler (<code>error</code>). Im Büro werden die Lehm-Flächen zu Stein: dieselbe Helligkeit, ohne Farbstich.</p>
+        <details class="pl-pruefung">
+          <summary>Kontrastprüfung aller Tokens</summary>
+          <p>Kontrast jedes Tokens mit seinem Partner (Text auf Fläche) und das Ziel aus der Kontrastprüfung, live im Browser gemessen.</p>
+          <div class="pl-grid" id="pl-swatches"></div>
+        </details>
       </section>
 
       <section id="schrift" aria-labelledby="schrift-titel">
         <header class="pl-head">
           <h2 id="schrift-titel">Schrift</h2>
+          <p>Eine Schrift für alles: Fraunces, variabel und selbst gehostet, ohne Anfrage an Google. Die optische Größe folgt der Schriftgröße, die SOFT-Achse rundet die Serifen. Größen in rem: Wer im Browser größere Schrift einstellt, bekommt sie.</p>
         </header>
-        <div class="pl-demo" style="display: grid">
-          <p style="font-size: var(--text-heading-1); margin: 0">heading-1 · Hofversammlung</p>
-          <p style="font-size: var(--text-heading-2); margin: 0">heading-2 · Wünsche für den Sommer</p>
-          <p style="font-size: var(--text-heading-3); margin: 0">heading-3 · Ferienwohnung</p>
-          <p style="font-size: var(--text-lead); margin: 0">lead · Hier siehst du, wer wann im Haus ist.</p>
-          <p style="font-size: var(--text-body); margin: 0">body · Fließtext und Eingabefelder, nie kleiner als 16 px.</p>
-          <p style="font-size: var(--text-small); margin: 0">small · Labels, Hinweise, Fehlertexte, Pills.</p>
-        </div>
+        <dl class="pl-type">
+          <div><dt data-rolle="heading-1">Hofversammlung</dt><dd></dd></div>
+          <div><dt data-rolle="heading-2">Wünsche für den Sommer</dt><dd></dd></div>
+          <div><dt data-rolle="heading-3">Ferienwohnung</dt><dd></dd></div>
+          <div><dt data-rolle="lead">Hier siehst du, wer wann im Haus ist.</dt><dd></dd></div>
+          <div><dt data-rolle="body">Fließtext und Eingabefelder, nie kleiner als 16 px.</dt><dd></dd></div>
+          <div><dt data-rolle="small">Labels im Büro, Pills, sekundärer Text.</dt><dd></dd></div>
+        </dl>
       </section>
 
       <section id="abstaende" aria-labelledby="abstaende-titel">
@@ -704,6 +764,7 @@
         }
         history.replaceState(null, "", q.size ? `?${q}` : location.pathname);
         renderSwatches();
+        renderType();
       });
 
       fetch("../package.json").then((r) => r.json()).then(({ version }) => {
@@ -817,19 +878,35 @@
         const min = { skeleton: 1.3, border: null, "border-control": 3, focus: 3, brand: 4.5 }[n];
         return [t, "--color-surface", min !== undefined ? min : n.startsWith("text") ? 4.5 : 3];
       };
+      // Deutsches Dezimalkomma (F23).
+      const zahl = (n, stellen = 0) => n.toLocaleString("de", { maximumFractionDigits: stellen });
       function renderSwatches() {
         document.getElementById("pl-swatches").innerHTML = tokens
           .map((t) => {
             const [fg, bg, min] = partner(t);
             const other = fg === t ? bg : fg;
             const ratio = contrastRatio(tokenColor(fg), tokenColor(bg));
-            const goal = min == null ? "ohne Anforderung" : `Ziel ${min} ${ratio >= min ? "✓" : "✗"}`;
+            const goal = min == null ? "ohne Anforderung" : `Ziel ${zahl(min, 1)} ${ratio >= min ? "✓" : "✗"}`;
             return `<div class="pl-swatch" data-token="${t}"><span style="background: var(${t})"></span>
-              <span><code>${t}</code><br />${ratio.toFixed(2)}:1 mit <code>${other}</code><br />${goal}</span></div>`;
+              <span><code>${t}</code><br />${zahl(ratio, 2)}:1 mit <code>${other}</code><br />${goal}</span></div>`;
           })
           .join("");
       }
       renderSwatches();
+      const gewicht = { 400: "normal", 500: "mittel", 600: "halbfett", 700: "fett" };
+      function renderType() {
+        const wurzel = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        for (const dt of document.querySelectorAll(".pl-type dt")) {
+          const rolle = dt.dataset.rolle;
+          dt.style.fontSize = `var(--text-${rolle})`;
+          const cs = getComputedStyle(dt);
+          const px = parseFloat(cs.fontSize);
+          // Je Angabe ein span ohne Umbruch: bricht die Zeile, dann zwischen den Angaben.
+          dt.nextElementSibling.innerHTML = [`<code>--text-${rolle}</code>`, `${zahl(px / wurzel, 4)} rem`, `${zahl(px)} px`,
+            `Zeilenhöhe ${zahl(parseFloat(cs.lineHeight) / px, 2)}`, gewicht[cs.fontWeight] ?? cs.fontWeight].map((v, i, a) => `<span>${v}${i < a.length - 1 ? " ·" : ""}</span>`).join(" ");
+        }
+      }
+      document.fonts.ready.then(renderType);
 
       document.getElementById("pl-spaces").innerHTML = [1, 2, 3, 4, 6, 8, 12]
         .map((n) => `<span style="display:inline-block; inline-size: var(--space-${n}); block-size: var(--space-${n}); background: var(--color-brand-soft); border: 1px solid var(--color-brand)" title="--space-${n}"></span>`)
