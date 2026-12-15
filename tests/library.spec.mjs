@@ -228,3 +228,51 @@ test("F33: Gedankenstrich im sichtbaren Text als Halbgeviert", async ({ page }) 
   await open(page);
   expect(await page.locator("body").innerText()).not.toContain("—");
 });
+
+test("F4: Am Handy klebt „Inhalt“ oben; ein Eintrag springt hin und schließt das Verzeichnis", async ({ page }) => {
+  await open(page, { width: 390 });
+  await page.locator("#table").scrollIntoViewIfNeeded();
+  const summary = page.locator(".pl-toc summary");
+  await expect(summary).toBeInViewport();
+  expect((await summary.boundingBox()).y).toBeLessThan(8);
+  await summary.click();
+  await page.locator('.pl-toc a[href="#pill"]').click();
+  await expect(page.locator(".pl-toc details")).not.toHaveAttribute("open", /.*/);
+  const bar = await page.locator(".pl-toc").boundingBox();
+  const heading = await page.locator("#pill h2").boundingBox();
+  expect(heading.y).toBeGreaterThanOrEqual(bar.y + bar.height - 1);
+  expect(heading.y).toBeLessThan(200);
+});
+
+test("F4: Am Desktop bleibt das Verzeichnis offen in der Seitenspalte", async ({ page }) => {
+  await open(page, { width: 1280 });
+  await page.locator('.pl-toc a[href="#pill"]').click();
+  await expect(page.locator(".pl-toc details")).toHaveAttribute("open", "");
+});
+
+test("F2: „Rückgängig“ bestätigt mit „Wiederhergestellt.“ und gibt den Fokus an den Auslöser zurück", async ({ page }) => {
+  await open(page, { width: 390 });
+  const opener = page.getByRole("button", { name: "Toast zeigen" });
+  await opener.click();
+  const toast = page.locator("#demo-toast");
+  await expect(toast.locator('[role="status"]')).toHaveText("Wunsch gelöscht.");
+  await toast.getByRole("button", { name: "Rückgängig" }).click();
+  await expect(toast.locator('[role="status"]')).toHaveText("Wiederhergestellt.");
+  await expect(toast.getByRole("button", { name: "Rückgängig" })).toBeHidden();
+  await expect(opener).toBeFocused();
+  // Ein neuer Toast hat wieder „Rückgängig“.
+  await opener.click();
+  await expect(toast.getByRole("button", { name: "Rückgängig" })).toBeVisible();
+});
+
+test("F3: Snippets zeigen den Paketpfad, nicht den Pfad dieser Seite", async ({ page }) => {
+  await open(page);
+  const js = await page.locator(".pl-code pre[data-lang=js]").allTextContents();
+  expect(js.filter((t) => t.includes("../js/"))).toEqual([]);
+  expect(js.some((t) => t.includes('from "@derneuerehof/designsystem/bottom-sheet.js"'))).toBe(true);
+});
+
+test("F5: Pills zeigen Zustände — brand nicht als Kategorie wie „Mitglied“", async ({ page }) => {
+  await open(page);
+  await expect(page.locator("#pill .rh-pill", { hasText: "Mitglied" })).toHaveCount(0);
+});

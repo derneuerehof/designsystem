@@ -5,6 +5,15 @@ Versionen folgen [SemVer](https://semver.org/lang/de/); solange `0.x`, darf eine
 
 ## Unreleased
 
+### Behoben
+
+- Toast: Eine Aktion mit `hidden` (etwa „Rückgängig“ nach dem Zurücknehmen) blieb sichtbar, weil
+  die Komponente `display` setzt. toast.md zeigt den Ablauf nach „Rückgängig“.
+- Pattern-Library: „Rückgängig“ im Toast bestätigt mit „Wiederhergestellt.“ und gibt den Fokus an
+  den Auslöser zurück. Am Handy klebt „Inhalt“ oben, ein Eintrag springt hin und schließt das
+  Verzeichnis. Das Sheet-Snippet zeigt den Paketpfad `@derneuerehof/designsystem/bottom-sheet.js`.
+  Die brand-Pill zeigt einen Zustand („Neu“) statt einer Kategorie.
+
 ### Geändert
 
 - Pattern-Library, Farben: Am Anfang stehen die fünf Hof-Farben (Ziegel, Lehm, Oliv, Ocker,
