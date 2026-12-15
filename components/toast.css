@@ -111,6 +111,11 @@
   cursor: pointer;
 }
 
+/* Nach „Rückgängig“ blendet die App die Aktion mit hidden aus; display oben überstimmte das sonst. */
+.rh-toast__action[hidden] {
+  display: none;
+}
+
 /* Schließen sitzt fest oben rechts, auch wenn der Inhalt umbricht (F1). */
 .rh-toast:has(> .rh-toast__close) {
   padding-inline-end: calc(var(--space-2) * 2 + var(--size-control-sm));

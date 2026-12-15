@@ -146,8 +146,10 @@ test.describe("toast-zeitgeber", () => {
     await page.clock.runFor(1000);
     expect(await openNow()).toBe(false);
     // Ohne Handlung: Knopf entfernen, dann gelten 6 s.
-    await page.locator("#demo-toast-undo").evaluate((b) => b.remove());
-    await page.getByRole("button", { name: "Toast zeigen" }).click();
+    await page.evaluate(() => {
+      document.getElementById("demo-toast-undo").remove();
+      showToast(document.getElementById("demo-toast"), "Gespeichert.");
+    });
     await page.clock.runFor(5500);
     expect(await openNow()).toBe(true);
     await page.clock.runFor(1000);

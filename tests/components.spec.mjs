@@ -523,3 +523,11 @@ test.describe("wortmarke", () => {
     expect([hof, app]).toEqual([h1, body]);
   });
 });
+
+test("Toast: ausgeblendete Aktion (hidden) verschwindet trotz display der Komponente", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Toast zeigen" }).click();
+  const action = page.locator("#demo-toast .rh-toast__action");
+  await action.evaluate((b) => (b.hidden = true));
+  await expect(action).toBeHidden();
+});

@@ -32,6 +32,20 @@ function showToast(toast, text, ms = toast.querySelector(".rh-toast__action") ? 
 }
 ```
 
+„Rückgängig“: Die App nimmt die Aktion zurück, blendet die Aktion mit `hidden` aus, gibt den Fokus
+an den Auslöser zurück und bestätigt kurz.
+
+```js
+undo.onclick = () => {
+  // Aktion zurücknehmen …
+  undo.hidden = true;
+  trigger.focus();
+  showToast(toast, "Wiederhergestellt.", 6000);
+};
+```
+
+Vor dem nächsten Toast mit Aktion `undo.hidden = false` setzen.
+
 ## Varianten
 
 `data-tone`: `neutral` (Standard, ohne Icon) · `success` · `info` · `warning`. **Kein `error`.**
